@@ -164,6 +164,13 @@ Future<void> _updateSource(
 ) async {
   final http = MClient.init(reqcopyWith: {'useDartHttpClient': true});
   final req = await http.get(Uri.parse(source.sourceCodeUrl!));
+  // Never store an error page as the extension's code.
+  if (req.statusCode != 200 || req.bodyBytes.isEmpty) {
+    throw Exception(
+      'Downloading ${source.name} ${source.version} failed '
+      '(HTTP ${req.statusCode}): ${source.sourceCodeUrl}',
+    );
+  }
   final sourceCode =
       (source.sourceCodeLanguage == SourceCodeLanguage.mihon ||
           source.sourceCodeLanguage == SourceCodeLanguage.aidoku)
