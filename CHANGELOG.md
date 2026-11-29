@@ -17,6 +17,10 @@ update dialog shows. Keep it written for people using the app.
 - Extension updates work again for repositories that use the newer index format (for example yuzono and salmanbappi).
 - Desktop: the extension server is now the official v1.1.1. Many more extensions work, including Asura Scans, MangaFire, Torrentio and MangaDex. If your installed server is older, a banner offers the update.
 
+### iPhone
+- The built-in extension server is updated, so many more extensions work. Opening titles in extensions like HentaiHaven no longer fails with an error.
+- Searching many extensions at once no longer overwhelms the extension server. The first extension request after opening the app can take a little longer while the server starts.
+
 ### Fixes
 - Video player: the bundled mpv configuration, shaders and custom buttons install correctly again.
 - Scheduled backups now also run while the app stays open, not only at launch.
