@@ -265,6 +265,10 @@ class _MainScreenState extends ConsumerState<MainScreen> {
       timer.cancel();
       return;
     }
+    // checkAndBackupProvider is keepAlive, so a bare read returned the first
+    // run's cached future and no scheduled backup ever ran after launch.
+    // Invalidate so each tick re-checks whether a backup is due.
+    ref.invalidate(checkAndBackupProvider);
     ref.read(checkAndBackupProvider);
   }
 
