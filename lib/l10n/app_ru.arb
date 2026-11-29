@@ -792,6 +792,7 @@
   "files_installed": "Файлы установлены",
   "files_missing": "Файлы отсутствуют",
   "update_files": "Обновить файлы",
+  "source_no_response": "Нет ответа за {seconds} с",
   "extension_server_outdated_title": "Требуется обновить сервер расширений",
   "extension_server_outdated_body": "Актуальным расширениям нужен сервер расширений v{required} или новее. Установлен: v{installed}.",
   "up_to_date": "Обновлено",

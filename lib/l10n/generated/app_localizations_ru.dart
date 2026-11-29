@@ -2587,6 +2587,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get update_files => 'Обновить файлы';
 
   @override
+  String source_no_response(int seconds) {
+    return 'Нет ответа за $seconds с';
+  }
+
+  @override
   String get extension_server_outdated_title =>
       'Требуется обновить сервер расширений';
 

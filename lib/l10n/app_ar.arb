@@ -805,6 +805,7 @@
   "files_installed": "الملفات المثبتة",
   "files_missing": "الملفات المفقودة",
   "update_files": "تحديث الملفات",
+  "source_no_response": "لا توجد استجابة بعد {seconds} ث",
   "extension_server_outdated_title": "يلزم تحديث خادم الإضافات",
   "extension_server_outdated_body": "تتطلب الإضافات الحديثة خادم الإضافات v{required} أو أحدث. المثبّت: v{installed}.",
   "up_to_date": "محدث",

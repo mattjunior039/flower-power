@@ -2555,6 +2555,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get update_files => 'Perbarui file';
 
   @override
+  String source_no_response(int seconds) {
+    return 'Tidak ada respons setelah $seconds dtk';
+  }
+
+  @override
   String get extension_server_outdated_title =>
       'Server ekstensi perlu diperbarui';
 

@@ -2498,6 +2498,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String source_no_response(int seconds) {
+    return '$seconds 秒経っても応答がありません';
+  }
+
+  @override
   String get extension_server_outdated_title => '拡張機能サーバーの更新が必要です';
 
   @override

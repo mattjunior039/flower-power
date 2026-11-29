@@ -2469,6 +2469,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get update_files => '更新文件';
 
   @override
+  String source_no_response(int seconds) {
+    return '$seconds 秒内无响应';
+  }
+
+  @override
   String get extension_server_outdated_title => '需要更新扩展服务器';
 
   @override

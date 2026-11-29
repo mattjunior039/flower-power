@@ -2559,6 +2559,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get update_files => 'Dosyaları güncelle';
 
   @override
+  String source_no_response(int seconds) {
+    return '$seconds sn sonra yanıt yok';
+  }
+
+  @override
   String get extension_server_outdated_title =>
       'Uzantı sunucusu güncellemesi gerekli';
 

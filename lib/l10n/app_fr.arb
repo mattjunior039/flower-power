@@ -697,6 +697,7 @@
   "extension_server_files_ready": "Extension server files are ready.",
   "webview": "Webview",
   "update_files": "Update files",
+  "source_no_response": "Aucune réponse après {seconds} s",
   "extension_server_outdated_title": "Mise à jour du serveur d'extensions requise",
   "extension_server_outdated_body": "Les extensions à jour nécessitent le serveur d'extensions v{required} ou plus récent. Installé : v{installed}.",
   "checking_files": "Checking files",

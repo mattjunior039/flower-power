@@ -389,7 +389,9 @@ class _SourceSearchScreenState extends ConsumerState<SourceSearchScreen> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = e.toString();
+          _errorMessage = e is TimeoutException
+              ? context.l10n.source_no_response(_perSourceTimeout.inSeconds)
+              : e.toString();
           _isLoading = false;
         });
       }

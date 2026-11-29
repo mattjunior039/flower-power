@@ -792,6 +792,7 @@
   "files_installed": "Arquivos instalados",
   "files_missing": "Arquivos faltando",
   "update_files": "Atualizar arquivos",
+  "source_no_response": "Sem resposta após {seconds} s",
   "extension_server_outdated_title": "Atualização do servidor de extensões necessária",
   "extension_server_outdated_body": "Extensões atualizadas precisam do servidor de extensões v{required} ou mais recente. Instalado: v{installed}.",
   "up_to_date": "Atualizado",
