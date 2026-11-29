@@ -2551,6 +2551,86 @@ class AppLocalizationsHi extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'एक्सटेंशन जाँचें';
+
+  @override
+  String get ext_check_subtitle =>
+      'हर इंस्टॉल किए गए एक्सटेंशन की ब्राउज़िंग, खोज और विवरण जाँचें';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total में से $done जाँचे जा रहे हैं';
+  }
+
+  @override
+  String get ext_check_again => 'फिर से जाँचें';
+
+  @override
+  String ext_check_working(int count) {
+    return 'काम कर रहे हैं ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'ध्यान चाहिए ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'सेटअप ज़रूरी है';
+
+  @override
+  String get ext_issue_setup_hint => 'एक्सटेंशन की सेटिंग में सेटअप पूरा करें।';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare ने रोका';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'जाँच पार करने के लिए साइट को बिल्ट-इन ब्राउज़र में एक बार खोलें। लौटने पर फिर से कोशिश होगी।';
+
+  @override
+  String get ext_issue_server => 'एक्सटेंशन सर्वर नहीं चल रहा';
+
+  @override
+  String get ext_issue_server_hint =>
+      'इस एक्सटेंशन का उपयोग करने के लिए एक्सटेंशन सर्वर शुरू करें।';
+
+  @override
+  String get ext_issue_site_down => 'साइट तक नहीं पहुँच पा रहे';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'साइट अभी जवाब नहीं दे रही। बाद में कोशिश करें।';
+
+  @override
+  String get ext_issue_broken => 'एक्सटेंशन खराब है';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'यह अब साइट के साथ काम नहीं करता। एक्सटेंशन अपडेट देखें।';
+
+  @override
+  String get ext_issue_timeout => 'कोई जवाब नहीं';
+
+  @override
+  String get ext_issue_timeout_hint => 'साइट ने जवाब देने में बहुत देर लगाई।';
+
+  @override
+  String get ext_issue_empty => 'कोई परिणाम नहीं';
+
+  @override
+  String get ext_issue_empty_hint => 'एक्सटेंशन लोड हुआ पर कुछ नहीं लौटाया।';
+
+  @override
+  String get ext_action_settings => 'सेटिंग खोलें';
+
+  @override
+  String get ext_action_site => 'साइट खोलें';
+
+  @override
+  String get ext_action_server => 'एक्सटेंशन सर्वर';
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds सेकंड बाद भी कोई जवाब नहीं';
   }

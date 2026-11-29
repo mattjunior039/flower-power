@@ -2498,6 +2498,82 @@ class AppLocalizationsJa extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => '拡張機能をチェック';
+
+  @override
+  String get ext_check_subtitle => 'インストール済みの各拡張機能で閲覧・検索・詳細をテストします';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total 件中 $done 件をチェック中';
+  }
+
+  @override
+  String get ext_check_again => '再チェック';
+
+  @override
+  String ext_check_working(int count) {
+    return '動作中 ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return '要確認 ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => '設定が必要';
+
+  @override
+  String get ext_issue_setup_hint => '拡張機能の設定でセットアップを完了してください。';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare にブロックされています';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      '内蔵ブラウザでサイトを一度開いてチェックを通過してください。戻ると再試行します。';
+
+  @override
+  String get ext_issue_server => '拡張機能サーバーが起動していません';
+
+  @override
+  String get ext_issue_server_hint => 'この拡張機能を使うには拡張機能サーバーを起動してください。';
+
+  @override
+  String get ext_issue_site_down => 'サイトに接続できません';
+
+  @override
+  String get ext_issue_site_down_hint => 'サイトが現在応答していません。後でもう一度お試しください。';
+
+  @override
+  String get ext_issue_broken => '拡張機能が壊れています';
+
+  @override
+  String get ext_issue_broken_hint => 'サイトで動作しなくなりました。拡張機能の更新を確認してください。';
+
+  @override
+  String get ext_issue_timeout => '応答なし';
+
+  @override
+  String get ext_issue_timeout_hint => 'サイトの応答に時間がかかりすぎました。';
+
+  @override
+  String get ext_issue_empty => '結果なし';
+
+  @override
+  String get ext_issue_empty_hint => '拡張機能は読み込まれましたが、何も返しませんでした。';
+
+  @override
+  String get ext_action_settings => '設定を開く';
+
+  @override
+  String get ext_action_site => 'サイトを開く';
+
+  @override
+  String get ext_action_server => '拡張機能サーバー';
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds 秒経っても応答がありません';
   }

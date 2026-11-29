@@ -2555,6 +2555,86 @@ class AppLocalizationsAr extends AppLocalizations {
   String get update_files => 'تحديث الملفات';
 
   @override
+  String get ext_check_title => 'فحص الإضافات';
+
+  @override
+  String get ext_check_subtitle =>
+      'اختبار التصفح والبحث والتفاصيل لكل إضافة مثبّتة';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'جارٍ فحص $done من $total';
+  }
+
+  @override
+  String get ext_check_again => 'افحص مجددًا';
+
+  @override
+  String ext_check_working(int count) {
+    return 'تعمل ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'تحتاج إلى اهتمام ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'تحتاج إلى إعداد';
+
+  @override
+  String get ext_issue_setup_hint => 'أكمل إعدادها من إعدادات الإضافة.';
+
+  @override
+  String get ext_issue_cloudflare => 'محظورة بواسطة Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'افتح الموقع مرة واحدة في المتصفح المدمج لاجتياز الفحص. ستُعاد المحاولة عند عودتك.';
+
+  @override
+  String get ext_issue_server => 'خادم الإضافات لا يعمل';
+
+  @override
+  String get ext_issue_server_hint =>
+      'شغّل خادم الإضافات لاستخدام هذه الإضافة.';
+
+  @override
+  String get ext_issue_site_down => 'تعذّر الوصول إلى الموقع';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'الموقع لا يستجيب حاليًا. حاول لاحقًا.';
+
+  @override
+  String get ext_issue_broken => 'الإضافة معطّلة';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'لم تعد تعمل مع الموقع. تحقق من وجود تحديث للإضافة.';
+
+  @override
+  String get ext_issue_timeout => 'لا توجد استجابة';
+
+  @override
+  String get ext_issue_timeout_hint => 'استغرق الموقع وقتًا طويلًا للرد.';
+
+  @override
+  String get ext_issue_empty => 'لا توجد نتائج';
+
+  @override
+  String get ext_issue_empty_hint => 'تم تحميل الإضافة لكنها لم تُرجع شيئًا.';
+
+  @override
+  String get ext_action_settings => 'فتح الإعدادات';
+
+  @override
+  String get ext_action_site => 'فتح الموقع';
+
+  @override
+  String get ext_action_server => 'خادم الإضافات';
+
+  @override
   String source_no_response(int seconds) {
     return 'لا توجد استجابة بعد $seconds ث';
   }

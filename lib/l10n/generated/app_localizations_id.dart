@@ -2555,6 +2555,88 @@ class AppLocalizationsId extends AppLocalizations {
   String get update_files => 'Perbarui file';
 
   @override
+  String get ext_check_title => 'Periksa ekstensi';
+
+  @override
+  String get ext_check_subtitle =>
+      'Uji penelusuran, pencarian, dan detail setiap ekstensi terpasang';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Memeriksa $done dari $total';
+  }
+
+  @override
+  String get ext_check_again => 'Periksa lagi';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Berfungsi ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Perlu perhatian ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Perlu disiapkan';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Selesaikan penyiapannya di pengaturan ekstensi.';
+
+  @override
+  String get ext_issue_cloudflare => 'Diblokir Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Buka situsnya sekali di browser bawaan untuk melewati pemeriksaan. Akan dicoba lagi saat kamu kembali.';
+
+  @override
+  String get ext_issue_server => 'Server ekstensi tidak berjalan';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Jalankan server ekstensi untuk memakai ekstensi ini.';
+
+  @override
+  String get ext_issue_site_down => 'Situs tidak dapat dijangkau';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Situs sedang tidak merespons. Coba lagi nanti.';
+
+  @override
+  String get ext_issue_broken => 'Ekstensi rusak';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Ekstensi tidak lagi berfungsi dengan situs. Periksa pembaruan ekstensi.';
+
+  @override
+  String get ext_issue_timeout => 'Tidak ada respons';
+
+  @override
+  String get ext_issue_timeout_hint => 'Situs terlalu lama menjawab.';
+
+  @override
+  String get ext_issue_empty => 'Tidak ada hasil';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Ekstensi dimuat tetapi tidak mengembalikan apa pun.';
+
+  @override
+  String get ext_action_settings => 'Buka pengaturan';
+
+  @override
+  String get ext_action_site => 'Buka situs';
+
+  @override
+  String get ext_action_server => 'Server ekstensi';
+
+  @override
   String source_no_response(int seconds) {
     return 'Tidak ada respons setelah $seconds dtk';
   }

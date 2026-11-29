@@ -2587,6 +2587,88 @@ class AppLocalizationsRu extends AppLocalizations {
   String get update_files => 'Обновить файлы';
 
   @override
+  String get ext_check_title => 'Проверить расширения';
+
+  @override
+  String get ext_check_subtitle =>
+      'Проверка обзора, поиска и подробностей для каждого установленного расширения';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Проверено $done из $total';
+  }
+
+  @override
+  String get ext_check_again => 'Проверить снова';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Работают ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Требуют внимания ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Требуется настройка';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Завершите настройку в параметрах расширения.';
+
+  @override
+  String get ext_issue_cloudflare => 'Заблокировано Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Откройте сайт один раз во встроенном браузере, чтобы пройти проверку. При возвращении попытка повторится.';
+
+  @override
+  String get ext_issue_server => 'Сервер расширений не запущен';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Запустите сервер расширений, чтобы использовать это расширение.';
+
+  @override
+  String get ext_issue_site_down => 'Сайт недоступен';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Сайт сейчас не отвечает. Попробуйте позже.';
+
+  @override
+  String get ext_issue_broken => 'Расширение не работает';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Оно больше не работает с сайтом. Проверьте обновление расширения.';
+
+  @override
+  String get ext_issue_timeout => 'Нет ответа';
+
+  @override
+  String get ext_issue_timeout_hint => 'Сайт слишком долго не отвечал.';
+
+  @override
+  String get ext_issue_empty => 'Нет результатов';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Расширение загрузилось, но ничего не вернуло.';
+
+  @override
+  String get ext_action_settings => 'Открыть настройки';
+
+  @override
+  String get ext_action_site => 'Открыть сайт';
+
+  @override
+  String get ext_action_server => 'Сервер расширений';
+
+  @override
   String source_no_response(int seconds) {
     return 'Нет ответа за $seconds с';
   }

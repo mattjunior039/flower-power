@@ -2571,6 +2571,88 @@ class AppLocalizationsDe extends AppLocalizations {
   String get update_files => 'Dateien aktualisieren';
 
   @override
+  String get ext_check_title => 'Erweiterungen prüfen';
+
+  @override
+  String get ext_check_subtitle =>
+      'Durchsuchen, Suche und Details für jede installierte Erweiterung testen';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$done von $total geprüft';
+  }
+
+  @override
+  String get ext_check_again => 'Erneut prüfen';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Funktionieren ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Erfordern Aufmerksamkeit ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Einrichtung nötig';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Schließe die Einrichtung in den Einstellungen der Erweiterung ab.';
+
+  @override
+  String get ext_issue_cloudflare => 'Von Cloudflare blockiert';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Öffne die Seite einmal im integrierten Browser, um die Prüfung zu bestehen. Beim Zurückkehren wird es erneut versucht.';
+
+  @override
+  String get ext_issue_server => 'Erweiterungsserver läuft nicht';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Starte den Erweiterungsserver, um diese Erweiterung zu nutzen.';
+
+  @override
+  String get ext_issue_site_down => 'Seite nicht erreichbar';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Die Seite antwortet gerade nicht. Versuche es später erneut.';
+
+  @override
+  String get ext_issue_broken => 'Erweiterung defekt';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Sie funktioniert nicht mehr mit der Seite. Suche nach einem Update der Erweiterung.';
+
+  @override
+  String get ext_issue_timeout => 'Keine Antwort';
+
+  @override
+  String get ext_issue_timeout_hint => 'Die Seite hat zu lange gebraucht.';
+
+  @override
+  String get ext_issue_empty => 'Keine Ergebnisse';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Die Erweiterung wurde geladen, lieferte aber nichts.';
+
+  @override
+  String get ext_action_settings => 'Einstellungen öffnen';
+
+  @override
+  String get ext_action_site => 'Seite öffnen';
+
+  @override
+  String get ext_action_server => 'Erweiterungsserver';
+
+  @override
   String source_no_response(int seconds) {
     return 'Keine Antwort nach $seconds s';
   }

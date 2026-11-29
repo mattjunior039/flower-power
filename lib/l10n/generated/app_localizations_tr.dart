@@ -2559,6 +2559,88 @@ class AppLocalizationsTr extends AppLocalizations {
   String get update_files => 'Dosyaları güncelle';
 
   @override
+  String get ext_check_title => 'Uzantıları kontrol et';
+
+  @override
+  String get ext_check_subtitle =>
+      'Yüklü her uzantı için göz atma, arama ve ayrıntıları test et';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total uzantıdan $done kontrol ediliyor';
+  }
+
+  @override
+  String get ext_check_again => 'Tekrar kontrol et';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Çalışıyor ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'İlgi gerekiyor ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Kurulum gerekli';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Uzantının ayarlarından kurulumu tamamlayın.';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare tarafından engellendi';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Denetimi geçmek için siteyi yerleşik tarayıcıda bir kez açın. Geri döndüğünüzde yeniden denenir.';
+
+  @override
+  String get ext_issue_server => 'Uzantı sunucusu çalışmıyor';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Bu uzantıyı kullanmak için uzantı sunucusunu başlatın.';
+
+  @override
+  String get ext_issue_site_down => 'Siteye ulaşılamıyor';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Site şu anda yanıt vermiyor. Daha sonra tekrar deneyin.';
+
+  @override
+  String get ext_issue_broken => 'Uzantı bozuk';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Artık siteyle çalışmıyor. Uzantı güncellemesi olup olmadığına bakın.';
+
+  @override
+  String get ext_issue_timeout => 'Yanıt yok';
+
+  @override
+  String get ext_issue_timeout_hint => 'Sitenin yanıt vermesi çok uzun sürdü.';
+
+  @override
+  String get ext_issue_empty => 'Sonuç yok';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Uzantı yüklendi ama hiçbir şey döndürmedi.';
+
+  @override
+  String get ext_action_settings => 'Ayarları aç';
+
+  @override
+  String get ext_action_site => 'Siteyi aç';
+
+  @override
+  String get ext_action_server => 'Uzantı sunucusu';
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds sn sonra yanıt yok';
   }

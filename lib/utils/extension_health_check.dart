@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flower_power/eval/model/m_manga.dart';
-import 'package:flower_power/eval/model/m_pages.dart';
 import 'package:flower_power/main.dart' show isar;
 import 'package:flower_power/models/chapter.dart';
 import 'package:flower_power/models/manga.dart';
@@ -12,11 +10,10 @@ import 'package:flower_power/models/update.dart';
 import 'package:flower_power/repositories/update_repository.dart';
 import 'package:isar_community/isar.dart';
 import 'package:flower_power/models/source.dart';
-import 'package:flower_power/models/video.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:flower_power/repositories/source_repository.dart';
+import 'package:flower_power/services/extension_check.dart';
 import 'package:flower_power/services/fetch_sources_list.dart';
-import 'package:flower_power/services/isolate_service.dart';
 import 'package:flower_power/services/m_extension_server.dart';
 
 /// Developer-only extension smoke test.
@@ -45,13 +42,18 @@ Future<void> loadDevCheckSettings(
   Future<Directory> Function() documents,
 ) async {
   try {
-    final file = File('${(await documents()).path}/fp_dev_checks.json');
+    final docs = (await documents()).path;
+    final file = File('$docs/fp_dev_checks.json');
     if (!await file.exists()) return;
     final decoded = jsonDecode(await file.readAsString());
     await file.delete();
     if (decoded is Map) {
       decoded.forEach((k, v) {
-        if (k is String && v is String) _fileSettings[k] = v;
+        if (k is! String || v is! String) return;
+        // Output paths may be given relative to the documents directory:
+        // on a device its absolute path isn't known from outside.
+        final isPath = k != 'FP_EXT_UPDATECHECK_MATCH';
+        _fileSettings[k] = isPath && !v.startsWith('/') ? '$docs/$v' : v;
       });
     }
   } catch (_) {}
@@ -90,6 +92,11 @@ Future<void> runExtensionHealthCheck(WidgetRef ref, String outPath) async {
 }
 
 Future<Map<String, dynamic>> _checkSource(Source s, String proxy) async {
+  final c = await checkExtension(
+    s,
+    proxyServer: proxy,
+    stepTimeout: _stepTimeout,
+  );
   final r = <String, dynamic>{
     'name': s.name,
     'lang': s.lang,
@@ -98,95 +105,24 @@ Future<Map<String, dynamic>> _checkSource(Source s, String proxy) async {
     'version': s.version,
     'baseUrl': s.baseUrl,
     'cloudflare': s.hasCloudflare ?? false,
+    'issue': c.issue.name,
+    if (c.searchQuery != null) 'searchQuery': c.searchQuery,
   };
-
-  Future<T> step<T>(String name, Future<T> Function() fn) async {
-    final sw = Stopwatch()..start();
-    try {
-      final v = await fn().timeout(_stepTimeout);
-      r['${name}Ms'] = sw.elapsedMilliseconds;
-      return v;
-    } catch (e) {
-      r['${name}Ms'] = sw.elapsedMilliseconds;
-      r['${name}Error'] = _short(e);
-      rethrow;
-    }
-  }
-
-  final svc = getIsolateService;
-  try {
-    final popular = await step(
-      'popular',
-      () => svc.get<MPages?>(
-        page: 1,
-        source: s,
-        serviceType: 'getPopular',
-        proxyServer: proxy,
-      ),
-    );
-    final list = popular?.list ?? const [];
-    r['popularCount'] = list.length;
-    if (list.isEmpty) {
-      r['status'] = 'empty';
-      return r;
-    }
-
-    final first = list.first;
-    final word = (first.name ?? '')
-        .split(RegExp(r'\s+'))
-        .firstWhere((w) => w.length >= 3, orElse: () => first.name ?? 'a');
-    r['searchQuery'] = word;
-    try {
-      final found = await step(
-        'search',
-        () => svc.get<MPages?>(
-          query: word,
-          filterList: const [],
-          page: 1,
-          source: s,
-          serviceType: 'search',
-          proxyServer: proxy,
-        ),
-      );
-      r['searchCount'] = found?.list.length ?? 0;
-    } catch (_) {}
-
-    try {
-      final detail = await step(
-        'detail',
-        () => svc.get<MManga?>(
-          url: first.link,
-          source: s,
-          serviceType: 'getDetail',
-          proxyServer: proxy,
-        ),
-      );
-      r['chapterCount'] = detail?.chapters?.length ?? 0;
-      // Anime only: resolving stream links is where AES decryption and the
-      // extension server's crypto support get exercised.
-      final episodeUrl = detail?.chapters?.firstOrNull?.url;
-      if (s.itemType == ItemType.anime && episodeUrl != null) {
-        try {
-          final videos = await step(
-            'video',
-            () => svc.get<List<Video>>(
-              url: episodeUrl,
-              source: s,
-              serviceType: 'getVideoList',
-              proxyServer: proxy,
-            ),
-          );
-          r['videoCount'] = videos.length;
-        } catch (_) {}
-      }
-    } catch (_) {}
-
-    final failed = r.keys.any((k) => k.endsWith('Error'));
-    final noSearch = (r['searchCount'] ?? 0) == 0;
-    r['status'] = failed || noSearch ? 'partial' : 'ok';
-  } catch (_) {
-    r['status'] = 'fail';
-  }
+  c.ms.forEach((step, ms) => r['${step}Ms'] = ms);
+  c.errors.forEach((step, e) => r['${step}Error'] = e);
+  const countKeys = {
+    'popular': 'popularCount',
+    'search': 'searchCount',
+    'detail': 'chapterCount',
+    'video': 'videoCount',
+  };
+  c.counts.forEach((step, n) => r[countKeys[step]!] = n);
+  r['status'] = switch (c.issue) {
+    ExtensionIssue.none =>
+      c.errors.isNotEmpty || (c.counts['search'] ?? 0) == 0 ? 'partial' : 'ok',
+    ExtensionIssue.empty => 'empty',
+    _ => 'fail',
+  };
   return r;
 }
 
