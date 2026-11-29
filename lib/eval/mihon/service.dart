@@ -376,13 +376,39 @@ class MihonExtensionService implements ExtensionService {
     }).toList();
   }
 
+  /// Headers forwarded to the extension server with every call. The server
+  /// (v1.1+) applies the forwarded user agent to the extension's own requests,
+  /// replacing the extension's UA — and with none forwarded it falls back to a
+  /// browser UA of its own. Some APIs reject browser UAs (MangaDex answers 403,
+  /// surfacing as "Failed to bypass Cloudflare"), so:
+  /// - with site cookies, send the app UA: a Cloudflare clearance cookie is
+  ///   bound to the UA of the webview that earned it;
+  /// - otherwise send the UA the extension itself declares, if any;
+  /// - otherwise the app UA, as before.
   Map<String, String> getCookie() {
-    final userAgent = settingsRepository.current.userAgent;
-    return {
-      ...MClient.getCookiesPref(source.baseUrl!),
-      'user-agent': ?userAgent,
-    };
+    final cookies = MClient.getCookiesPref(source.baseUrl!);
+    final appUserAgent = settingsRepository.current.userAgent;
+    final userAgent = cookies.isEmpty
+        ? (_declaredUserAgent ?? appUserAgent)
+        : appUserAgent;
+    return {...cookies, 'user-agent': ?userAgent};
   }
+
+  late final String? _declaredUserAgent = () {
+    final raw = source.headers;
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final map = jsonDecode(raw) as Map;
+      for (final e in map.entries) {
+        if (e.key.toString().toLowerCase() == 'user-agent' &&
+            e.value is String &&
+            (e.value as String).isNotEmpty) {
+          return e.value as String;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }();
 }
 
 void hasError(Response response) {
