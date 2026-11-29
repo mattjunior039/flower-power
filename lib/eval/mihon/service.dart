@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:http_interceptor/http_interceptor.dart';
@@ -13,6 +14,7 @@ import 'package:flower_power/models/source.dart';
 import 'package:flower_power/models/video.dart';
 import 'package:flower_power/repositories/settings_repository.dart';
 import 'package:flower_power/services/http/m_client.dart';
+import 'package:flower_power/services/m_extension_server.dart';
 
 import '../../models/manga.dart';
 import '../interface.dart';
@@ -49,20 +51,14 @@ class MihonExtensionService implements ExtensionService {
   @override
   Future<MPages> getPopular(int page) async {
     final name = source.itemType == ItemType.anime ? "Anime" : "Manga";
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: jsonEncode({
-        "method": "getPopular$name",
-        "page": page + 1,
-        "search": "",
-        "preferences": getSourcePreferences(),
-        "data": source.sourceCode,
-        "lang": source.lang,
-        "sourceId": source.id?.toString(),
-      }),
-      headers: getCookie(),
-    );
-    hasError(res);
+    final res = await _dalvik({
+      "method": "getPopular$name",
+      "page": page + 1,
+      "search": "",
+      "preferences": getSourcePreferences(),
+      "lang": source.lang,
+      "sourceId": source.id?.toString(),
+    });
     final data = jsonDecode(res.body) as Map<String, dynamic>;
     final pages = MangaPages.fromJson(data, source.itemType);
     return MPages(
@@ -88,20 +84,14 @@ class MihonExtensionService implements ExtensionService {
   @override
   Future<MPages> getLatestUpdates(int page) async {
     final name = source.itemType == ItemType.anime ? "Anime" : "Manga";
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: jsonEncode({
-        "method": "getLatest$name",
-        "page": page + 1,
-        "search": "",
-        "preferences": getSourcePreferences(),
-        "data": source.sourceCode,
-        "lang": source.lang,
-        "sourceId": source.id?.toString(),
-      }),
-      headers: getCookie(),
-    );
-    hasError(res);
+    final res = await _dalvik({
+      "method": "getLatest$name",
+      "page": page + 1,
+      "search": "",
+      "preferences": getSourcePreferences(),
+      "lang": source.lang,
+      "sourceId": source.id?.toString(),
+    });
     final data = jsonDecode(res.body) as Map<String, dynamic>;
     final pages = MangaPages.fromJson(data, source.itemType);
     return MPages(
@@ -127,21 +117,15 @@ class MihonExtensionService implements ExtensionService {
   @override
   Future<MPages> search(String query, int page, List<dynamic> filters) async {
     final name = source.itemType == ItemType.anime ? "Anime" : "Manga";
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: jsonEncode({
-        "method": "getSearch$name",
-        "page": max(1, page),
-        "search": query,
-        "filterList": _convertFilters(filters),
-        "preferences": getSourcePreferences(),
-        "data": source.sourceCode,
-        "lang": source.lang,
-        "sourceId": source.id?.toString(),
-      }),
-      headers: getCookie(),
-    );
-    hasError(res);
+    final res = await _dalvik({
+      "method": "getSearch$name",
+      "page": max(1, page),
+      "search": query,
+      "filterList": _convertFilters(filters),
+      "preferences": getSourcePreferences(),
+      "lang": source.lang,
+      "sourceId": source.id?.toString(),
+    });
     final data = jsonDecode(res.body) as Map<String, dynamic>;
     final pages = MangaPages.fromJson(data, source.itemType);
     return MPages(
@@ -167,20 +151,14 @@ class MihonExtensionService implements ExtensionService {
   @override
   Future<MManga> getDetail(String url) async {
     final name = source.itemType == ItemType.anime ? "Anime" : "Manga";
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: jsonEncode({
-        "method": "getDetails$name",
-        if (source.itemType == ItemType.manga) "mangaData": {"url": url},
-        if (source.itemType == ItemType.anime) "animeData": {"url": url},
-        "preferences": getSourcePreferences(),
-        "data": source.sourceCode,
-        "lang": source.lang,
-        "sourceId": source.id?.toString(),
-      }),
-      headers: getCookie(),
-    );
-    hasError(res);
+    final res = await _dalvik({
+      "method": "getDetails$name",
+      if (source.itemType == ItemType.manga) "mangaData": {"url": url},
+      if (source.itemType == ItemType.anime) "animeData": {"url": url},
+      "preferences": getSourcePreferences(),
+      "lang": source.lang,
+      "sourceId": source.id?.toString(),
+    });
     final data = jsonDecode(res.body) as Map<String, dynamic>;
     final chapters = await getChapterList(url);
     return MManga(
@@ -209,25 +187,16 @@ class MihonExtensionService implements ExtensionService {
   }
 
   Future<List<MChapter>> getChapterList(String url) async {
-    final reqBody = jsonEncode({
+    final res = await _dalvik({
       "method": source.itemType == ItemType.anime
           ? "getEpisodeList"
           : "getChapterList",
       if (source.itemType == ItemType.manga) "mangaData": {"url": url},
       if (source.itemType == ItemType.anime) "animeData": {"url": url},
       "preferences": getSourcePreferences(),
-      "data": source.sourceCode,
       "lang": source.lang,
       "sourceId": source.id?.toString(),
     });
-    print("Mihon request body: ${reqBody.length > 200 ? "${reqBody.substring(0, 200)}..." : reqBody}");
-    
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: reqBody,
-      headers: getCookie(),
-    );
-    hasError(res);
     final data = jsonDecode(res.body) as List;
     return data
         .map(
@@ -245,38 +214,26 @@ class MihonExtensionService implements ExtensionService {
 
   @override
   Future<List<PageUrl>> getPageList(String url) async {
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: jsonEncode({
-        "method": "getPageList",
-        "chapterData": {"url": url},
-        "preferences": getSourcePreferences(),
-        "data": source.sourceCode,
-        "lang": source.lang,
-        "sourceId": source.id?.toString(),
-      }),
-      headers: getCookie(),
-    );
-    hasError(res);
+    final res = await _dalvik({
+      "method": "getPageList",
+      "chapterData": {"url": url},
+      "preferences": getSourcePreferences(),
+      "lang": source.lang,
+      "sourceId": source.id?.toString(),
+    });
     final data = jsonDecode(res.body) as List;
     return data.map((e) => PageUrl(e['imageUrl'])).toList();
   }
 
   @override
   Future<List<Video>> getVideoList(String url) async {
-    final res = await client.post(
-      Uri.parse("$androidProxyServer/dalvik"),
-      body: jsonEncode({
-        "method": "getVideoList",
-        "episodeData": {"url": url},
-        "preferences": getSourcePreferences(),
-        "data": source.sourceCode,
-        "lang": source.lang,
-        "sourceId": source.id?.toString(),
-      }),
-      headers: getCookie(),
-    );
-    hasError(res);
+    final res = await _dalvik({
+      "method": "getVideoList",
+      "episodeData": {"url": url},
+      "preferences": getSourcePreferences(),
+      "lang": source.lang,
+      "sourceId": source.id?.toString(),
+    });
     final data = jsonDecode(res.body) as List;
     return data.map((e) {
       final tempHeaders =
@@ -374,6 +331,75 @@ class MihonExtensionService implements ExtensionService {
         };
       }
     }).toList();
+  }
+
+  /// Server-issued handles (`X-Mangayomi-Extension-Id`) for extensions the
+  /// server already has loaded. With one, a call sends the handle instead of
+  /// the whole base64 APK (hundreds of KB to MBs, re-encoded and uploaded on
+  /// every request). Keyed by server address too: a restarted server forgets
+  /// its handles and answers 409, and the next call resends the APK.
+  static final _extensionHandles = <String, String>{};
+
+  late final String _handleKey =
+      '${source.id}|${source.version}|${source.sourceCode?.hashCode}';
+
+  static const _dalvikTimeout = Duration(seconds: 120);
+
+  Future<Response> _dalvik(Map<String, dynamic> body) async {
+    final request = <String, dynamic>{
+      ...body,
+      // Picks the right source inside multi-source extensions; the sourceId
+      // we send is a Dart hash the server can't map back.
+      'sourceBaseUrl': ?source.baseUrl,
+    };
+    var server = androidProxyServer;
+    Future<Response> post(Map<String, dynamic> b) async {
+      try {
+        return await _post(server, b);
+      } on SocketException {
+        // Usually the server is still starting (or restarted on a new port):
+        // wait for it, then retry once at its current address.
+        await MExtensionServerPlatform.waitForStartup();
+        final current = settingsRepository.currentOrNull?.androidProxyServer;
+        if (current != null && current.isNotEmpty) server = current;
+        return _post(server, b);
+      }
+    }
+
+    final handle = _extensionHandles['$server|$_handleKey'];
+    if (handle != null) {
+      final res = await post({...request, 'extensionId': handle});
+      if (!_isHandleGone(res)) {
+        hasError(res);
+        return res;
+      }
+      _extensionHandles.remove('$server|$_handleKey');
+    }
+    final res = await post({...request, 'data': source.sourceCode});
+    final issued = res.headers['x-mangayomi-extension-id'];
+    if (res.statusCode == 200 && issued != null && issued.isNotEmpty) {
+      _extensionHandles['$server|$_handleKey'] = issued;
+    }
+    hasError(res);
+    return res;
+  }
+
+  Future<Response> _post(String server, Map<String, dynamic> body) => client
+      .post(
+        Uri.parse('$server/dalvik'),
+        body: jsonEncode(body),
+        headers: getCookie(),
+      )
+      .timeout(_dalvikTimeout);
+
+  static bool _isHandleGone(Response res) {
+    if (res.statusCode == 409) return true;
+    try {
+      final decoded = jsonDecode(res.body);
+      return decoded is Map && decoded['code'] == 409;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Headers forwarded to the extension server with every call. The server

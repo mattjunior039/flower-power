@@ -11,6 +11,20 @@ import 'package:flower_power/utils/platform_utils.dart';
 
 class MExtensionServerPlatform {
   static Future<void>? _iosStartOperation;
+  static Future<void>? _desktopStartOperation;
+
+  /// Resolves once any in-flight server start has finished (successfully or
+  /// not). Extension calls that hit a closed port use this to wait for the
+  /// server instead of failing during the first seconds after launch.
+  static Future<void> waitForStartup() async {
+    var pending = _iosStartOperation ?? _desktopStartOperation;
+    if (pending == null) {
+      // The start is kicked off just after the first frame; give it a moment.
+      await Future.delayed(const Duration(seconds: 1));
+      pending = _iosStartOperation ?? _desktopStartOperation;
+    }
+    await pending;
+  }
   static String? _iosActiveBaseUrl;
 
   WidgetRef ref;
@@ -32,7 +46,11 @@ class MExtensionServerPlatform {
   }
 
   Future<void> startServer({bool forceLocal = false}) {
-    if (!Platform.isIOS) return _startServer();
+    if (!Platform.isIOS) {
+      return _desktopStartOperation ??= _startServer().whenComplete(() {
+        _desktopStartOperation = null;
+      });
+    }
 
     return _iosStartOperation ??=
         _startServer(
@@ -113,8 +131,10 @@ class MExtensionServerPlatform {
   /// Confirms [baseUrl] is actually our extension server rather than some
   /// other service that happened to be handed the same port, by polling for
   /// the "/capabilities" marker unique to it while the JVM finishes starting.
+  /// Allows ~30 s: a cold JVM can be slow, and giving up means killing it and
+  /// cold-starting another one on a new port, which is slower still.
   Future<bool> _isOurServer(String baseUrl) async {
-    for (var i = 0; i < 20; i++) {
+    for (var i = 0; i < 40; i++) {
       try {
         final res = await http
             .get(Uri.parse("$baseUrl/capabilities"))
