@@ -2579,6 +2579,88 @@ class AppLocalizationsEs extends AppLocalizations {
   String get update_files => 'Actualizar archivos';
 
   @override
+  String get ext_check_title => 'Comprobar extensiones';
+
+  @override
+  String get ext_check_subtitle =>
+      'Prueba la exploración, la búsqueda y los detalles de cada extensión instalada';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Comprobando $done de $total';
+  }
+
+  @override
+  String get ext_check_again => 'Comprobar de nuevo';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Funcionan ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Requieren atención ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Requiere configuración';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Termina de configurarla en los ajustes de la extensión.';
+
+  @override
+  String get ext_issue_cloudflare => 'Bloqueada por Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Abre el sitio una vez en el navegador integrado para superar la verificación. Se reintentará al volver.';
+
+  @override
+  String get ext_issue_server => 'El servidor de extensiones no está activo';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Inicia el servidor de extensiones para usar esta extensión.';
+
+  @override
+  String get ext_issue_site_down => 'Sitio inaccesible';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'El sitio no responde ahora mismo. Inténtalo más tarde.';
+
+  @override
+  String get ext_issue_broken => 'Extensión rota';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Ya no funciona con el sitio. Busca una actualización de la extensión.';
+
+  @override
+  String get ext_issue_timeout => 'Sin respuesta';
+
+  @override
+  String get ext_issue_timeout_hint => 'El sitio tardó demasiado en responder.';
+
+  @override
+  String get ext_issue_empty => 'Sin resultados';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'La extensión se cargó pero no devolvió nada.';
+
+  @override
+  String get ext_action_settings => 'Abrir ajustes';
+
+  @override
+  String get ext_action_site => 'Abrir sitio';
+
+  @override
+  String get ext_action_server => 'Servidor de extensiones';
+
+  @override
   String source_no_response(int seconds) {
     return 'Sin respuesta tras $seconds s';
   }
@@ -6052,6 +6134,88 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get update_files => 'Actualizar archivos';
+
+  @override
+  String get ext_check_title => 'Comprobar extensiones';
+
+  @override
+  String get ext_check_subtitle =>
+      'Prueba la exploración, la búsqueda y los detalles de cada extensión instalada';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Comprobando $done de $total';
+  }
+
+  @override
+  String get ext_check_again => 'Comprobar de nuevo';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Funcionan ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Requieren atención ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Requiere configuración';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Termina de configurarla en los ajustes de la extensión.';
+
+  @override
+  String get ext_issue_cloudflare => 'Bloqueada por Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Abre el sitio una vez en el navegador integrado para superar la verificación. Se reintentará al volver.';
+
+  @override
+  String get ext_issue_server => 'El servidor de extensiones no está activo';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Inicia el servidor de extensiones para usar esta extensión.';
+
+  @override
+  String get ext_issue_site_down => 'Sitio inaccesible';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'El sitio no responde ahora mismo. Inténtalo más tarde.';
+
+  @override
+  String get ext_issue_broken => 'Extensión rota';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Ya no funciona con el sitio. Busca una actualización de la extensión.';
+
+  @override
+  String get ext_issue_timeout => 'Sin respuesta';
+
+  @override
+  String get ext_issue_timeout_hint => 'El sitio tardó demasiado en responder.';
+
+  @override
+  String get ext_issue_empty => 'Sin resultados';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'La extensión se cargó pero no devolvió nada.';
+
+  @override
+  String get ext_action_settings => 'Abrir ajustes';
+
+  @override
+  String get ext_action_site => 'Abrir sitio';
+
+  @override
+  String get ext_action_server => 'Servidor de extensiones';
 
   @override
   String source_no_response(int seconds) {

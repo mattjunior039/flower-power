@@ -87,6 +87,17 @@ class BrowseSScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                  ListTile(
+                    onTap: () => context.push('/extensionCheck'),
+                    title: Text(l10n.ext_check_title),
+                    subtitle: Text(
+                      l10n.ext_check_subtitle,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: context.secondaryColor,
+                      ),
+                    ),
+                  ),
                   if (!animeOnly)
                     ListTile(
                       onTap: () {

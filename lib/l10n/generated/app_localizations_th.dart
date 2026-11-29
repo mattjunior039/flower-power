@@ -2543,6 +2543,86 @@ class AppLocalizationsTh extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'ตรวจสอบส่วนขยาย';
+
+  @override
+  String get ext_check_subtitle =>
+      'ทดสอบการเรียกดู การค้นหา และรายละเอียดของส่วนขยายที่ติดตั้งทุกตัว';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'กำลังตรวจ $done จาก $total';
+  }
+
+  @override
+  String get ext_check_again => 'ตรวจอีกครั้ง';
+
+  @override
+  String ext_check_working(int count) {
+    return 'ใช้งานได้ ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'ต้องดูแล ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'ต้องตั้งค่า';
+
+  @override
+  String get ext_issue_setup_hint => 'ตั้งค่าให้เสร็จในการตั้งค่าของส่วนขยาย';
+
+  @override
+  String get ext_issue_cloudflare => 'ถูก Cloudflare บล็อก';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'เปิดเว็บไซต์ในเบราว์เซอร์ในตัวหนึ่งครั้งเพื่อผ่านการตรวจ ระบบจะลองใหม่เมื่อคุณกลับมา';
+
+  @override
+  String get ext_issue_server => 'เซิร์ฟเวอร์ส่วนขยายไม่ได้ทำงาน';
+
+  @override
+  String get ext_issue_server_hint =>
+      'เริ่มเซิร์ฟเวอร์ส่วนขยายเพื่อใช้ส่วนขยายนี้';
+
+  @override
+  String get ext_issue_site_down => 'เข้าถึงเว็บไซต์ไม่ได้';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'เว็บไซต์ไม่ตอบสนองในขณะนี้ ลองใหม่ภายหลัง';
+
+  @override
+  String get ext_issue_broken => 'ส่วนขยายใช้งานไม่ได้';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'ใช้กับเว็บไซต์ไม่ได้แล้ว ตรวจหาอัปเดตของส่วนขยาย';
+
+  @override
+  String get ext_issue_timeout => 'ไม่มีการตอบสนอง';
+
+  @override
+  String get ext_issue_timeout_hint => 'เว็บไซต์ใช้เวลาตอบนานเกินไป';
+
+  @override
+  String get ext_issue_empty => 'ไม่มีผลลัพธ์';
+
+  @override
+  String get ext_issue_empty_hint => 'ส่วนขยายโหลดแล้วแต่ไม่ส่งคืนอะไรเลย';
+
+  @override
+  String get ext_action_settings => 'เปิดการตั้งค่า';
+
+  @override
+  String get ext_action_site => 'เปิดเว็บไซต์';
+
+  @override
+  String get ext_action_server => 'เซิร์ฟเวอร์ส่วนขยาย';
+
+  @override
   String source_no_response(int seconds) {
     return 'ไม่มีการตอบสนองหลังจาก $seconds วินาที';
   }

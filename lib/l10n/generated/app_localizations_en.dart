@@ -2541,6 +2541,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'Check extensions';
+
+  @override
+  String get ext_check_subtitle =>
+      'Test browsing, search and details for every installed extension';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Checking $done of $total';
+  }
+
+  @override
+  String get ext_check_again => 'Check again';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Working ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Need attention ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Needs setup';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Finish setting it up in the extension\'s settings.';
+
+  @override
+  String get ext_issue_cloudflare => 'Blocked by Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Open the site once in the built-in browser to pass the check. It retries when you come back.';
+
+  @override
+  String get ext_issue_server => 'Extension server not running';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Start the extension server to use this extension.';
+
+  @override
+  String get ext_issue_site_down => 'Site unreachable';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'The site isn\'t responding right now. Try again later.';
+
+  @override
+  String get ext_issue_broken => 'Extension broken';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'It no longer works with the site. Check for an extension update.';
+
+  @override
+  String get ext_issue_timeout => 'No response';
+
+  @override
+  String get ext_issue_timeout_hint => 'The site took too long to answer.';
+
+  @override
+  String get ext_issue_empty => 'No results';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'The extension loaded but returned nothing.';
+
+  @override
+  String get ext_action_settings => 'Open settings';
+
+  @override
+  String get ext_action_site => 'Open site';
+
+  @override
+  String get ext_action_server => 'Extension server';
+
+  @override
   String source_no_response(int seconds) {
     return 'No response after $seconds s';
   }

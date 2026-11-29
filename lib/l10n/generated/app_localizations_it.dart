@@ -2577,6 +2577,89 @@ class AppLocalizationsIt extends AppLocalizations {
   String get update_files => 'Aggiorna file';
 
   @override
+  String get ext_check_title => 'Controlla estensioni';
+
+  @override
+  String get ext_check_subtitle =>
+      'Verifica navigazione, ricerca e dettagli di ogni estensione installata';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Controllo $done di $total';
+  }
+
+  @override
+  String get ext_check_again => 'Controlla di nuovo';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Funzionanti ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Da sistemare ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Configurazione necessaria';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Completa la configurazione nelle impostazioni dell\'estensione.';
+
+  @override
+  String get ext_issue_cloudflare => 'Bloccata da Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Apri il sito una volta nel browser integrato per superare il controllo. Riproverà al tuo ritorno.';
+
+  @override
+  String get ext_issue_server => 'Server delle estensioni non avviato';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Avvia il server delle estensioni per usare questa estensione.';
+
+  @override
+  String get ext_issue_site_down => 'Sito non raggiungibile';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Il sito non risponde al momento. Riprova più tardi.';
+
+  @override
+  String get ext_issue_broken => 'Estensione non funzionante';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Non funziona più con il sito. Cerca un aggiornamento dell\'estensione.';
+
+  @override
+  String get ext_issue_timeout => 'Nessuna risposta';
+
+  @override
+  String get ext_issue_timeout_hint =>
+      'Il sito ha impiegato troppo tempo a rispondere.';
+
+  @override
+  String get ext_issue_empty => 'Nessun risultato';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'L\'estensione si è caricata ma non ha restituito nulla.';
+
+  @override
+  String get ext_action_settings => 'Apri impostazioni';
+
+  @override
+  String get ext_action_site => 'Apri sito';
+
+  @override
+  String get ext_action_server => 'Server delle estensioni';
+
+  @override
   String source_no_response(int seconds) {
     return 'Nessuna risposta dopo $seconds s';
   }

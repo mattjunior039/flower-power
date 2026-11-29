@@ -2550,6 +2550,87 @@ class AppLocalizationsAs extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'এক্সটেনচন পৰীক্ষা কৰক';
+
+  @override
+  String get ext_check_subtitle =>
+      'ইনষ্টল কৰা প্ৰতিটো এক্সটেনচনৰ ব্ৰাউজিং, সন্ধান আৰু বিৱৰণ পৰীক্ষা কৰক';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$totalৰ ভিতৰত $done পৰীক্ষা কৰা হৈছে';
+  }
+
+  @override
+  String get ext_check_again => 'পুনৰ পৰীক্ষা কৰক';
+
+  @override
+  String ext_check_working(int count) {
+    return 'কাম কৰি আছে ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'মনোযোগ প্ৰয়োজন ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'ছেটআপ প্ৰয়োজন';
+
+  @override
+  String get ext_issue_setup_hint => 'এক্সটেনচনৰ ছেটিংছত ছেটআপ সম্পূৰ্ণ কৰক।';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflareএ অৱৰোধ কৰিছে';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'পৰীক্ষা পাৰ হ\'বলৈ বিল্ট-ইন ব্ৰাউজাৰত ছাইটটো এবাৰ খোলক। আপুনি ঘূৰি আহিলে পুনৰ চেষ্টা কৰা হ\'ব।';
+
+  @override
+  String get ext_issue_server => 'এক্সটেনচন ছাৰ্ভাৰ চলি থকা নাই';
+
+  @override
+  String get ext_issue_server_hint =>
+      'এই এক্সটেনচন ব্যৱহাৰ কৰিবলৈ এক্সটেনচন ছাৰ্ভাৰ আৰম্ভ কৰক।';
+
+  @override
+  String get ext_issue_site_down => 'ছাইটটোত উপনীত হ\'ব পৰা নাই';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'ছাইটটোৱে এতিয়া সঁহাৰি দিয়া নাই। পিছত চেষ্টা কৰক।';
+
+  @override
+  String get ext_issue_broken => 'এক্সটেনচন বিকল';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'ই ছাইটটোৰ সৈতে আৰু কাম নকৰে। এক্সটেনচন আপডেট চাওক।';
+
+  @override
+  String get ext_issue_timeout => 'কোনো সঁহাৰি নাই';
+
+  @override
+  String get ext_issue_timeout_hint => 'ছাইটটোৱে উত্তৰ দিবলৈ বহু সময় ল\'লে।';
+
+  @override
+  String get ext_issue_empty => 'কোনো ফলাফল নাই';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'এক্সটেনচন ল\'ড হ\'ল কিন্তু একো ঘূৰাই নিদিলে।';
+
+  @override
+  String get ext_action_settings => 'ছেটিংছ খোলক';
+
+  @override
+  String get ext_action_site => 'ছাইট খোলক';
+
+  @override
+  String get ext_action_server => 'এক্সটেনচন ছাৰ্ভাৰ';
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds ছেকেণ্ডৰ পিছতো কোনো সঁহাৰি নাই';
   }

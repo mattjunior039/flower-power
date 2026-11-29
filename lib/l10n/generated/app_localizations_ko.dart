@@ -2495,6 +2495,83 @@ class AppLocalizationsKo extends AppLocalizations {
   String get update_files => '파일 업데이트';
 
   @override
+  String get ext_check_title => '확장 기능 점검';
+
+  @override
+  String get ext_check_subtitle => '설치된 모든 확장 기능의 탐색, 검색, 상세 정보를 테스트합니다';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total개 중 $done개 점검 중';
+  }
+
+  @override
+  String get ext_check_again => '다시 점검';
+
+  @override
+  String ext_check_working(int count) {
+    return '작동함 ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return '확인 필요 ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => '설정 필요';
+
+  @override
+  String get ext_issue_setup_hint => '확장 기능 설정에서 설정을 완료하세요.';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare에 차단됨';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      '내장 브라우저에서 사이트를 한 번 열어 확인을 통과하세요. 돌아오면 다시 시도합니다.';
+
+  @override
+  String get ext_issue_server => '확장 서버가 실행되지 않음';
+
+  @override
+  String get ext_issue_server_hint => '이 확장 기능을 사용하려면 확장 서버를 시작하세요.';
+
+  @override
+  String get ext_issue_site_down => '사이트에 연결할 수 없음';
+
+  @override
+  String get ext_issue_site_down_hint => '사이트가 지금 응답하지 않습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get ext_issue_broken => '확장 기능 오류';
+
+  @override
+  String get ext_issue_broken_hint =>
+      '더 이상 사이트에서 작동하지 않습니다. 확장 기능 업데이트를 확인하세요.';
+
+  @override
+  String get ext_issue_timeout => '응답 없음';
+
+  @override
+  String get ext_issue_timeout_hint => '사이트 응답이 너무 오래 걸렸습니다.';
+
+  @override
+  String get ext_issue_empty => '결과 없음';
+
+  @override
+  String get ext_issue_empty_hint => '확장 기능이 로드되었지만 아무것도 반환하지 않았습니다.';
+
+  @override
+  String get ext_action_settings => '설정 열기';
+
+  @override
+  String get ext_action_site => '사이트 열기';
+
+  @override
+  String get ext_action_server => '확장 서버';
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds초 동안 응답 없음';
   }

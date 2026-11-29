@@ -4663,6 +4663,144 @@ abstract class AppLocalizations {
   /// **'Update files'**
   String get update_files;
 
+  /// No description provided for @ext_check_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check extensions'**
+  String get ext_check_title;
+
+  /// No description provided for @ext_check_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test browsing, search and details for every installed extension'**
+  String get ext_check_subtitle;
+
+  /// No description provided for @ext_check_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {done} of {total}'**
+  String ext_check_progress(int done, int total);
+
+  /// No description provided for @ext_check_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get ext_check_again;
+
+  /// No description provided for @ext_check_working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working ({count})'**
+  String ext_check_working(int count);
+
+  /// No description provided for @ext_check_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Need attention ({count})'**
+  String ext_check_attention(int count);
+
+  /// No description provided for @ext_issue_setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs setup'**
+  String get ext_issue_setup;
+
+  /// No description provided for @ext_issue_setup_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting it up in the extension\'s settings.'**
+  String get ext_issue_setup_hint;
+
+  /// No description provided for @ext_issue_cloudflare.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by Cloudflare'**
+  String get ext_issue_cloudflare;
+
+  /// No description provided for @ext_issue_cloudflare_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the site once in the built-in browser to pass the check. It retries when you come back.'**
+  String get ext_issue_cloudflare_hint;
+
+  /// No description provided for @ext_issue_server.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension server not running'**
+  String get ext_issue_server;
+
+  /// No description provided for @ext_issue_server_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the extension server to use this extension.'**
+  String get ext_issue_server_hint;
+
+  /// No description provided for @ext_issue_site_down.
+  ///
+  /// In en, this message translates to:
+  /// **'Site unreachable'**
+  String get ext_issue_site_down;
+
+  /// No description provided for @ext_issue_site_down_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The site isn\'t responding right now. Try again later.'**
+  String get ext_issue_site_down_hint;
+
+  /// No description provided for @ext_issue_broken.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension broken'**
+  String get ext_issue_broken;
+
+  /// No description provided for @ext_issue_broken_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'It no longer works with the site. Check for an extension update.'**
+  String get ext_issue_broken_hint;
+
+  /// No description provided for @ext_issue_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get ext_issue_timeout;
+
+  /// No description provided for @ext_issue_timeout_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The site took too long to answer.'**
+  String get ext_issue_timeout_hint;
+
+  /// No description provided for @ext_issue_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get ext_issue_empty;
+
+  /// No description provided for @ext_issue_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The extension loaded but returned nothing.'**
+  String get ext_issue_empty_hint;
+
+  /// No description provided for @ext_action_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get ext_action_settings;
+
+  /// No description provided for @ext_action_site.
+  ///
+  /// In en, this message translates to:
+  /// **'Open site'**
+  String get ext_action_site;
+
+  /// No description provided for @ext_action_server.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension server'**
+  String get ext_action_server;
+
   /// No description provided for @source_no_response.
   ///
   /// In en, this message translates to:

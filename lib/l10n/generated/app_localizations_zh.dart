@@ -2469,6 +2469,81 @@ class AppLocalizationsZh extends AppLocalizations {
   String get update_files => '更新文件';
 
   @override
+  String get ext_check_title => '检查扩展';
+
+  @override
+  String get ext_check_subtitle => '测试每个已安装扩展的浏览、搜索和详情';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '正在检查第 $done/$total 个';
+  }
+
+  @override
+  String get ext_check_again => '重新检查';
+
+  @override
+  String ext_check_working(int count) {
+    return '正常 ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return '需要处理 ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => '需要设置';
+
+  @override
+  String get ext_issue_setup_hint => '请在扩展设置中完成设置。';
+
+  @override
+  String get ext_issue_cloudflare => '被 Cloudflare 拦截';
+
+  @override
+  String get ext_issue_cloudflare_hint => '在内置浏览器中打开该网站一次以通过验证，返回后会自动重试。';
+
+  @override
+  String get ext_issue_server => '扩展服务器未运行';
+
+  @override
+  String get ext_issue_server_hint => '启动扩展服务器以使用此扩展。';
+
+  @override
+  String get ext_issue_site_down => '无法访问网站';
+
+  @override
+  String get ext_issue_site_down_hint => '网站目前没有响应，请稍后再试。';
+
+  @override
+  String get ext_issue_broken => '扩展已损坏';
+
+  @override
+  String get ext_issue_broken_hint => '它已无法用于该网站，请检查扩展更新。';
+
+  @override
+  String get ext_issue_timeout => '无响应';
+
+  @override
+  String get ext_issue_timeout_hint => '网站响应时间过长。';
+
+  @override
+  String get ext_issue_empty => '无结果';
+
+  @override
+  String get ext_issue_empty_hint => '扩展已加载但没有返回任何内容。';
+
+  @override
+  String get ext_action_settings => '打开设置';
+
+  @override
+  String get ext_action_site => '打开网站';
+
+  @override
+  String get ext_action_server => '扩展服务器';
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds 秒内无响应';
   }
