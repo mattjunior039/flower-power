@@ -88,6 +88,9 @@ void main(List<String> args) async {
           'FlutterError: ${details.exceptionAsString()}\n${details.stack}',
           logLevel: LogLevel.error,
         );
+        // A cover or thumbnail that 404s is a dead link, not a crash. Keep it in
+        // the log, but don't let it bury real failures in the crash reports.
+        if (details.library == 'image resource service') return;
         CrashReports.record(
           source: 'FlutterError',
           error: details.exceptionAsString(),
