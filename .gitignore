@@ -67,3 +67,6 @@ scratch/
 *.sh
 *.ipa
 *.dmg
+
+# Extension scripts published from this repo (extensions/index.json)
+!extensions/**/*.js
