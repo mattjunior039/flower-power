@@ -64,29 +64,26 @@ class HistoryRepository {
   Future<List<History>> getAllAsync() =>
       isar.historys.filter().idIsNotNull().findAll();
 
+  // History stores its own (indexed) itemType, so filter on that instead of
+  // traversing chapter -> manga links for every row on every history write.
   Stream<List<History>> watchByItemType(ItemType itemType) => isar.historys
       .filter()
-      .idIsNotNull()
-      .and()
-      .chapter((q) => q.manga((q) => q.itemTypeEqualTo(itemType)))
+      .itemTypeEqualTo(itemType)
       .watch(fireImmediately: true);
 
-  // idIsNotNull() removed — every Isar document has a non-null id.
-  // The itemType hash-index on History + the link traversal does the filtering.
+  // Only follow the manga link when there is a name to match.
   Stream<List<History>> watchByItemTypeAndSearch(
     ItemType itemType,
     String search,
-  ) => isar.historys
-      .filter()
-      .chapter(
-        (q) => q.manga(
-          (q) => q
-              .itemTypeEqualTo(itemType)
-              .and()
-              .nameContains(search, caseSensitive: false),
-        ),
-      )
-      .watch(fireImmediately: true);
+  ) {
+    final byType = isar.historys.filter().itemTypeEqualTo(itemType);
+    final query = search.isEmpty
+        ? byType
+        : byType.and().chapter(
+            (q) => q.manga((q) => q.nameContains(search, caseSensitive: false)),
+          );
+    return query.watch(fireImmediately: true);
+  }
 
   Future<List<Id>> getIdsByItemType(ItemType itemType) => isar.historys
       .filter()

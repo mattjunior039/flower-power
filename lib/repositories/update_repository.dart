@@ -53,35 +53,40 @@ class UpdateRepository {
       .idProperty()
       .findAll();
 
-  // Filter unread in the query itself — loading every linked chapter with
-  // loadSync() in the builder ran N+1 sync DB reads on the always-mounted nav
-  // bar for every update write.
-  Stream<List<Update>> watchUnreadExcludingHiddenItemTypes({
+  /// Unread updates, minus hidden item types, as a live count. The nav badge
+  /// only shows a number, so this re-counts natively on change instead of
+  /// deserializing every matching update (and its links) into a list.
+  Stream<int> watchUnreadCountExcludingHiddenItemTypes({
     required bool hideManga,
     required bool hideAnime,
     required bool hideNovel,
-  }) => isar.updates
-      .filter()
-      .optional(
-        hideManga,
-        (q) => q.chapter(
-          (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.manga)),
-        ),
-      )
-      .optional(
-        hideAnime,
-        (q) => q.chapter(
-          (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.anime)),
-        ),
-      )
-      .optional(
-        hideNovel,
-        (q) => q.chapter(
-          (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.novel)),
-        ),
-      )
-      .chapter((c) => c.not().isReadEqualTo(true))
-      .watch(fireImmediately: true);
+  }) {
+    final query = isar.updates
+        .filter()
+        .optional(
+          hideManga,
+          (q) => q.chapter(
+            (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.manga)),
+          ),
+        )
+        .optional(
+          hideAnime,
+          (q) => q.chapter(
+            (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.anime)),
+          ),
+        )
+        .optional(
+          hideNovel,
+          (q) => q.chapter(
+            (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.novel)),
+          ),
+        )
+        .chapter((c) => c.not().isReadEqualTo(true))
+        .build();
+    return query
+        .watchLazy(fireImmediately: true)
+        .asyncMap((_) => query.count());
+  }
 
   Stream<List<Update>> watchByMangaIds(List<int> mangaIds) => isar.updates
       .filter()
