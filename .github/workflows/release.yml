@@ -525,6 +525,17 @@ jobs:
       - build-and-release-linux-deb
     if: ${{ !cancelled() }}
     steps:
+      - name: Checkout (for CHANGELOG.md)
+        uses: actions/checkout@v4
+
+      # The newest CHANGELOG.md section becomes the release notes, which the
+      # app's update dialog shows; GitHub's generated list follows it.
+      - name: Extract release notes
+        run: |
+          awk '/^## /{n++; next} n==1' CHANGELOG.md > release_notes.md
+          if [ ! -s release_notes.md ]; then echo "See the changes below." > release_notes.md; fi
+          cat release_notes.md
+
       - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
@@ -541,6 +552,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           artifacts: "release-assets/*"
+          bodyFile: release_notes.md
           generateReleaseNotes: true
           allowUpdates: true
 
