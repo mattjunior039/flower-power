@@ -977,6 +977,10 @@
   "files_installed": "Files installed",
   "files_missing": "Files missing",
   "update_files": "Update files",
+  "source_no_response": "No response after {seconds} s",
+  "@source_no_response": {
+    "placeholders": {"seconds": {"type": "int"}}
+  },
   "extension_server_outdated_title": "Extension server update needed",
   "extension_server_outdated_body": "Up-to-date extensions need extension server v{required} or newer. Installed: v{installed}.",
   "@extension_server_outdated_body": {

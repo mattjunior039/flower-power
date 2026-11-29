@@ -695,6 +695,7 @@
   "extension_server_files_ready": "Extension server files are ready.",
   "webview": "Webview",
   "update_files": "Update files",
+  "source_no_response": "ไม่มีการตอบสนองหลังจาก {seconds} วินาที",
   "extension_server_outdated_title": "ต้องอัปเดตเซิร์ฟเวอร์ส่วนขยาย",
   "extension_server_outdated_body": "ส่วนขยายเวอร์ชันล่าสุดต้องใช้เซิร์ฟเวอร์ส่วนขยาย v{required} ขึ้นไป ติดตั้งอยู่: v{installed}",
   "checking_files": "Checking files",

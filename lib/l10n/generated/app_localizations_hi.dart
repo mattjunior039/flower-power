@@ -2551,6 +2551,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String source_no_response(int seconds) {
+    return '$seconds सेकंड बाद भी कोई जवाब नहीं';
+  }
+
+  @override
   String get extension_server_outdated_title =>
       'एक्सटेंशन सर्वर अपडेट करना ज़रूरी है';
 

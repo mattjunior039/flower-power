@@ -2495,6 +2495,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get update_files => '파일 업데이트';
 
   @override
+  String source_no_response(int seconds) {
+    return '$seconds초 동안 응답 없음';
+  }
+
+  @override
   String get extension_server_outdated_title => '확장 서버 업데이트 필요';
 
   @override

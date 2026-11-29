@@ -795,6 +795,7 @@
   "files_installed": "文件已安装",
   "files_missing": "文件缺失",
   "update_files": "更新文件",
+  "source_no_response": "{seconds} 秒内无响应",
   "extension_server_outdated_title": "需要更新扩展服务器",
   "extension_server_outdated_body": "最新扩展需要扩展服务器 v{required} 或更高版本。已安装：v{installed}。",
   "up_to_date": "已是最新",

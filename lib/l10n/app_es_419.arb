@@ -794,6 +794,7 @@
   "files_installed": "Archivos instalados",
   "files_missing": "Archivos faltantes",
   "update_files": "Actualizar archivos",
+  "source_no_response": "Sin respuesta tras {seconds} s",
   "extension_server_outdated_title": "Se necesita actualizar el servidor de extensiones",
   "extension_server_outdated_body": "Las extensiones actualizadas necesitan el servidor de extensiones v{required} o posterior. Instalado: v{installed}.",
   "up_to_date": "Actualizado",

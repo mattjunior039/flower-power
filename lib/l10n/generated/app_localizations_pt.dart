@@ -2573,6 +2573,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get update_files => 'Atualizar arquivos';
 
   @override
+  String source_no_response(int seconds) {
+    return 'Sem resposta após $seconds s';
+  }
+
+  @override
   String get extension_server_outdated_title =>
       'É necessário atualizar o servidor de extensões';
 
@@ -6033,6 +6038,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get update_files => 'Atualizar arquivos';
+
+  @override
+  String source_no_response(int seconds) {
+    return 'Sem resposta após $seconds s';
+  }
 
   @override
   String get extension_server_outdated_title =>

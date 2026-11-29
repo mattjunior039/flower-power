@@ -4663,6 +4663,12 @@ abstract class AppLocalizations {
   /// **'Update files'**
   String get update_files;
 
+  /// No description provided for @source_no_response.
+  ///
+  /// In en, this message translates to:
+  /// **'No response after {seconds} s'**
+  String source_no_response(int seconds);
+
   /// No description provided for @extension_server_outdated_title.
   ///
   /// In en, this message translates to:

@@ -2543,6 +2543,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String source_no_response(int seconds) {
+    return 'ไม่มีการตอบสนองหลังจาก $seconds วินาที';
+  }
+
+  @override
   String get extension_server_outdated_title => 'ต้องอัปเดตเซิร์ฟเวอร์ส่วนขยาย';
 
   @override

@@ -968,6 +968,7 @@
   "files_installed": "파일 설치됨",
   "files_missing": "파일 누락됨",
   "update_files": "파일 업데이트",
+  "source_no_response": "{seconds}초 동안 응답 없음",
   "extension_server_outdated_title": "확장 서버 업데이트 필요",
   "extension_server_outdated_body": "최신 확장 기능을 사용하려면 확장 서버 v{required} 이상이 필요합니다. 설치됨: v{installed}",
   "up_to_date": "최신 상태",

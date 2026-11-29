@@ -2555,6 +2555,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get update_files => 'تحديث الملفات';
 
   @override
+  String source_no_response(int seconds) {
+    return 'لا توجد استجابة بعد $seconds ث';
+  }
+
+  @override
   String get extension_server_outdated_title => 'يلزم تحديث خادم الإضافات';
 
   @override
