@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flower_power/utils/extension_health_check.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flower_power/utils/constant.dart';
 import 'package:flower_power/utils/platform_utils.dart';
@@ -223,7 +224,11 @@ class _MainScreenState extends ConsumerState<MainScreen> {
     // check hit the network; delay them so they don't compete with the first
     // paint and the initial library queries.
     Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
+      // Dev checks compare runs; don't let launch auto-updates move the
+      // installed versions underneath them.
+      if (mounted &&
+          extensionHealthCheckOutput == null &&
+          extensionUpdateCheckOutput == null) {
         for (var type in ItemType.values) {
           ref.read(
             fetchItemSourcesListProvider(
