@@ -1003,6 +1003,11 @@
   "ext_action_settings": "Open settings",
   "ext_action_site": "Open site",
   "ext_action_server": "Extension server",
+  "download_ahead_title": "Download ahead while reading",
+  "download_ahead_subtitle": "Download the next chapters in the background so they open instantly, even without a connection",
+  "download_ahead_off": "Off",
+  "download_ahead_value": "Next chapters: {count}",
+  "@download_ahead_value": {"placeholders": {"count": {"type": "int"}}},
   "source_no_response": "No response after {seconds} s",
   "@source_no_response": {
     "placeholders": {"seconds": {"type": "int"}}

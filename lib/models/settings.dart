@@ -111,6 +111,10 @@ class Settings {
 
   bool? downloadOnlyOnWifi;
 
+  /// How many upcoming chapters to download in the background while reading
+  /// (0 = off). Respects [downloadOnlyOnWifi].
+  int? downloadAheadChapters;
+
   bool? saveAsCBZArchive;
 
   bool? deleteDownloadAfterReading;
@@ -489,6 +493,7 @@ class Settings {
     this.onlyIncludePinnedSources = false,
     this.pureBlackDarkMode = false,
     this.downloadOnlyOnWifi = false,
+    this.downloadAheadChapters = 0,
     this.saveAsCBZArchive = false,
     this.deleteDownloadAfterReading = false,
     this.concurrentDownloads = 2,
@@ -732,6 +737,7 @@ class Settings {
     doubleTapAnimationSpeed = json['doubleTapAnimationSpeed'];
     downloadLocation = json['downloadLocation'];
     downloadOnlyOnWifi = json['downloadOnlyOnWifi'];
+    downloadAheadChapters = json['downloadAheadChapters'];
     concurrentDownloads = json['concurrentDownloads'];
     allowConcurrentDownloads = json['allowConcurrentDownloads'] ?? true;
     downloadDelaySeconds = json['downloadDelaySeconds'] ?? 0;
@@ -1053,6 +1059,7 @@ class Settings {
     'doubleTapAnimationSpeed': doubleTapAnimationSpeed,
     'downloadLocation': downloadLocation,
     'downloadOnlyOnWifi': downloadOnlyOnWifi,
+    'downloadAheadChapters': downloadAheadChapters,
     'concurrentDownloads': concurrentDownloads,
     'allowConcurrentDownloads': allowConcurrentDownloads,
     'downloadDelaySeconds': downloadDelaySeconds,

@@ -2637,6 +2637,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get ext_action_server => 'Server ekstensi';
 
   @override
+  String get download_ahead_title => 'Unduh lebih dulu saat membaca';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Unduh bab berikutnya di latar belakang agar langsung terbuka, bahkan tanpa koneksi';
+
+  @override
+  String get download_ahead_off => 'Mati';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Bab berikutnya: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'Tidak ada respons setelah $seconds dtk';
   }

@@ -2655,6 +2655,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ext_action_server => 'Servidor de extensões';
 
   @override
+  String get download_ahead_title => 'Transferir antecipadamente ao ler';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Transfere os próximos capítulos em segundo plano para abrirem de imediato, mesmo sem ligação';
+
+  @override
+  String get download_ahead_off => 'Desativado';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Próximos capítulos: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'Sem resposta após $seconds s';
   }
@@ -6202,6 +6217,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get ext_action_server => 'Servidor de extensões';
+
+  @override
+  String get download_ahead_title => 'Baixar adiantado durante a leitura';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Baixa os próximos capítulos em segundo plano para abrirem na hora, mesmo sem conexão';
+
+  @override
+  String get download_ahead_off => 'Desativado';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Próximos capítulos: $count';
+  }
 
   @override
   String source_no_response(int seconds) {

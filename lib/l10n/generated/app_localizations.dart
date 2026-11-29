@@ -4801,6 +4801,30 @@ abstract class AppLocalizations {
   /// **'Extension server'**
   String get ext_action_server;
 
+  /// No description provided for @download_ahead_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Download ahead while reading'**
+  String get download_ahead_title;
+
+  /// No description provided for @download_ahead_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the next chapters in the background so they open instantly, even without a connection'**
+  String get download_ahead_subtitle;
+
+  /// No description provided for @download_ahead_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get download_ahead_off;
+
+  /// No description provided for @download_ahead_value.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapters: {count}'**
+  String download_ahead_value(int count);
+
   /// No description provided for @source_no_response.
   ///
   /// In en, this message translates to:

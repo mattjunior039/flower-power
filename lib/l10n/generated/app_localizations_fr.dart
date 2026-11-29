@@ -2665,6 +2665,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ext_action_server => 'Serveur d\'extensions';
 
   @override
+  String get download_ahead_title =>
+      'Télécharger à l\'avance pendant la lecture';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Télécharge les chapitres suivants en arrière-plan pour qu\'ils s\'ouvrent instantanément, même sans connexion';
+
+  @override
+  String get download_ahead_off => 'Désactivé';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Chapitres suivants : $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'Aucune réponse après $seconds s';
   }

@@ -2641,6 +2641,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ext_action_server => 'Uzantı sunucusu';
 
   @override
+  String get download_ahead_title => 'Okurken önceden indir';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Sonraki bölümleri arka planda indirerek bağlantı olmadan da anında açılmalarını sağla';
+
+  @override
+  String get download_ahead_off => 'Kapalı';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Sonraki bölümler: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds sn sonra yanıt yok';
   }

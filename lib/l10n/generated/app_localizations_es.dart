@@ -2661,6 +2661,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ext_action_server => 'Servidor de extensiones';
 
   @override
+  String get download_ahead_title => 'Descargar por adelantado al leer';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Descarga los siguientes capítulos en segundo plano para que se abran al instante, incluso sin conexión';
+
+  @override
+  String get download_ahead_off => 'Desactivado';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Siguientes capítulos: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'Sin respuesta tras $seconds s';
   }
@@ -6216,6 +6231,21 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get ext_action_server => 'Servidor de extensiones';
+
+  @override
+  String get download_ahead_title => 'Descargar por adelantado al leer';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Descarga los siguientes capítulos en segundo plano para que se abran al instante, incluso sin conexión';
+
+  @override
+  String get download_ahead_off => 'Desactivado';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Siguientes capítulos: $count';
+  }
 
   @override
   String source_no_response(int seconds) {
