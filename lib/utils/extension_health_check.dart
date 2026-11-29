@@ -9,6 +9,7 @@ import 'package:flower_power/models/manga.dart';
 import 'package:flower_power/models/update.dart';
 import 'package:flower_power/repositories/update_repository.dart';
 import 'package:isar_community/isar.dart';
+import 'package:flower_power/models/settings.dart';
 import 'package:flower_power/models/source.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:flower_power/repositories/source_repository.dart';
@@ -72,7 +73,44 @@ const _defaultConcurrency = 4;
 int get _concurrency =>
     int.tryParse(_devSetting('FP_EXT_CONCURRENCY') ?? '') ?? _defaultConcurrency;
 
+/// FP_INSTALL_REPO=<index url>: before checking, install every manga source
+/// from that repo through the normal install path (as tapping Install does).
+Future<void> _installFromRepo(WidgetRef ref, String url) async {
+  final repo = Repo(jsonUrl: url);
+  final proxy = ref.read(androidProxyServerStateProvider);
+  // Lists the repo's sources (adds them, not installed)...
+  await fetchSourcesList(
+    refresh: true,
+    androidProxyServer: proxy,
+    autoUpdateExtensions: false,
+    itemType: ItemType.manga,
+    repo: repo,
+  );
+  // ...then installs each one.
+  final listed = SourceRepository().getAll().where(
+    (s) => s.repo?.jsonUrl == url && s.isAdded != true,
+  );
+  for (final s in listed) {
+    await fetchSourcesList(
+      id: s.id,
+      refresh: true,
+      androidProxyServer: proxy,
+      autoUpdateExtensions: false,
+      itemType: ItemType.manga,
+      repo: repo,
+    );
+  }
+}
+
 Future<void> runExtensionHealthCheck(WidgetRef ref, String outPath) async {
+  final installRepo = _devSetting('FP_INSTALL_REPO');
+  if (installRepo != null) {
+    try {
+      await _installFromRepo(ref, installRepo);
+    } catch (e, st) {
+      await File('$outPath.install-error.txt').writeAsString('$e\n$st');
+    }
+  }
   final started = DateTime.now();
   final sources = SourceRepository()
       .getAllOrInstalled(installedOnly: true)
@@ -81,13 +119,23 @@ Future<void> runExtensionHealthCheck(WidgetRef ref, String outPath) async {
         final engine = _devSetting('FP_EXT_ENGINE');
         return engine == null || s.sourceCodeLanguage.name == engine;
       })
+      .where((s) {
+        // FP_EXT_NAME: only sources whose name contains this text.
+        final name = _devSetting('FP_EXT_NAME');
+        return name == null || (s.name ?? '').contains(name);
+      })
       .toList();
 
   // Mihon sources need the local extension server.
   if (sources.any((s) => s.sourceCodeLanguage == SourceCodeLanguage.mihon)) {
-    try {
-      await MExtensionServerPlatform(ref).startServer();
-    } catch (_) {}
+    // FP_EXT_NO_SERVER_WAIT=1: don't wait for the server to come up first,
+    // like a user opening an extension right after launch.
+    final start = MExtensionServerPlatform(ref).startServer();
+    if (_devSetting('FP_EXT_NO_SERVER_WAIT') == null) {
+      try {
+        await start;
+      } catch (_) {}
+    }
   }
   final proxy = ref.read(androidProxyServerStateProvider);
 
