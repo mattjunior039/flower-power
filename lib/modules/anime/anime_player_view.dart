@@ -840,6 +840,9 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     }
     final dir = await provider.getMpvDirectory();
     String scriptsDir = path.join(dir!.path, 'scripts');
+    // The scripts folder only exists once the bundled mpv config has been
+    // unpacked; don't crash on every episode open if it hasn't been.
+    await Directory(scriptsDir).create(recursive: true);
     final mpvFile = File('$scriptsDir/init_custom_buttons.lua');
     final content = StringBuffer();
     content.writeln("""local lua_modules = mp.find_config_file('scripts')

@@ -465,7 +465,11 @@ class CustomExtendedNetworkImageProvider
       return tryDecodeDataUri(key.url);
     }
     try {
-      final Uri resolved = Uri.base.resolve(key.url);
+      // Protocol-relative links ("//cdn.example.com/x.jpg") resolve against
+      // Uri.base, which is file:/// on desktop, so they never loaded.
+      final Uri resolved = Uri.base.resolve(
+        key.url.startsWith('//') ? 'https:${key.url}' : key.url,
+      );
       final StreamedResponse? response = await _tryGetResponse(resolved);
 
       if (response == null || response.statusCode != HttpStatus.ok) {
