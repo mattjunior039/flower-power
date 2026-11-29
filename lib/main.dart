@@ -40,6 +40,8 @@ import 'package:flower_power/services/library_updater.dart';
 import 'package:flower_power/services/sync_server.dart';
 import 'package:flower_power/services/http/m_client.dart';
 import 'package:flower_power/services/m_extension_server.dart';
+import 'package:flower_power/repositories/update_repository.dart';
+import 'package:flower_power/utils/app_identity_migration.dart';
 import 'package:flower_power/utils/extension_health_check.dart';
 import 'package:flower_power/services/download_manager/download_isolate_pool.dart';
 import 'package:flower_power/src/rust/frb_generated.dart';
@@ -114,6 +116,9 @@ void main(List<String> args) async {
         return true; // handled — prevent app termination
       };
 
+      // Before anything opens per-app files (window geometry, the database):
+      // move data left under the pre-rename desktop app id.
+      await migrateLegacyAppData();
       MediaKit.ensureInitialized();
       await RustLib.init();
       // Detect Android TV / leanback so the UI can branch on form factor.
@@ -216,6 +221,7 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   // launch rather than gating on a version check - once caught up it's just
   // six empty indexed lookups, so there's no real cost to checking again.
   unawaited(backfillMissingClientIds());
+  unawaited(updateRepository.backfillItemTypes());
   // Only size the pool here. The 6 worker isolates (each initialising the
   // Rust bridge) start on the first download, which the pool already does.
   DownloadIsolatePool.configure(poolSize: 6);
@@ -267,9 +273,10 @@ class _MyAppState extends ConsumerState<MyApp>
     return AppExitResponse.exit;
   }
 
-  Future<void> _stopExtensionServer() => MExtensionServerPlatform(ref)
-      .stopServer()
-      .timeout(const Duration(seconds: 3), onTimeout: () {});
+  Future<void> _stopExtensionServer() =>
+      MExtensionServerPlatform(ref)
+          .stopServer()
+          .timeout(const Duration(seconds: 3), onTimeout: () {});
   StreamSubscription<Uri>? _linkSubscription;
   Uri? lastUri;
 
@@ -312,10 +319,14 @@ class _MyAppState extends ConsumerState<MyApp>
 
     final healthCheckOut = extensionHealthCheckOutput;
     final updateCheckOut = extensionUpdateCheckOutput;
-    if (healthCheckOut != null || updateCheckOut != null) {
+    final dbCheckOut = dbCheckOutput;
+    if (healthCheckOut != null ||
+        updateCheckOut != null ||
+        dbCheckOut != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await Future.delayed(const Duration(seconds: 3));
         try {
+          if (dbCheckOut != null) await runDbCheck(dbCheckOut);
           if (updateCheckOut != null) {
             await runExtensionUpdateCheck(ref, updateCheckOut);
           }
@@ -323,6 +334,7 @@ class _MyAppState extends ConsumerState<MyApp>
             await runExtensionHealthCheck(ref, healthCheckOut);
           }
         } finally {
+          await _stopExtensionServer();
           exit(0);
         }
       });
