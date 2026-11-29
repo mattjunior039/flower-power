@@ -8,6 +8,8 @@ update dialog shows. Keep it written for people using the app.
 ### Faster
 - Browsing, searching and opening titles is noticeably faster, especially for Mihon extensions. The app now reuses connections and loaded extensions instead of starting from scratch every time.
 - Global search checks more extensions at once and no longer waits forever on one that doesn't answer.
+- Pages load faster on weak mobile data or Wi-Fi: the page you're looking at downloads first, the reader adapts how many pages it fetches at once to your connection, and stalled downloads are retried instead of hanging.
+- **New: Download ahead while reading** (Settings → Downloads). Downloads the next 1–3 chapters in the background so they open instantly, even if your signal drops. Respects "Only on Wi-Fi".
 
 ### Extensions
 - **New: Check extensions** (Settings → Browse). Tests every installed extension and lists the ones that need attention, each with the reason and a one-tap fix.
@@ -20,6 +22,7 @@ update dialog shows. Keep it written for people using the app.
 - Scheduled backups now also run while the app stays open, not only at launch.
 - "Update all" for extensions keeps going if you leave the screen.
 - Cover images with links starting with `//` load again.
+- Library covers from some extensions no longer go blank after restarting the app.
 - Quitting the app on desktop also stops the extension server.
 - The torrent server works on macOS 12 and later.
 
