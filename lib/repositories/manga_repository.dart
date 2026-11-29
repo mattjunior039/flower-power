@@ -565,6 +565,7 @@ class MangaRepository {
                 continue;
               }
               u.mangaId = primary.id;
+              u.itemType = primary.itemType;
               u.chapter.value = kept;
               isar.updates.putSync(u);
               u.chapter.saveSync();
