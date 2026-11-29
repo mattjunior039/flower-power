@@ -68,14 +68,22 @@ build_macos() {
     fi
     
     mkdir -p ../macos/Frameworks
+
+    # Match the app's deployment target. Without this the dylib targets the
+    # build machine's macOS (it shipped as minos 26.0) and won't load on older
+    # systems the app supports.
+    local MACOS_MIN=12.0
+    MACOS_ENV=(env MACOSX_DEPLOYMENT_TARGET=$MACOS_MIN
+        CGO_CFLAGS="-mmacosx-version-min=$MACOS_MIN"
+        CGO_LDFLAGS="-mmacosx-version-min=$MACOS_MIN")
     
     # Build ARM64
     log_info "Building macOS ARM64..."
-    CGO_ENABLED=1 GOARCH=arm64 go build -buildmode=c-shared -ldflags="-s -w" -trimpath -o libmtorrentserver_arm64.dylib ./binding/desktop
+    CGO_ENABLED=1 GOARCH=arm64 "${MACOS_ENV[@]}" go build -buildmode=c-shared -ldflags="-s -w" -trimpath -o libmtorrentserver_arm64.dylib ./binding/desktop
     
     # Build AMD64
     log_info "Building macOS AMD64..."
-    CGO_ENABLED=1 GOARCH=amd64 go build -buildmode=c-shared -ldflags="-s -w" -trimpath -o libmtorrentserver_amd64.dylib ./binding/desktop
+    CGO_ENABLED=1 GOARCH=amd64 "${MACOS_ENV[@]}" go build -buildmode=c-shared -ldflags="-s -w" -trimpath -o libmtorrentserver_amd64.dylib ./binding/desktop
     
     # Create universal binary
     if command -v lipo &> /dev/null; then

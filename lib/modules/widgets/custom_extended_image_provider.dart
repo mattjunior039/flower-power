@@ -533,6 +533,14 @@ class CustomExtendedNetworkImageProvider
     ).send(request);
 
     if (response.statusCode != HttpStatus.ok) {
+      // A dead link stays dead: retrying a 404/410 with the other client only
+      // doubled how long it took to fail.
+      if (response.statusCode == HttpStatus.notFound ||
+          response.statusCode == HttpStatus.gone) {
+        return response;
+      }
+      // Release the first attempt's connection before retrying.
+      unawaited(response.stream.listen(null).cancel());
       final retryRequest = Request('GET', resolved);
       retryRequest.headers.addAll(optimizedHeaders);
       final res = await MClient.init(

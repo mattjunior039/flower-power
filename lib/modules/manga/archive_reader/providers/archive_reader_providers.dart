@@ -119,7 +119,7 @@ Future<void> _scanDirectoryRecursive(
   required Future<void> Function(String path) onArchiveFound,
 }) async {
   try {
-    final entities = dir.listSync();
+    final entities = await dir.list(followLinks: false).toList();
 
     for (final entity in entities) {
       if (entity is Directory) {
@@ -302,7 +302,7 @@ Future<LocalArchive> _extractFromImageFolder(String path) async {
     ..extensionType = LocalExtensionType.folder
     ..name = p.basename(path)
     ..images = images
-    ..coverImage = imageFiles.first.readAsBytesSync();
+    ..coverImage = await imageFiles.first.readAsBytes();
 }
 
 /// Extract images from an archive file
@@ -398,7 +398,7 @@ _extractMetadataFromImageFolder(String path) async {
     throw Exception('No images found in folder: $path');
   }
 
-  final cover = images.first.readAsBytesSync();
+  final cover = await images.first.readAsBytes();
   return (p.basename(path), LocalExtensionType.folder, cover, path);
 }
 
