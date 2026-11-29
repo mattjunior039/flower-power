@@ -3,7 +3,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:http/http.dart' as http show ClientException;
+import 'package:http/http.dart' as http show ClientException, get;
 import 'package:http_interceptor/http_interceptor.dart';
 import 'package:flower_power/eval/http_response_extensions.dart';
 import 'package:flower_power/eval/model/filter.dart';
@@ -347,6 +347,20 @@ class MihonExtensionService implements ExtensionService {
 
   static const _dalvikTimeout = Duration(seconds: 120);
 
+  /// How long a call waits for a starting/resuming server before giving up.
+  static const _serverWaitLimit = Duration(seconds: 60);
+
+  static Future<bool> _serverAnswers(String server) async {
+    try {
+      final res = await http
+          .get(Uri.parse('$server/'))
+          .timeout(const Duration(seconds: 2));
+      return res.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<Response> _dalvik(Map<String, dynamic> body) async {
     final request = <String, dynamic>{
       ...body,
@@ -357,13 +371,22 @@ class MihonExtensionService implements ExtensionService {
     var server = androidProxyServer;
     Future<Response> post(Map<String, dynamic> b) async {
       Future<Response> retryOnRecoveredServer() async {
-        // The server is still starting or restarted on a new port: wait for
-        // any start in progress, then retry once at its current address.
-        // (Restarting it from here was tried and killed a server that was
-        // still booting on iOS.)
+        // The server is still starting, resuming after the app was in the
+        // background (the iOS server pauses there and takes a while to come
+        // back), or restarted on a new port. Wait until it answers, then
+        // retry once at its current address. (Restarting it from here was
+        // tried and killed a server that was still booting on iOS.)
         await MExtensionServerPlatform.waitForStartup();
-        final current = settingsRepository.currentOrNull?.androidProxyServer;
-        if (current != null && current.isNotEmpty) server = current;
+        final deadline = DateTime.now().add(_serverWaitLimit);
+        while (true) {
+          final current = settingsRepository.currentOrNull?.androidProxyServer;
+          if (current != null && current.isNotEmpty) server = current;
+          if (await _serverAnswers(server) ||
+              DateTime.now().isAfter(deadline)) {
+            break;
+          }
+          await Future.delayed(const Duration(seconds: 1));
+        }
         return _post(server, b);
       }
 
