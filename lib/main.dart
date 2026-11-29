@@ -39,6 +39,7 @@ import 'package:flower_power/services/library_updater.dart';
 import 'package:flower_power/services/sync_server.dart';
 import 'package:flower_power/services/http/m_client.dart';
 import 'package:flower_power/services/m_extension_server.dart';
+import 'package:flower_power/utils/extension_health_check.dart';
 import 'package:flower_power/services/download_manager/m_downloader.dart';
 import 'package:flower_power/src/rust/frb_generated.dart';
 import 'package:flower_power/utils/discord_rpc.dart';
@@ -279,11 +280,33 @@ class _MyAppState extends ConsumerState<MyApp>
     // stay quiet: launch is already busy, and these walk data or hit network.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(const Duration(seconds: 5), () {
-        if (!mounted) return;
+        if (!mounted ||
+            extensionHealthCheckOutput != null ||
+            extensionUpdateCheckOutput != null) {
+          return;
+        }
         unawaited(autoUpdateLibraryIfDue(ref));
         unawaited(autoSyncIfDue(ref));
       });
     });
+
+    final healthCheckOut = extensionHealthCheckOutput;
+    final updateCheckOut = extensionUpdateCheckOutput;
+    if (healthCheckOut != null || updateCheckOut != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await Future.delayed(const Duration(seconds: 3));
+        try {
+          if (updateCheckOut != null) {
+            await runExtensionUpdateCheck(ref, updateCheckOut);
+          }
+          if (healthCheckOut != null) {
+            await runExtensionHealthCheck(ref, healthCheckOut);
+          }
+        } finally {
+          exit(0);
+        }
+      });
+    }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!Platform.isIOS ||

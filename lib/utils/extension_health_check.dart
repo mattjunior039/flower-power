@@ -1,0 +1,245 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flower_power/eval/model/m_manga.dart';
+import 'package:flower_power/eval/model/m_pages.dart';
+import 'package:flower_power/models/source.dart';
+import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:flower_power/repositories/source_repository.dart';
+import 'package:flower_power/services/fetch_sources_list.dart';
+import 'package:flower_power/services/isolate_service.dart';
+import 'package:flower_power/services/m_extension_server.dart';
+
+/// Developer-only extension smoke test.
+///
+/// Enabled by launching the app binary with `FP_EXT_HEALTHCHECK=<output.json>`
+/// in the environment. Every installed source is run through popular -> search
+/// -> detail using the same code path as the UI, each step timed and bounded
+/// by a timeout, and a JSON report is written to the given path before the
+/// app exits. Has no effect when the variable is unset.
+String? get extensionHealthCheckOutput {
+  final v = Platform.environment['FP_EXT_HEALTHCHECK'];
+  return (v == null || v.isEmpty) ? null : v;
+}
+
+const _stepTimeout = Duration(seconds: 45);
+const _concurrency = 4;
+
+Future<void> runExtensionHealthCheck(WidgetRef ref, String outPath) async {
+  final started = DateTime.now();
+  final sources = SourceRepository()
+      .getAllOrInstalled(installedOnly: true)
+      .where((s) => s.isLocal != true && !(s.name == 'local' && s.lang == ''))
+      .toList();
+
+  // Mihon sources need the local extension server.
+  if (sources.any((s) => s.sourceCodeLanguage == SourceCodeLanguage.mihon)) {
+    try {
+      await MExtensionServerPlatform(ref).startServer();
+    } catch (_) {}
+  }
+  final proxy = ref.read(androidProxyServerStateProvider);
+
+  final results = <Map<String, dynamic>>[];
+  final queue = [...sources];
+  Future<void> worker() async {
+    while (queue.isNotEmpty) {
+      final s = queue.removeAt(0);
+      results.add(await _checkSource(s, proxy));
+      await _write(outPath, started, sources.length, results, done: false);
+    }
+  }
+
+  await Future.wait(List.generate(_concurrency, (_) => worker()));
+  await _write(outPath, started, sources.length, results, done: true);
+}
+
+Future<Map<String, dynamic>> _checkSource(Source s, String proxy) async {
+  final r = <String, dynamic>{
+    'name': s.name,
+    'lang': s.lang,
+    'type': s.itemType.name,
+    'engine': s.sourceCodeLanguage.name,
+    'version': s.version,
+    'baseUrl': s.baseUrl,
+    'cloudflare': s.hasCloudflare ?? false,
+  };
+
+  Future<T> step<T>(String name, Future<T> Function() fn) async {
+    final sw = Stopwatch()..start();
+    try {
+      final v = await fn().timeout(_stepTimeout);
+      r['${name}Ms'] = sw.elapsedMilliseconds;
+      return v;
+    } catch (e) {
+      r['${name}Ms'] = sw.elapsedMilliseconds;
+      r['${name}Error'] = _short(e);
+      rethrow;
+    }
+  }
+
+  final svc = getIsolateService;
+  try {
+    final popular = await step(
+      'popular',
+      () => svc.get<MPages?>(
+        page: 1,
+        source: s,
+        serviceType: 'getPopular',
+        proxyServer: proxy,
+      ),
+    );
+    final list = popular?.list ?? const [];
+    r['popularCount'] = list.length;
+    if (list.isEmpty) {
+      r['status'] = 'empty';
+      return r;
+    }
+
+    final first = list.first;
+    final word = (first.name ?? '')
+        .split(RegExp(r'\s+'))
+        .firstWhere((w) => w.length >= 3, orElse: () => first.name ?? 'a');
+    r['searchQuery'] = word;
+    try {
+      final found = await step(
+        'search',
+        () => svc.get<MPages?>(
+          query: word,
+          filterList: const [],
+          page: 1,
+          source: s,
+          serviceType: 'search',
+          proxyServer: proxy,
+        ),
+      );
+      r['searchCount'] = found?.list.length ?? 0;
+    } catch (_) {}
+
+    try {
+      final detail = await step(
+        'detail',
+        () => svc.get<MManga?>(
+          url: first.link,
+          source: s,
+          serviceType: 'getDetail',
+          proxyServer: proxy,
+        ),
+      );
+      r['chapterCount'] = detail?.chapters?.length ?? 0;
+    } catch (_) {}
+
+    final failed = r.keys.any((k) => k.endsWith('Error'));
+    final noSearch = (r['searchCount'] ?? 0) == 0;
+    r['status'] = failed || noSearch ? 'partial' : 'ok';
+  } catch (_) {
+    r['status'] = 'fail';
+  }
+  return r;
+}
+
+String _short(Object e) {
+  final s = e is TimeoutException ? 'timeout after ${_stepTimeout.inSeconds}s' : e.toString();
+  return s.length > 300 ? '${s.substring(0, 300)}…' : s;
+}
+
+Future<void> _write(
+  String path,
+  DateTime started,
+  int total,
+  List<Map<String, dynamic>> results, {
+  required bool done,
+}) async {
+  final f = File(path);
+  await f.parent.create(recursive: true);
+  await f.writeAsString(
+    const JsonEncoder.withIndent('  ').convert({
+      'done': done,
+      'startedAt': started.toIso8601String(),
+      'elapsedMs': DateTime.now().difference(started).inMilliseconds,
+      'total': total,
+      'checked': results.length,
+      'results': results,
+    }),
+  );
+}
+
+/// Developer-only reproduction of the extension "Update" button.
+///
+/// Enabled with `FP_EXT_UPDATECHECK=<output.json>` and optionally
+/// `FP_EXT_UPDATECHECK_MATCH=<comma-separated substrings of repo URLs>`.
+/// For each installed source from a matching repo, runs the same
+/// `fetchSourcesList(id: ...)` call the Update button makes, against every
+/// configured repo of that item type, and records what happened.
+String? get extensionUpdateCheckOutput {
+  final v = Platform.environment['FP_EXT_UPDATECHECK'];
+  return (v == null || v.isEmpty) ? null : v;
+}
+
+Future<void> runExtensionUpdateCheck(WidgetRef ref, String outPath) async {
+  final match = (Platform.environment['FP_EXT_UPDATECHECK_MATCH'] ?? '')
+      .split(',')
+      .map((e) => e.trim().toLowerCase())
+      .where((e) => e.isNotEmpty)
+      .toList();
+  final repo = SourceRepository();
+  final sources = repo.getAllOrInstalled(installedOnly: true).where((s) {
+    final url = (s.repo?.jsonUrl ?? '').toLowerCase();
+    return match.isEmpty || match.any(url.contains);
+  }).toList();
+
+  final proxy = ref.read(androidProxyServerStateProvider);
+  try {
+    await MExtensionServerPlatform(ref).startServer();
+  } catch (_) {}
+
+  final results = <Map<String, dynamic>>[];
+  final started = DateTime.now();
+  for (final s in sources) {
+    final r = <String, dynamic>{
+      'name': s.name,
+      'lang': s.lang,
+      'id': s.id,
+      'type': s.itemType.name,
+      'engine': s.sourceCodeLanguage.name,
+      'repo': s.repo?.jsonUrl,
+      'versionBefore': s.version,
+      'versionLastBefore': s.versionLast,
+    };
+    final repos = ref.read(extensionsRepoStateProvider(s.itemType));
+    r['configuredRepos'] = repos.map((e) => e.jsonUrl).toList();
+    r['sourceRepoConfigured'] = repos.any((e) => e.jsonUrl == s.repo?.jsonUrl);
+    final attempts = <Map<String, dynamic>>[];
+    for (final rp in repos) {
+      final a = <String, dynamic>{'repo': rp.jsonUrl};
+      final sw = Stopwatch()..start();
+      try {
+        await fetchSourcesList(
+          id: s.id,
+          refresh: true,
+          androidProxyServer: proxy,
+          autoUpdateExtensions: false,
+          itemType: s.itemType,
+          repo: rp,
+        ).timeout(const Duration(seconds: 120));
+        a['ok'] = true;
+      } catch (e) {
+        a['error'] = _short(e);
+      }
+      a['ms'] = sw.elapsedMilliseconds;
+      attempts.add(a);
+    }
+    r['attempts'] = attempts;
+    final after = repo.getById(s.id!);
+    r['versionAfter'] = after?.version;
+    r['versionLastAfter'] = after?.versionLast;
+    r['codeLenBefore'] = s.sourceCode?.length;
+    r['codeLenAfter'] = after?.sourceCode?.length;
+    r['updated'] = after?.version != s.version;
+    results.add(r);
+    await _write(outPath, started, sources.length, results, done: false);
+  }
+  await _write(outPath, started, sources.length, results, done: true);
+}
