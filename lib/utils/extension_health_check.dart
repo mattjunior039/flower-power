@@ -5,7 +5,9 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flower_power/eval/model/m_manga.dart';
 import 'package:flower_power/eval/model/m_pages.dart';
+import 'package:flower_power/models/manga.dart';
 import 'package:flower_power/models/source.dart';
+import 'package:flower_power/models/video.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:flower_power/repositories/source_repository.dart';
 import 'package:flower_power/services/fetch_sources_list.dart';
@@ -129,6 +131,23 @@ Future<Map<String, dynamic>> _checkSource(Source s, String proxy) async {
         ),
       );
       r['chapterCount'] = detail?.chapters?.length ?? 0;
+      // Anime only: resolving stream links is where AES decryption and the
+      // extension server's crypto support get exercised.
+      final episodeUrl = detail?.chapters?.firstOrNull?.url;
+      if (s.itemType == ItemType.anime && episodeUrl != null) {
+        try {
+          final videos = await step(
+            'video',
+            () => svc.get<List<Video>>(
+              url: episodeUrl,
+              source: s,
+              serviceType: 'getVideoList',
+              proxyServer: proxy,
+            ),
+          );
+          r['videoCount'] = videos.length;
+        } catch (_) {}
+      }
     } catch (_) {}
 
     final failed = r.keys.any((k) => k.endsWith('Error'));
