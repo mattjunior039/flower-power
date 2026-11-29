@@ -13,6 +13,7 @@ import 'package:flower_power/models/source.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:flower_power/repositories/source_repository.dart';
 import 'package:flower_power/services/extension_check.dart';
+import 'package:flower_power/services/stale_proxy_images.dart';
 import 'package:flower_power/services/fetch_sources_list.dart';
 import 'package:flower_power/services/m_extension_server.dart';
 
@@ -260,4 +261,60 @@ Future<void> runDbCheck(String outPath) async {
   out['total'] = await isar.updates.count();
   await File(outPath)
       .writeAsString(const JsonEncoder.withIndent('  ').convert(out));
+}
+
+/// Developer-only: `FP_COVER_CHECK=<output.json>` tries the stale-cover
+/// refresh on every library entry whose cover is an extension-server proxy
+/// link, after starting the extension server, and records what happened.
+String? get coverCheckOutput => _devSetting('FP_COVER_CHECK');
+
+Future<void> runCoverCheck(WidgetRef ref, String outPath) async {
+  try {
+    await MExtensionServerPlatform(ref).startServer();
+  } catch (_) {}
+  final rows = <Map<String, dynamic>>[];
+  final mangas = await isar.mangas
+      .filter()
+      .imageUrlStartsWith('http://127.0.0.1:')
+      .findAll();
+  for (final m in mangas) {
+    final before = m.imageUrl!;
+    final sw = Stopwatch()..start();
+    final fresh = await refreshStaleProxyImage(
+      before,
+    ).timeout(const Duration(seconds: 60), onTimeout: () => null);
+    final after = (await isar.mangas.get(m.id!))?.imageUrl;
+    String? fetch;
+    if (after != null) {
+      try {
+        final client = HttpClient()
+          ..connectionTimeout = const Duration(seconds: 10);
+        final res = await client
+            .getUrl(Uri.parse(withCurrentServerPort(after)))
+            .then((r) => r.close())
+            .timeout(const Duration(seconds: 20));
+        fetch = 'HTTP ${res.statusCode} ${res.headers.contentType}';
+        await res.drain<void>();
+      } catch (e) {
+        fetch = e.toString();
+      }
+    }
+    rows.add({
+      'name': m.name,
+      'source': m.source,
+      'favorite': m.favorite,
+      'before': before,
+      'fresh': fresh,
+      'after': after,
+      'fetchAfter': fetch,
+      'ms': sw.elapsedMilliseconds,
+    });
+    await File(outPath).writeAsString(jsonEncode({'partial': true, 'entries': rows}));
+  }
+  await File(outPath).writeAsString(
+    const JsonEncoder.withIndent('  ').convert({
+      'server': ref.read(androidProxyServerStateProvider),
+      'entries': rows,
+    }),
+  );
 }

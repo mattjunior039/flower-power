@@ -230,6 +230,7 @@ class _MainScreenState extends ConsumerState<MainScreen> {
       // installed versions underneath them.
       if (mounted &&
           extensionHealthCheckOutput == null &&
+          coverCheckOutput == null &&
           extensionUpdateCheckOutput == null) {
         for (var type in ItemType.values) {
           ref.read(

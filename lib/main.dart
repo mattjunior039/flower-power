@@ -310,7 +310,8 @@ class _MyAppState extends ConsumerState<MyApp>
       Future.delayed(const Duration(seconds: 5), () {
         if (!mounted ||
             extensionHealthCheckOutput != null ||
-            extensionUpdateCheckOutput != null) {
+            extensionUpdateCheckOutput != null ||
+            coverCheckOutput != null) {
           return;
         }
         unawaited(autoUpdateLibraryIfDue(ref));
@@ -321,13 +322,16 @@ class _MyAppState extends ConsumerState<MyApp>
     final healthCheckOut = extensionHealthCheckOutput;
     final updateCheckOut = extensionUpdateCheckOutput;
     final dbCheckOut = dbCheckOutput;
+    final coverCheckOut = coverCheckOutput;
     if (healthCheckOut != null ||
         updateCheckOut != null ||
-        dbCheckOut != null) {
+        dbCheckOut != null ||
+        coverCheckOut != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await Future.delayed(const Duration(seconds: 3));
         try {
           if (dbCheckOut != null) await runDbCheck(dbCheckOut);
+          if (coverCheckOut != null) await runCoverCheck(ref, coverCheckOut);
           if (updateCheckOut != null) {
             await runExtensionUpdateCheck(ref, updateCheckOut);
           }
