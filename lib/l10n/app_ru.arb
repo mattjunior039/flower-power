@@ -792,6 +792,8 @@
   "files_installed": "Файлы установлены",
   "files_missing": "Файлы отсутствуют",
   "update_files": "Обновить файлы",
+  "extension_server_outdated_title": "Требуется обновить сервер расширений",
+  "extension_server_outdated_body": "Актуальным расширениям нужен сервер расширений v{required} или новее. Установлен: v{installed}.",
   "up_to_date": "Обновлено",
   "choose_location": "Выберите местоположение",
   "import_existing_jar": "Импортировать существующий JAR",

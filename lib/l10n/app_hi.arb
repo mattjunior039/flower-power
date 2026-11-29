@@ -793,6 +793,8 @@
   "files_installed": "Files installed",
   "files_missing": "फ़ाइलें गायब हैं",
   "update_files": "Update files",
+  "extension_server_outdated_title": "एक्सटेंशन सर्वर अपडेट करना ज़रूरी है",
+  "extension_server_outdated_body": "नवीनतम एक्सटेंशन के लिए एक्सटेंशन सर्वर v{required} या नया संस्करण चाहिए। इंस्टॉल किया गया: v{installed}।",
   "up_to_date": "अप-टू-डेट",
   "choose_location": "स्थान चुनें",
   "import_existing_jar": "मौजूदा JAR आयात करें",

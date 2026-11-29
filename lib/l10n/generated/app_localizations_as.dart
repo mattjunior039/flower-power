@@ -2551,11 +2551,11 @@ class AppLocalizationsAs extends AppLocalizations {
 
   @override
   String get extension_server_outdated_title =>
-      'Extension server update needed';
+      'এক্সটেনচন ছাৰ্ভাৰ আপডেট কৰাটো প্ৰয়োজন';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return 'শেহতীয়া এক্সটেনচনৰ বাবে এক্সটেনচন ছাৰ্ভাৰ v$required বা তাতকৈ নতুন সংস্কৰণ লাগে। ইনষ্টল কৰা আছে: v$installed।';
   }
 
   @override

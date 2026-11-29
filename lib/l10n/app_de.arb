@@ -395,6 +395,8 @@
   "files_installed": "Dateien installiert",
   "files_missing": "Dateien fehlen",
   "update_files": "Dateien aktualisieren",
+  "extension_server_outdated_title": "Update des Erweiterungsservers erforderlich",
+  "extension_server_outdated_body": "Aktuelle Erweiterungen benötigen den Erweiterungsserver v{required} oder neuer. Installiert: v{installed}.",
   "up_to_date": "Aktuell",
   "choose_location": "Speicherort wählen",
   "import_existing_jar": "Vorhandene JAR importieren",

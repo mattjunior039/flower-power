@@ -801,6 +801,8 @@
   "extension_server_files_ready": "Extension server files are ready.",
   "webview": "Webview",
   "update_files": "Update files",
+  "extension_server_outdated_title": "拡張機能サーバーの更新が必要です",
+  "extension_server_outdated_body": "最新の拡張機能には拡張機能サーバー v{required} 以降が必要です。インストール済み: v{installed}",
   "checking_files": "Checking files",
   "downloaded_bundle_missing_expected_files": "The downloaded bundle does not contain the expected files.",
   "android_proxy_server_mihon": "Android Proxy Server (Mihon)",

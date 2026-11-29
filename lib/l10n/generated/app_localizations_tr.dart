@@ -2560,11 +2560,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get extension_server_outdated_title =>
-      'Extension server update needed';
+      'Uzantı sunucusu güncellemesi gerekli';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return 'Güncel uzantılar, uzantı sunucusu v$required veya daha yeni bir sürüm gerektirir. Yüklü: v$installed.';
   }
 
   @override

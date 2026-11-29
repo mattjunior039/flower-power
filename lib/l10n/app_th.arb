@@ -695,6 +695,8 @@
   "extension_server_files_ready": "Extension server files are ready.",
   "webview": "Webview",
   "update_files": "Update files",
+  "extension_server_outdated_title": "ต้องอัปเดตเซิร์ฟเวอร์ส่วนขยาย",
+  "extension_server_outdated_body": "ส่วนขยายเวอร์ชันล่าสุดต้องใช้เซิร์ฟเวอร์ส่วนขยาย v{required} ขึ้นไป ติดตั้งอยู่: v{installed}",
   "checking_files": "Checking files",
   "downloaded_bundle_missing_expected_files": "The downloaded bundle does not contain the expected files.",
   "android_proxy_server_mihon": "Android Proxy Server (Mihon)",

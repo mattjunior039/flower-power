@@ -792,6 +792,8 @@
   "files_installed": "Dosyalar yüklendi",
   "files_missing": "Dosyalar eksik",
   "update_files": "Dosyaları güncelle",
+  "extension_server_outdated_title": "Uzantı sunucusu güncellemesi gerekli",
+  "extension_server_outdated_body": "Güncel uzantılar, uzantı sunucusu v{required} veya daha yeni bir sürüm gerektirir. Yüklü: v{installed}.",
   "up_to_date": "Güncel",
   "choose_location": "Konum seç",
   "import_existing_jar": "Mevcut JAR dosyasını içe aktar",
