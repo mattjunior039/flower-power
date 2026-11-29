@@ -4,7 +4,9 @@ import 'package:flower_power/utils/extension_health_check.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flower_power/utils/constant.dart';
 import 'package:flower_power/utils/platform_utils.dart';
+
 import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -1137,10 +1139,10 @@ class _MobileBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = _getBottomNavigationHeight(isLongPressed, location);
-    
+
     if (Platform.isIOS) {
       if (height == 0) return const SizedBox.shrink();
-      
+
       final destinations = buildNavigationWidgetsMobile(ref, dest, context);
       final items = destinations.map((d) {
         if (d is NavigationDestination) {
@@ -1150,7 +1152,10 @@ class _MobileBottomNavigation extends StatelessWidget {
             label: d.label,
           );
         }
-        return const BottomNavigationBarItem(icon: SizedBox.shrink(), label: '');
+        return const BottomNavigationBarItem(
+          icon: SizedBox.shrink(),
+          label: '',
+        );
       }).toList();
 
       return CupertinoTabBar(
@@ -1264,20 +1269,19 @@ class _UpdatesBadgeWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hideItems = ref.watch(hideItemsStateProvider);
 
-    return StreamBuilder(
-      stream: updateRepository.watchUnreadExcludingHiddenItemTypes(
-        hideManga: hideItems.contains("/MangaLibrary"),
-        hideAnime: hideItems.contains("/AnimeLibrary"),
-        hideNovel: hideItems.contains("/NovelLibrary"),
-      ),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return icon;
-        }
-
-        return Badge(label: Text("${snapshot.data!.length}"), child: icon);
-      },
-    );
+    final count =
+        ref
+            .watch(
+              _unreadUpdatesCountProvider((
+                hideManga: hideItems.contains("/MangaLibrary"),
+                hideAnime: hideItems.contains("/AnimeLibrary"),
+                hideNovel: hideItems.contains("/NovelLibrary"),
+              )),
+            )
+            .value ??
+        0;
+    if (count == 0) return icon;
+    return Badge(label: Text("$count"), child: icon);
   }
 }
 
@@ -1326,3 +1330,14 @@ class _TvRailHeader extends StatelessWidget {
     );
   }
 }
+
+/// Created once per hide setting rather than on every nav bar rebuild, which
+/// re-subscribed (and re-ran) the query each time.
+final _unreadUpdatesCountProvider = StreamProvider.autoDispose
+    .family<int, ({bool hideManga, bool hideAnime, bool hideNovel})>(
+      (ref, hide) => updateRepository.watchUnreadCountExcludingHiddenItemTypes(
+        hideManga: hide.hideManga,
+        hideAnime: hide.hideAnime,
+        hideNovel: hide.hideNovel,
+      ),
+    );
