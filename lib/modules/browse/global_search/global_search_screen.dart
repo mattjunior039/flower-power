@@ -45,6 +45,8 @@ class GlobalSearchScreen extends ConsumerStatefulWidget {
 /// the more extensions installed, the worse the stall. Gating it to a
 /// handful in flight keeps the device's isolate pool from being flooded
 /// while still finishing the full scan in the background.
+const _perSourceTimeout = Duration(seconds: 20);
+
 class FetchGate {
   FetchGate(this._maxConcurrent);
   final int _maxConcurrent;
@@ -72,7 +74,9 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
   String _query = "";
   final _textEditingController = TextEditingController();
   late final bool _showNSFW = ref.read(showNSFWStateProvider);
-  final _fetchGate = FetchGate(3);
+  // Each search is mostly waiting on the network now that HTTP clients are
+  // pooled and extension runtimes reused, so more can be in flight at once.
+  final _fetchGate = FetchGate(isMobile ? 4 : 8);
 
   /// Every installed source for this item type, before the pinned-only and
   /// NSFW settings are applied.
@@ -362,18 +366,21 @@ class _SourceSearchScreenState extends ConsumerState<SourceSearchScreen> {
       // No query: same "Popular" request the source's own tab makes, so an
       // empty global search reads as a discovery feed rather than a blank
       // page, without inventing a heavier request just for this screen.
-      pages = widget.query.trim().isEmpty
-          ? await ref.read(
-              getPopularProvider(source: widget.source, page: 1).future,
-            )
-          : await ref.read(
-              searchProvider(
-                source: widget.source,
-                page: 1,
-                query: widget.query,
-                filterList: const [],
-              ).future,
-            );
+      // One hung source must not hold a slot (and its row's spinner) forever.
+      pages =
+          await (widget.query.trim().isEmpty
+                  ? ref.read(
+                      getPopularProvider(source: widget.source, page: 1).future,
+                    )
+                  : ref.read(
+                      searchProvider(
+                        source: widget.source,
+                        page: 1,
+                        query: widget.query,
+                        filterList: const [],
+                      ).future,
+                    ))
+              .timeout(_perSourceTimeout);
       if (mounted) {
         setState(() {
           _isLoading = false;
