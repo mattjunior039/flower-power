@@ -2574,11 +2574,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get extension_server_outdated_title =>
-      'Extension server update needed';
+      'É necessário atualizar o servidor de extensões';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return 'As extensões atualizadas precisam do servidor de extensões v$required ou mais recente. Instalado: v$installed.';
   }
 
   @override
@@ -6033,6 +6033,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get update_files => 'Atualizar arquivos';
+
+  @override
+  String get extension_server_outdated_title =>
+      'Atualização do servidor de extensões necessária';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Extensões atualizadas precisam do servidor de extensões v$required ou mais recente. Instalado: v$installed.';
+  }
 
   @override
   String get up_to_date => 'Atualizado';

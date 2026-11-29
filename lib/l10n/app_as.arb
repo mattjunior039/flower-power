@@ -793,6 +793,8 @@
   "files_installed": "Files installed",
   "files_missing": "Files missing",
   "update_files": "Update files",
+  "extension_server_outdated_title": "এক্সটেনচন ছাৰ্ভাৰ আপডেট কৰাটো প্ৰয়োজন",
+  "extension_server_outdated_body": "শেহতীয়া এক্সটেনচনৰ বাবে এক্সটেনচন ছাৰ্ভাৰ v{required} বা তাতকৈ নতুন সংস্কৰণ লাগে। ইনষ্টল কৰা আছে: v{installed}।",
   "up_to_date": "Up to date",
   "choose_location": "Choose location",
   "import_existing_jar": "Import existing JAR",

@@ -2572,11 +2572,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get extension_server_outdated_title =>
-      'Extension server update needed';
+      'Update des Erweiterungsservers erforderlich';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return 'Aktuelle Erweiterungen benötigen den Erweiterungsserver v$required oder neuer. Installiert: v$installed.';
   }
 
   @override

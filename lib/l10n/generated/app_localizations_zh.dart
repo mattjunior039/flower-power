@@ -2469,12 +2469,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get update_files => '更新文件';
 
   @override
-  String get extension_server_outdated_title =>
-      'Extension server update needed';
+  String get extension_server_outdated_title => '需要更新扩展服务器';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return '最新扩展需要扩展服务器 v$required 或更高版本。已安装：v$installed。';
   }
 
   @override

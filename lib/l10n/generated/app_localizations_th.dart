@@ -2543,12 +2543,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
-  String get extension_server_outdated_title =>
-      'Extension server update needed';
+  String get extension_server_outdated_title => 'ต้องอัปเดตเซิร์ฟเวอร์ส่วนขยาย';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return 'ส่วนขยายเวอร์ชันล่าสุดต้องใช้เซิร์ฟเวอร์ส่วนขยาย v$required ขึ้นไป ติดตั้งอยู่: v$installed';
   }
 
   @override

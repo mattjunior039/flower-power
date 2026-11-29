@@ -792,6 +792,8 @@
   "files_installed": "File terpasang",
   "files_missing": "File hilang",
   "update_files": "Perbarui file",
+  "extension_server_outdated_title": "Server ekstensi perlu diperbarui",
+  "extension_server_outdated_body": "Ekstensi terbaru memerlukan server ekstensi v{required} atau lebih baru. Terpasang: v{installed}.",
   "up_to_date": "Sudah terbaru",
   "choose_location": "Pilih lokasi",
   "import_existing_jar": "Impor JAR yang ada",

@@ -794,6 +794,8 @@
   "files_installed": "Archivos instalados",
   "files_missing": "Archivos faltantes",
   "update_files": "Actualizar archivos",
+  "extension_server_outdated_title": "Se necesita actualizar el servidor de extensiones",
+  "extension_server_outdated_body": "Las extensiones actualizadas necesitan el servidor de extensiones v{required} o posterior. Instalado: v{installed}.",
   "up_to_date": "Actualizado",
   "choose_location": "Elegir ubicación",
   "import_existing_jar": "Importar JAR existente",

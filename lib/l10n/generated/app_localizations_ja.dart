@@ -2498,12 +2498,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
-  String get extension_server_outdated_title =>
-      'Extension server update needed';
+  String get extension_server_outdated_title => '拡張機能サーバーの更新が必要です';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return '最新の拡張機能には拡張機能サーバー v$required 以降が必要です。インストール済み: v$installed';
   }
 
   @override

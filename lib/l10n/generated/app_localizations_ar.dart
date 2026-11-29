@@ -2555,12 +2555,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get update_files => 'تحديث الملفات';
 
   @override
-  String get extension_server_outdated_title =>
-      'Extension server update needed';
+  String get extension_server_outdated_title => 'يلزم تحديث خادم الإضافات';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return 'تتطلب الإضافات الحديثة خادم الإضافات v$required أو أحدث. المثبّت: v$installed.';
   }
 
   @override

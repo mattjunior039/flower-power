@@ -2495,12 +2495,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get update_files => '파일 업데이트';
 
   @override
-  String get extension_server_outdated_title =>
-      'Extension server update needed';
+  String get extension_server_outdated_title => '확장 서버 업데이트 필요';
 
   @override
   String extension_server_outdated_body(String required, String installed) {
-    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+    return '최신 확장 기능을 사용하려면 확장 서버 v$required 이상이 필요합니다. 설치됨: v$installed';
   }
 
   @override
