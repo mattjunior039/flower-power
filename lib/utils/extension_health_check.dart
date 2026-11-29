@@ -5,7 +5,12 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flower_power/eval/model/m_manga.dart';
 import 'package:flower_power/eval/model/m_pages.dart';
+import 'package:flower_power/main.dart' show isar;
+import 'package:flower_power/models/chapter.dart';
 import 'package:flower_power/models/manga.dart';
+import 'package:flower_power/models/update.dart';
+import 'package:flower_power/repositories/update_repository.dart';
+import 'package:isar_community/isar.dart';
 import 'package:flower_power/models/source.dart';
 import 'package:flower_power/models/video.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
@@ -160,7 +165,9 @@ Future<Map<String, dynamic>> _checkSource(Source s, String proxy) async {
 }
 
 String _short(Object e) {
-  final s = e is TimeoutException ? 'timeout after ${_stepTimeout.inSeconds}s' : e.toString();
+  final s = e is TimeoutException
+      ? 'timeout after ${_stepTimeout.inSeconds}s'
+      : e.toString();
   return s.length > 300 ? '${s.substring(0, 300)}…' : s;
 }
 
@@ -261,4 +268,40 @@ Future<void> runExtensionUpdateCheck(WidgetRef ref, String outPath) async {
     await _write(outPath, started, sources.length, results, done: false);
   }
   await _write(outPath, started, sources.length, results, done: true);
+}
+
+/// Developer-only: `FP_DB_CHECK=<output.json>` compares the indexed
+/// Update.itemType queries against the chapter -> manga link traversal they
+/// replaced, per item type, after running the itemType backfill.
+String? get dbCheckOutput {
+  final v = Platform.environment['FP_DB_CHECK'];
+  return (v == null || v.isEmpty) ? null : v;
+}
+
+Future<void> runDbCheck(String outPath) async {
+  await updateRepository.backfillItemTypes();
+  final out = <String, dynamic>{};
+  for (final type in ItemType.values) {
+    final viaIndex = (await updateRepository.getIdsByItemType(type)).toSet();
+    final viaLinks =
+        (await isar.updates
+                .filter()
+                .chapter((q) => q.manga((q) => q.itemTypeEqualTo(type)))
+                .idProperty()
+                .findAll())
+            .toSet();
+    out[type.name] = {
+      'index': viaIndex.length,
+      'links': viaLinks.length,
+      'onlyIndex': viaIndex.difference(viaLinks).length,
+      'onlyLinks': viaLinks.difference(viaIndex).length,
+    };
+  }
+  out['stillMissingItemType'] = await isar.updates
+      .where()
+      .itemTypeIsNull()
+      .count();
+  out['total'] = await isar.updates.count();
+  await File(outPath)
+      .writeAsString(const JsonEncoder.withIndent('  ').convert(out));
 }
