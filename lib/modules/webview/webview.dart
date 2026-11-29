@@ -11,7 +11,6 @@ import 'package:flower_power/main.dart';
 import 'package:flower_power/modules/more/settings/general/providers/general_state_provider.dart';
 import 'package:flower_power/providers/l10n_providers.dart';
 import 'package:flower_power/services/http/m_client.dart';
-import 'package:flower_power/utils/constant.dart';
 import 'package:flower_power/utils/global_style.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';

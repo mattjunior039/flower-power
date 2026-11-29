@@ -48,7 +48,6 @@ import 'package:flower_power/modules/browse/global_search/global_search_screen.d
 import 'package:flower_power/modules/main_view/main_screen.dart';
 import 'package:flower_power/modules/history/history_screen.dart';
 import 'package:flower_power/modules/library/global_library_screen.dart';
-import 'package:flower_power/modules/library/library_screen.dart';
 import 'package:flower_power/modules/manga/detail/manga_detail_main.dart';
 import 'package:flower_power/modules/manga/home/manga_home_screen.dart';
 import 'package:flower_power/modules/manga/reader/reader_view.dart';
