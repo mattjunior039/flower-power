@@ -114,8 +114,10 @@ class ExtensionCheckResult {
 
 /// Runs [source] through popular -> search -> detail (-> first episode's
 /// video links for anime), the same calls browsing makes, each step bounded
-/// by [stepTimeout]. Search and detail failures are recorded but only a
-/// failed or empty popular list makes the extension count as not working.
+/// by [stepTimeout]. A failed or empty popular list, or a detail page that
+/// fails to load, makes the extension count as not working; search and
+/// video failures are recorded but don't (they can be query- or
+/// episode-specific).
 Future<ExtensionCheckResult> checkExtension(
   Source source, {
   required String proxyServer,
@@ -212,7 +214,11 @@ Future<ExtensionCheckResult> checkExtension(
         r.counts['video'] = videos.length;
       } catch (_) {}
     }
-  } catch (_) {}
+  } catch (e) {
+    // Browsing works but titles can't be opened (e.g. Cloudflare only on
+    // detail pages): nothing can be read, so that's not "working".
+    r.issue = classifyExtensionError(e);
+  }
   return r;
 }
 
