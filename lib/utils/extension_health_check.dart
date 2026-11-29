@@ -53,21 +53,34 @@ Future<void> loadDevCheckSettings(
         if (k is! String || v is! String) return;
         // Output paths may be given relative to the documents directory:
         // on a device its absolute path isn't known from outside.
-        final isPath = k != 'FP_EXT_UPDATECHECK_MATCH';
+        final isPath = k.endsWith('CHECK') || k.endsWith('HEALTHCHECK');
         _fileSettings[k] = isPath && !v.startsWith('/') ? '$docs/$v' : v;
       });
     }
   } catch (_) {}
 }
 
-const _stepTimeout = Duration(seconds: 45);
-const _concurrency = 4;
+/// FP_EXT_STEP_TIMEOUT: seconds per step (default 45). On iOS, loads
+/// queue one at a time, so time spent waiting counts against it.
+Duration get _stepTimeout => Duration(
+  seconds: int.tryParse(_devSetting('FP_EXT_STEP_TIMEOUT') ?? '') ?? 45,
+);
+const _defaultConcurrency = 4;
+
+/// FP_EXT_CONCURRENCY: how many sources to check at once (default 4).
+/// FP_EXT_ENGINE: only sources of this engine (e.g. "mihon").
+int get _concurrency =>
+    int.tryParse(_devSetting('FP_EXT_CONCURRENCY') ?? '') ?? _defaultConcurrency;
 
 Future<void> runExtensionHealthCheck(WidgetRef ref, String outPath) async {
   final started = DateTime.now();
   final sources = SourceRepository()
       .getAllOrInstalled(installedOnly: true)
       .where((s) => s.isLocal != true && !(s.name == 'local' && s.lang == ''))
+      .where((s) {
+        final engine = _devSetting('FP_EXT_ENGINE');
+        return engine == null || s.sourceCodeLanguage.name == engine;
+      })
       .toList();
 
   // Mihon sources need the local extension server.

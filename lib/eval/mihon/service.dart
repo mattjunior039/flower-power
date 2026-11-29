@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:http/http.dart' as http show ClientException;
 import 'package:http_interceptor/http_interceptor.dart';
 import 'package:flower_power/eval/http_response_extensions.dart';
 import 'package:flower_power/eval/model/filter.dart';
@@ -354,15 +356,26 @@ class MihonExtensionService implements ExtensionService {
     };
     var server = androidProxyServer;
     Future<Response> post(Map<String, dynamic> b) async {
-      try {
-        return await _post(server, b);
-      } on SocketException {
-        // Usually the server is still starting (or restarted on a new port):
-        // wait for it, then retry once at its current address.
+      Future<Response> retryOnRecoveredServer() async {
+        // The server is still starting or restarted on a new port: wait for
+        // any start in progress, then retry once at its current address.
+        // (Restarting it from here was tried and killed a server that was
+        // still booting on iOS.)
         await MExtensionServerPlatform.waitForStartup();
         final current = settingsRepository.currentOrNull?.androidProxyServer;
         if (current != null && current.isNotEmpty) server = current;
         return _post(server, b);
+      }
+
+      try {
+        return await _post(server, b);
+      } on SocketException {
+        return retryOnRecoveredServer();
+      } on http.ClientException catch (e) {
+        // "Connection closed before full header was received": the server
+        // went away mid-request.
+        if (!e.message.toLowerCase().contains('connection')) rethrow;
+        return retryOnRecoveredServer();
       }
     }
 
@@ -384,13 +397,35 @@ class MihonExtensionService implements ExtensionService {
     return res;
   }
 
-  Future<Response> _post(String server, Map<String, dynamic> body) => client
-      .post(
-        Uri.parse('$server/dalvik'),
-        body: jsonEncode(body),
-        headers: getCookie(),
-      )
-      .timeout(_dalvikTimeout);
+  Future<Response> _post(String server, Map<String, dynamic> body) async {
+    // The iOS server is an interpreter-only JVM inside the app: loading an
+    // extension (dex conversion) is heavy, and several at once overwhelmed
+    // it until it stopped answering. Loads go one at a time there and other
+    // calls two at a time; elsewhere the server copes with the load.
+    final isLoad = body.containsKey('data');
+    final gates = Platform.isIOS
+        ? [_iosCallGate, if (isLoad) _iosLoadGate]
+        : const <_Gate>[];
+    for (final g in gates) {
+      await g.acquire();
+    }
+    try {
+      return await client
+          .post(
+            Uri.parse('$server/dalvik'),
+            body: jsonEncode(body),
+            headers: getCookie(),
+          )
+          .timeout(_dalvikTimeout);
+    } finally {
+      for (final g in gates.reversed) {
+        g.release();
+      }
+    }
+  }
+
+  static final _iosCallGate = _Gate(2);
+  static final _iosLoadGate = _Gate(1);
 
   static bool _isHandleGone(Response res) {
     if (res.statusCode == 409) return true;
@@ -466,5 +501,31 @@ void hasError(Response response) {
       throw "Failed to bypass Cloudflare.\n\n\nYou can try to bypass it manually in the webview \n\n\nstatusCode: 403";
     }
     throw "$errorMessage \n\n\nstatusCode: $code";
+  }
+}
+
+/// A counting semaphore.
+class _Gate {
+  _Gate(this._max);
+  final int _max;
+  int _active = 0;
+  final _waiting = <Completer<void>>[];
+
+  Future<void> acquire() async {
+    if (_active < _max) {
+      _active++;
+      return;
+    }
+    final c = Completer<void>();
+    _waiting.add(c);
+    await c.future; // the releasing call hands its slot over
+  }
+
+  void release() {
+    if (_waiting.isNotEmpty) {
+      _waiting.removeAt(0).complete();
+    } else {
+      _active--;
+    }
   }
 }
