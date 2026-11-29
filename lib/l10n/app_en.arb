@@ -977,6 +977,14 @@
   "files_installed": "Files installed",
   "files_missing": "Files missing",
   "update_files": "Update files",
+  "extension_server_outdated_title": "Extension server update needed",
+  "extension_server_outdated_body": "Up-to-date extensions need extension server v{required} or newer. Installed: v{installed}.",
+  "@extension_server_outdated_body": {
+    "placeholders": {
+      "required": {"type": "String"},
+      "installed": {"type": "String"}
+    }
+  },
   "up_to_date": "Up to date",
   "choose_location": "Choose location",
   "import_existing_jar": "Import existing JAR",

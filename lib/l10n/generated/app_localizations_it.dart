@@ -2577,6 +2577,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get update_files => 'Aggiorna file';
 
   @override
+  String get extension_server_outdated_title =>
+      'Extension server update needed';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Aggiornato';
 
   @override

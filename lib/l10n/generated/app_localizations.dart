@@ -4663,6 +4663,18 @@ abstract class AppLocalizations {
   /// **'Update files'**
   String get update_files;
 
+  /// No description provided for @extension_server_outdated_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension server update needed'**
+  String get extension_server_outdated_title;
+
+  /// No description provided for @extension_server_outdated_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Up-to-date extensions need extension server v{required} or newer. Installed: v{installed}.'**
+  String extension_server_outdated_body(String required, String installed);
+
   /// No description provided for @up_to_date.
   ///
   /// In en, this message translates to:

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:m_extension_server/m_extension_server.dart';
+import 'package:flower_power/modules/more/settings/browse/extension_server/extension_server_utils.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
 import 'package:flower_power/repositories/settings_repository.dart';
 import 'package:flower_power/utils/platform_utils.dart';
@@ -64,14 +65,22 @@ class MExtensionServerPlatform {
           if (isDesktop) {
             final settings = settingsRepository.currentOrNull;
             final jrePath = settings?.jrePath;
-            final serverJarPath = settings?.extensionServerPath;
-            if ((jrePath?.isEmpty ?? true) ||
-                (serverJarPath?.isEmpty ?? true)) {
+            final configuredJar = settings?.extensionServerPath;
+            if (jrePath == null ||
+                jrePath.isEmpty ||
+                !await File(jrePath).exists()) {
               return;
             }
-            if (!await File(jrePath!).exists() ||
-                !await File(serverJarPath!).exists()) {
-              return;
+            // Follow the jar if it was replaced or renamed (e.g. a server
+            // update), and remember where it went.
+            final serverJarPath = await resolveExtensionServerJar(
+              configuredJar,
+            );
+            if (serverJarPath == null) return;
+            if (serverJarPath != configuredJar) {
+              await settingsRepository.update(
+                (s) => s.extensionServerPath = serverJarPath,
+              );
             }
             await MExtensionServer().startServer(
               port,

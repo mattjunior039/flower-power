@@ -8,7 +8,9 @@ import 'package:flower_power/models/manga.dart';
 import 'package:flower_power/models/settings.dart';
 import 'package:flower_power/models/source.dart';
 import 'package:flower_power/repositories/settings_repository.dart';
+import 'package:flower_power/modules/more/settings/browse/extension_server/extension_server_utils.dart';
 import 'package:flower_power/services/fetch_item_sources.dart';
+import 'package:flower_power/services/fetch_sources_list.dart' show compareVersions;
 import 'package:flower_power/services/http/m_client.dart';
 import 'package:flower_power/services/extension_store_service.dart';
 import 'package:flower_power/utils/platform_utils.dart';
@@ -351,5 +353,27 @@ final isExtensionServerInstalledStreamProvider = StreamProvider<bool>((
     } else {
       yield File(jrePath).existsSync() && File(serverPath).existsSync();
     }
+  }
+});
+
+/// The installed extension server's version when it is older than
+/// [minimumExtensionServerVersion], otherwise null. Desktop only.
+final outdatedExtensionServerVersionStreamProvider = StreamProvider<String?>((
+  ref,
+) async* {
+  if (!isDesktop) {
+    yield null;
+    return;
+  }
+  await for (final settings in settingsRepository.watch()) {
+    final serverPath = settings.extensionServerPath ?? '';
+    if (serverPath.isEmpty || !File(serverPath).existsSync()) {
+      yield null;
+      continue;
+    }
+    final installed = resolveInstalledExtensionServerVersion(serverPath);
+    yield compareVersions(installed, minimumExtensionServerVersion) < 0
+        ? installed
+        : null;
   }
 });
