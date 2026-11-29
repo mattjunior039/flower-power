@@ -591,7 +591,7 @@ void main() {
       final url = buildIssueUrl(report, appVersion: '0.8.8', device: 'Pixel 5');
 
       expect(url.host, 'github.com');
-      expect(url.path, '/kodjodevf/flower_power/issues/new');
+      expect(url.path, '/mattjunior039/flower-power/issues/new');
       expect(url.queryParameters['template'], 'report_issue.yml');
       expect(url.queryParameters['flower_power-version'], '0.8.8');
       expect(url.queryParameters['device'], 'Pixel 5');

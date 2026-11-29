@@ -508,23 +508,18 @@ void main() {
     String asset(WidgetTester tester) =>
         (logo(tester).image as AssetImage).assetName;
 
-    testWidgets('is the silhouette, tinted white, on a dark theme', (
-      tester,
-    ) async {
-      await pump(tester, brightness: Brightness.dark);
-      expect(asset(tester), 'assets/app_icons/icon.png');
-      expect(logo(tester).color, Colors.white);
-    });
-
-    testWidgets('is the same silhouette, tinted black, on a light theme', (
-      tester,
-    ) async {
-      // The mark is a silhouette, so it vanishes into one background or the
-      // other unless the tint is flipped with the theme.
-      await pump(tester, brightness: Brightness.light);
-      expect(asset(tester), 'assets/app_icons/icon.png');
-      expect(logo(tester).color, Colors.black);
-    });
+    // The mark is a full-colour logo on a transparent background. Tinting it
+    // turned it into a solid block (see 4c22621b), so it must stay untinted
+    // and identical in both themes.
+    for (final brightness in Brightness.values) {
+      testWidgets('is the untinted logo on a ${brightness.name} theme', (
+        tester,
+      ) async {
+        await pump(tester, brightness: brightness);
+        expect(asset(tester), 'assets/app_icons/icon.png');
+        expect(logo(tester).color, isNull);
+      });
+    }
   });
 
   group('on a TV', () {
