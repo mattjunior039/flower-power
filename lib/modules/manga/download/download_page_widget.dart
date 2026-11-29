@@ -46,10 +46,10 @@ class ChapterPageDownload extends ConsumerWidget {
   Future<List<File>> _downloadedFiles() async {
     final files = <File>[];
     for (final entity in await _downloadedFileEntities()) {
-      if (entity is File && entity.existsSync()) {
+      if (entity is File && await entity.exists()) {
         files.add(entity);
-      } else if (entity is Directory && entity.existsSync()) {
-        files.addAll(entity.listSync().whereType<File>());
+      } else if (entity is Directory && await entity.exists()) {
+        files.addAll((await entity.list().toList()).whereType<File>());
       }
     }
     return files;
