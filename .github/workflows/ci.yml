@@ -23,16 +23,22 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
       # Generated files (frb_generated.dart, *.g.dart, l10n) are committed, so
-      # analyze runs without the Rust/codegen toolchain. Fail only on errors
-      # (e.g. undefined symbols / type errors), not pre-existing infos/warnings.
+      # analyze runs without the Rust/codegen toolchain. Errors and warnings
+      # fail the build; infos (style lints) don't.
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test
 
   build-android:
     name: Build (Android debug)
@@ -45,6 +51,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Setup Rust toolchain
@@ -90,6 +99,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Setup Rust toolchain
@@ -146,6 +158,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Setup Rust toolchain
@@ -182,6 +197,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Setup Rust toolchain
@@ -217,6 +235,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Setup Rust toolchain
@@ -257,6 +278,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           cache: true
 
       - name: Setup Rust toolchain
