@@ -42,6 +42,8 @@ import 'package:flower_power/modules/manga/reader/u_chap_data_preload.dart';
 import 'package:flower_power/modules/manga/reader/utils/double_page_zoom_pan.dart';
 import 'package:flower_power/modules/manga/reader/utils/reader_page_index_math.dart';
 import 'package:flower_power/modules/widgets/custom_extended_image_provider.dart';
+import 'package:flower_power/modules/manga/reader/download_ahead.dart';
+import 'package:flower_power/services/network_speed.dart';
 import 'package:flower_power/modules/manga/reader/providers/reader_controller_provider.dart';
 import 'package:flower_power/modules/manga/reader/providers/manga_reader_provider.dart';
 import 'package:flower_power/modules/widgets/progress_center.dart';
@@ -349,6 +351,7 @@ class _MangaChapterPageGalleryState
       extendedController: _extendedController,
     );
     _initCurrentIndex();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _downloadAhead());
     _discordReaderSession = discordRpc?.beginReaderSession();
     discordRpc?.showChapterDetails(ref, chapter);
     WidgetsBinding.instance.addObserver(this);
@@ -357,6 +360,21 @@ class _MangaChapterPageGalleryState
       _startAutoScroll();
     }
     _initWakelock();
+  }
+
+  /// Background-downloads the next chapters (Settings > Downloads), so
+  /// they open instantly and keep working if the connection drops.
+  void _downloadAhead() {
+    if (!mounted) return;
+    final controller = _readerController;
+    final manga = controller.getManga();
+    unawaited(
+      downloadAheadWhileReading(
+        ref,
+        isLocal: (manga.isLocalArchive ?? false) || manga.source == 'local',
+        chapterAhead: controller.chapterAhead,
+      ).catchError((_) {}),
+    );
   }
 
   void _initWakelock() {
@@ -822,8 +840,9 @@ class _MangaChapterPageGalleryState
                     final readerMode = ref.read(_currentReaderMode);
                     if (!(readerMode?.isHorizontalContinuous ?? false)) {
                       final currentEffective = _effectivePageMode;
-                      final currentActual =
-                          _getCurrentPagesActualIndex(currentEffective);
+                      final currentActual = _getCurrentPagesActualIndex(
+                        currentEffective,
+                      );
                       final PageMode newPageMode =
                           currentEffective == PageMode.onePage
                           ? PageMode.doublePage
@@ -1101,6 +1120,11 @@ class _MangaChapterPageGalleryState
         _triggerNextChapterPreload();
       }
 
+      // Keep downloading ahead as the reader scrolls. Only the chapter's
+      // first pages were prefetched on open; past those, continuous mode
+      // waited for each page to scroll into view before fetching it.
+      if (pageChanged) _prefetchPagesInOrder();
+
       // // ── Previous-chapter preloading: trigger when near the start ──
       // if (itemPositions.first.index <= pagePreloadAmount) {
       //   _triggerPrevChapterPreload();
@@ -1314,7 +1338,11 @@ class _MangaChapterPageGalleryState
     final actualIdx = _pageViewToActualIndexSync(_currentIndex ?? 0);
     final startIdx = actualIdx.clamp(0, pages.length - 1);
 
-    final preloadAmount = ref.read(pagePreloadAmountStateProvider);
+    // On a fast connection, look further ahead than the setting; on a weak
+    // one keep to it so the pages nearest the reader come first.
+    final preloadAmount =
+        ref.read(pagePreloadAmountStateProvider) +
+        (NetworkSpeed.recommendedConcurrency >= 3 ? 4 : 0);
     final forwardLimit = (startIdx + preloadAmount).clamp(0, pages.length - 1);
     final backwardLimit = (startIdx - 2).clamp(0, pages.length - 1);
 
@@ -1325,39 +1353,51 @@ class _MangaChapterPageGalleryState
 
     final queue = List<int>.from(indices);
 
-    Future<void> worker() async {
-      while (queue.isNotEmpty) {
-        if (sessionId != _prefetchSessionId || !mounted) return;
-        final i = queue.removeAt(0);
-        final page = pages[i];
-        if (page.isTransitionPage) continue;
-        try {
-          // Pre-resolve the local/archive file path in advance to avoid load delays
+    Future<void> fetch(int i) async {
+      if (sessionId != _prefetchSessionId || !mounted) return;
+      final page = pages[i];
+      if (page.isTransitionPage) return;
+      try {
+        // Pre-resolve the local/archive file path in advance to avoid load delays
+        if (page.resolvedFilePath == null) {
+          final path = await page.getLocalFilePath;
+          if (path != null) {
+            page.resolvedFilePath = path;
+          }
+        }
+
+        final provider = page.getImageProvider(ref, true);
+        if (provider is CustomExtendedNetworkImageProvider) {
+          await provider.getNetworkImageData();
+          // Resolve again if just downloaded
           if (page.resolvedFilePath == null) {
             final path = await page.getLocalFilePath;
             if (path != null) {
               page.resolvedFilePath = path;
             }
           }
-
-          final provider = page.getImageProvider(ref, true);
-          if (provider is CustomExtendedNetworkImageProvider) {
-            await provider.getNetworkImageData();
-            // Resolve again if just downloaded
-            if (page.resolvedFilePath == null) {
-              final path = await page.getLocalFilePath;
-              if (path != null) {
-                page.resolvedFilePath = path;
-              }
-            }
-          }
-        } catch (_) {
-          // Swallow errors: network failures, widget disposal, etc.
         }
+      } catch (_) {
+        // Swallow errors: network failures, widget disposal, etc.
       }
     }
 
-    await Future.wait([worker(), worker(), worker()]);
+    // The page being looked at first, on its own: started alongside others
+    // it only gets a share of a weak connection and arrives several times
+    // later.
+    if (queue.isNotEmpty) await fetch(queue.removeAt(0));
+
+    Future<void> worker() async {
+      while (queue.isNotEmpty) {
+        if (sessionId != _prefetchSessionId || !mounted) return;
+        await fetch(queue.removeAt(0));
+      }
+    }
+
+    // Then the rest, as many at once as the connection carries well.
+    await Future.wait(
+      List.generate(NetworkSpeed.recommendedConcurrency, (_) => worker()),
+    );
   }
 
   /// Handles page changes in PageView mode (discrete pages).
@@ -1468,6 +1508,7 @@ class _MangaChapterPageGalleryState
 
       _isBookmarked = _readerController.getChapterBookmarked();
     });
+    _downloadAhead();
 
     // dispose() only closes the last controller, so this releases every chapter crossed during continuous scrolling.
     previousController.keepAliveLink?.close();
@@ -1765,7 +1806,8 @@ class _MangaChapterPageGalleryState
   int _getCurrentPagesActualIndex([PageMode? fromMode]) {
     final effectiveMode = fromMode ?? _effectivePageMode;
     final currentMode = ref.read(_currentReaderMode) ?? _cachedReaderMode;
-    final isDouble = effectiveMode == PageMode.doublePage &&
+    final isDouble =
+        effectiveMode == PageMode.doublePage &&
         !currentMode.isHorizontalContinuous;
     if (_currentIndex != null) {
       if (isDouble) {

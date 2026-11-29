@@ -2574,6 +2574,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ext_action_server => '拡張機能サーバー';
 
   @override
+  String get download_ahead_title => '読書中に先読みダウンロード';
+
+  @override
+  String get download_ahead_subtitle =>
+      '次の章をバックグラウンドでダウンロードし、オフラインでもすぐに開けるようにします';
+
+  @override
+  String get download_ahead_off => 'オフ';
+
+  @override
+  String download_ahead_value(int count) {
+    return '次の章: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds 秒経っても応答がありません';
   }

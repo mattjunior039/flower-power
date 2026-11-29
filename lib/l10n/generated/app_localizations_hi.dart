@@ -2631,6 +2631,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ext_action_server => 'एक्सटेंशन सर्वर';
 
   @override
+  String get download_ahead_title => 'पढ़ते समय आगे से डाउनलोड करें';
+
+  @override
+  String get download_ahead_subtitle =>
+      'अगले अध्याय बैकग्राउंड में डाउनलोड करें ताकि वे बिना कनेक्शन के भी तुरंत खुलें';
+
+  @override
+  String get download_ahead_off => 'बंद';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'अगले अध्याय: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds सेकंड बाद भी कोई जवाब नहीं';
   }

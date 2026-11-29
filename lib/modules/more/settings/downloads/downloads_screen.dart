@@ -1,3 +1,4 @@
+import 'package:flower_power/modules/manga/reader/download_ahead.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,6 +28,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
       deleteDownloadAfterReadingStateProvider,
     );
     final onlyOnWifiState = ref.watch(onlyOnWifiStateProvider);
+    final downloadAhead = ref.watch(downloadAheadChaptersProvider);
     final concurrentDownloads = ref.watch(concurrentDownloadsStateProvider);
     final allowConcurrentDownloads = ref.watch(
       allowConcurrentDownloadsStateProvider,
@@ -47,6 +49,45 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
               onChanged: (value) {
                 ref.read(onlyOnWifiStateProvider.notifier).set(value);
               },
+            ),
+            ListTile(
+              title: Text(l10n.download_ahead_title),
+              subtitle: Text(
+                '${downloadAhead == 0 ? l10n.download_ahead_off : l10n.download_ahead_value(downloadAhead)}\n${l10n.download_ahead_subtitle}',
+                style: TextStyle(fontSize: 11, color: context.secondaryColor),
+              ),
+              isThreeLine: true,
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (context) => SimpleDialog(
+                  title: Text(l10n.download_ahead_title),
+                  children: [
+                    RadioGroup<int>(
+                      groupValue: downloadAhead,
+                      onChanged: (value) {
+                        ref
+                            .read(downloadAheadChaptersProvider.notifier)
+                            .set(value ?? 0);
+                        Navigator.pop(context);
+                      },
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final n in DownloadAheadChapters.options)
+                            RadioListTile<int>(
+                              value: n,
+                              title: Text(
+                                n == 0
+                                    ? l10n.download_ahead_off
+                                    : l10n.download_ahead_value(n),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
             SwitchListTile(
               value: saveAsCBZArchiveState,

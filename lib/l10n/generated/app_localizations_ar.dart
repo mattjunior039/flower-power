@@ -2635,6 +2635,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ext_action_server => 'خادم الإضافات';
 
   @override
+  String get download_ahead_title => 'التنزيل المسبق أثناء القراءة';
+
+  @override
+  String get download_ahead_subtitle =>
+      'تنزيل الفصول التالية في الخلفية لتفتح فورًا حتى بدون اتصال';
+
+  @override
+  String get download_ahead_off => 'إيقاف';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'الفصول التالية: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'لا توجد استجابة بعد $seconds ث';
   }

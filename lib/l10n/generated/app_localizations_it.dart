@@ -2660,6 +2660,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ext_action_server => 'Server delle estensioni';
 
   @override
+  String get download_ahead_title => 'Scarica in anticipo durante la lettura';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Scarica i capitoli successivi in background così si aprono subito, anche senza connessione';
+
+  @override
+  String get download_ahead_off => 'Disattivato';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Capitoli successivi: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'Nessuna risposta dopo $seconds s';
   }

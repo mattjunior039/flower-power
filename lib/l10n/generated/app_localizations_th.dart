@@ -2623,6 +2623,21 @@ class AppLocalizationsTh extends AppLocalizations {
   String get ext_action_server => 'เซิร์ฟเวอร์ส่วนขยาย';
 
   @override
+  String get download_ahead_title => 'ดาวน์โหลดล่วงหน้าขณะอ่าน';
+
+  @override
+  String get download_ahead_subtitle =>
+      'ดาวน์โหลดตอนถัดไปเบื้องหลังเพื่อให้เปิดได้ทันที แม้ไม่มีการเชื่อมต่อ';
+
+  @override
+  String get download_ahead_off => 'ปิด';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'ตอนถัดไป: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'ไม่มีการตอบสนองหลังจาก $seconds วินาที';
   }

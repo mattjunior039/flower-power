@@ -2544,6 +2544,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ext_action_server => '扩展服务器';
 
   @override
+  String get download_ahead_title => '阅读时预先下载';
+
+  @override
+  String get download_ahead_subtitle => '在后台下载接下来的章节，即使没有网络也能立即打开';
+
+  @override
+  String get download_ahead_off => '关闭';
+
+  @override
+  String download_ahead_value(int count) {
+    return '接下来的章节：$count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds 秒内无响应';
   }

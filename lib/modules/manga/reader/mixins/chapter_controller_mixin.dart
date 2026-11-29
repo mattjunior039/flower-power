@@ -55,6 +55,15 @@ mixin ChapterControllerMixin {
   Chapter getPrevChapter() => _chapterWithOffset(-1);
   Chapter getNextChapter() => _chapterWithOffset(1);
 
+  /// The chapter [n] after this one in reading order, or null past the end.
+  Chapter? chapterAhead(int n) {
+    try {
+      return _chapterWithOffset(n);
+    } on RangeError {
+      return null;
+    }
+  }
+
   /// Finds this [chapter] in either the filtered list or the raw list and
   /// returns [index + offset]. The boolean indicates whether the filtered list
   /// was used (true) or the full list (false).

@@ -2669,6 +2669,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ext_action_server => 'Сервер расширений';
 
   @override
+  String get download_ahead_title => 'Загружать заранее во время чтения';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Загружать следующие главы в фоне, чтобы они открывались сразу, даже без подключения';
+
+  @override
+  String get download_ahead_off => 'Выкл.';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Следующих глав: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return 'Нет ответа за $seconds с';
   }

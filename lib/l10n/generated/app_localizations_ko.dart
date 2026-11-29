@@ -2572,6 +2572,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ext_action_server => '확장 서버';
 
   @override
+  String get download_ahead_title => '읽는 동안 미리 다운로드';
+
+  @override
+  String get download_ahead_subtitle =>
+      '다음 챕터를 백그라운드에서 다운로드해 연결이 없어도 바로 열리게 합니다';
+
+  @override
+  String get download_ahead_off => '끄기';
+
+  @override
+  String download_ahead_value(int count) {
+    return '다음 챕터: $count';
+  }
+
+  @override
   String source_no_response(int seconds) {
     return '$seconds초 동안 응답 없음';
   }
