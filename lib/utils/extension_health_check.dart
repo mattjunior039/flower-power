@@ -26,9 +26,35 @@ import 'package:flower_power/services/m_extension_server.dart';
 /// -> detail using the same code path as the UI, each step timed and bounded
 /// by a timeout, and a JSON report is written to the given path before the
 /// app exits. Has no effect when the variable is unset.
-String? get extensionHealthCheckOutput {
-  final v = Platform.environment['FP_EXT_HEALTHCHECK'];
+String? get extensionHealthCheckOutput => _devSetting('FP_EXT_HEALTHCHECK');
+
+/// Dev-check settings from a `fp_dev_checks.json` file in the app's documents
+/// directory (keys are the same FP_* names as the environment variables).
+/// iOS doesn't expose simulator-launch environment variables to Dart's
+/// Platform.environment, and devices have no way to set them, so the file is
+/// the trigger there. Loaded once by [loadDevCheckSettings] before runApp;
+/// the file is deleted once read so a check never runs twice by accident.
+final _fileSettings = <String, String>{};
+
+String? _devSetting(String key) {
+  final v = Platform.environment[key] ?? _fileSettings[key];
   return (v == null || v.isEmpty) ? null : v;
+}
+
+Future<void> loadDevCheckSettings(
+  Future<Directory> Function() documents,
+) async {
+  try {
+    final file = File('${(await documents()).path}/fp_dev_checks.json');
+    if (!await file.exists()) return;
+    final decoded = jsonDecode(await file.readAsString());
+    await file.delete();
+    if (decoded is Map) {
+      decoded.forEach((k, v) {
+        if (k is String && v is String) _fileSettings[k] = v;
+      });
+    }
+  } catch (_) {}
 }
 
 const _stepTimeout = Duration(seconds: 45);
@@ -199,13 +225,10 @@ Future<void> _write(
 /// For each installed source from a matching repo, runs the same
 /// `fetchSourcesList(id: ...)` call the Update button makes, against every
 /// configured repo of that item type, and records what happened.
-String? get extensionUpdateCheckOutput {
-  final v = Platform.environment['FP_EXT_UPDATECHECK'];
-  return (v == null || v.isEmpty) ? null : v;
-}
+String? get extensionUpdateCheckOutput => _devSetting('FP_EXT_UPDATECHECK');
 
 Future<void> runExtensionUpdateCheck(WidgetRef ref, String outPath) async {
-  final match = (Platform.environment['FP_EXT_UPDATECHECK_MATCH'] ?? '')
+  final match = (_devSetting('FP_EXT_UPDATECHECK_MATCH') ?? '')
       .split(',')
       .map((e) => e.trim().toLowerCase())
       .where((e) => e.isNotEmpty)
@@ -273,10 +296,7 @@ Future<void> runExtensionUpdateCheck(WidgetRef ref, String outPath) async {
 /// Developer-only: `FP_DB_CHECK=<output.json>` compares the indexed
 /// Update.itemType queries against the chapter -> manga link traversal they
 /// replaced, per item type, after running the itemType backfill.
-String? get dbCheckOutput {
-  final v = Platform.environment['FP_DB_CHECK'];
-  return (v == null || v.isEmpty) ? null : v;
-}
+String? get dbCheckOutput => _devSetting('FP_DB_CHECK');
 
 Future<void> runDbCheck(String outPath) async {
   await updateRepository.backfillItemTypes();

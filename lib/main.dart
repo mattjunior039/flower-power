@@ -160,6 +160,7 @@ void main(List<String> args) async {
         AppLogger.log('DB init failed: $e\n$st', logLevel: LogLevel.error);
         startupError = e;
       }
+      await loadDevCheckSettings(getApplicationDocumentsDirectory);
       runApp(
         startupError != null
             ? _StartupErrorApp(error: startupError.toString())
