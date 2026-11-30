@@ -3,7 +3,7 @@
 The newest section is used as the GitHub release notes, which the app's
 update dialog shows. Keep it written for people using the app.
 
-## Next release
+## v1.1.1 (2026-11-29)
 
 ### Faster
 - Browsing, searching and opening titles is noticeably faster, especially for Mihon extensions. The app now reuses connections and loaded extensions instead of starting from scratch every time.
