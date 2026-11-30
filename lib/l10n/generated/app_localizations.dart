@@ -140,6 +140,18 @@ abstract class AppLocalizations {
   /// **'Updates'**
   String get updates;
 
+  /// No description provided for @update_errors.
+  ///
+  /// In en, this message translates to:
+  /// **'Update errors'**
+  String get update_errors;
+
+  /// No description provided for @no_update_errors.
+  ///
+  /// In en, this message translates to:
+  /// **'No update errors'**
+  String get no_update_errors;
+
   /// No description provided for @history.
   ///
   /// In en, this message translates to:
@@ -151,6 +163,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse'**
   String get browse;
+
+  /// No description provided for @anime_only_beta.
+  ///
+  /// In en, this message translates to:
+  /// **'Anime only (beta)'**
+  String get anime_only_beta;
+
+  /// No description provided for @anime_only_beta_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide manga & novel across the app. Turn off to show everything.'**
+  String get anime_only_beta_subtitle;
 
   /// No description provided for @more.
   ///
@@ -4297,6 +4321,18 @@ abstract class AppLocalizations {
   /// **'Couldn\'t start Cloudflare Resolution Webview Server.'**
   String get cloudflare_resolution_webview_server_start_failed;
 
+  /// No description provided for @cloudflare_bypass_proxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare bypass proxy'**
+  String get cloudflare_bypass_proxy;
+
+  /// No description provided for @resolve_cloudflare_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve Cloudflare challenge'**
+  String get resolve_cloudflare_challenge;
+
   /// No description provided for @tracker_token_expired.
   ///
   /// In en, this message translates to:
@@ -4759,6 +4795,18 @@ abstract class AppLocalizations {
   /// **'It no longer works with the site. Check for an extension update.'**
   String get ext_issue_broken_hint;
 
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @ext_issue_ios_native_lib_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'This extension needs a library the iPhone extension server can\'t load. Use the (Lite) version if there is one.'**
+  String get ext_issue_ios_native_lib_hint;
+
   /// No description provided for @ext_issue_timeout.
   ///
   /// In en, this message translates to:
@@ -4914,6 +4962,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.'**
   String get m_extension_server_description;
+
+  /// No description provided for @extension_server_ios_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs inside the app to power Mihon extensions. Start it here, or turn on Start server on launch.'**
+  String get extension_server_ios_description;
 
   /// No description provided for @set_proxy_address.
   ///

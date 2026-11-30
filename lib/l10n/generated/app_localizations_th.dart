@@ -16,10 +16,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String get updates => 'อัพเดท';
 
   @override
+  String get update_errors => 'ข้อผิดพลาดในการอัปเดต';
+
+  @override
+  String get no_update_errors => 'ไม่มีข้อผิดพลาดในการอัปเดต';
+
+  @override
   String get history => 'ประวัติ';
 
   @override
   String get browse => 'เรียกดู';
+
+  @override
+  String get anime_only_beta => 'เฉพาะอนิเมะ (เบต้า)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'ซ่อนมังงะและนิยายทั่วทั้งแอป ปิดเพื่อแสดงทั้งหมด';
 
   @override
   String get more => 'เพิ่มเติม';
@@ -2342,6 +2355,12 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไม่สามารถเริ่มเซิร์ฟเวอร์แก้ปัญหา Cloudflare ได้';
 
   @override
+  String get cloudflare_bypass_proxy => 'พร็อกซีข้าม Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'ผ่านการตรวจสอบ Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'โทเค็น $tracker หมดอายุ';
   }
@@ -2602,6 +2621,13 @@ class AppLocalizationsTh extends AppLocalizations {
       'ใช้กับเว็บไซต์ไม่ได้แล้ว ตรวจหาอัปเดตของส่วนขยาย';
 
   @override
+  String get details => 'รายละเอียด';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'ส่วนขยายนี้ต้องใช้ไลบรารีที่เซิร์ฟเวอร์ส่วนขยายบน iPhone โหลดไม่ได้ ใช้เวอร์ชัน (Lite) หากมี';
+
+  @override
   String get ext_issue_timeout => 'ไม่มีการตอบสนอง';
 
   @override
@@ -2687,6 +2713,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'ทำงานภายในแอปเพื่อขับเคลื่อนส่วนขยาย Mihon เริ่มได้ที่นี่ หรือเปิด \"เริ่มเซิร์ฟเวอร์เมื่อเปิดแอป\"';
 
   @override
   String get set_proxy_address => 'Set proxy address';

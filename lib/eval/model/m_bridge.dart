@@ -34,6 +34,7 @@ import 'package:flower_power/utils/cryptoaes/deobfuscator.dart';
 import 'package:flower_power/utils/cryptoaes/js_unpacker.dart';
 import 'package:flower_power/utils/extensions/build_context_extensions.dart';
 import 'package:flower_power/utils/extensions/string_extensions.dart';
+import 'package:flower_power/utils/localized_message.dart';
 import 'package:flower_power/utils/reg_exp_matcher.dart';
 import 'package:xpath_selector_html_parser/xpath_selector_html_parser.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -710,7 +711,7 @@ void Function() botToast(
               context?.push("/mangawebview", extra: {'url': url, 'title': ''});
             },
             label: Text(
-              "Resolve Cloudflare challenge",
+              localizedMessage((l10n) => l10n.resolve_cloudflare_challenge),
               style: TextStyle(color: context?.secondaryColor),
             ),
             icon: const Icon(Icons.public),
@@ -722,7 +723,9 @@ void Function() botToast(
               cancel();
               onDetails();
             },
-            child: Text(detailsLabel ?? 'Details'),
+            child: Text(
+              detailsLabel ?? localizedMessage((l10n) => l10n.details),
+            ),
           ),
   );
 }

@@ -89,6 +89,14 @@ ExtensionIssue classifyExtensionError(Object error) {
   return ExtensionIssue.broken;
 }
 
+/// Whether [error] is a Mihon extension failing to load its bundled zstd
+/// library, which the iPhone extension server can't provide (the extension's
+/// "Lite" build, if any, works without it).
+bool isMissingZstdError(Object error) {
+  final m = error.toString();
+  return m.contains('NoClassDefFoundError') && m.contains('Zstd');
+}
+
 /// One extension's check: each step's timing, counts and error.
 class ExtensionCheckResult {
   ExtensionCheckResult(this.source);

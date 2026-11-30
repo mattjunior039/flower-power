@@ -2,8 +2,12 @@
   "@@locale": "ko",
   "library": "보관함",
   "updates": "업데이트",
+  "update_errors": "업데이트 오류",
+  "no_update_errors": "업데이트 오류 없음",
   "history": "기록",
   "browse": "탐색",
+  "anime_only_beta": "애니메이션만 (베타)",
+  "anime_only_beta_subtitle": "앱 전체에서 만화와 소설을 숨깁니다. 끄면 모두 표시됩니다.",
   "more": "더보기",
   "open_random_entry": "무작위 항목 열기",
   "import": "가져오기",
@@ -893,6 +897,8 @@
     }
   },
   "cloudflare_resolution_webview_server_start_failed": "Cloudflare 확인 웹뷰 서버를 시작할 수 없습니다.",
+  "cloudflare_bypass_proxy": "Cloudflare 우회 프록시",
+  "resolve_cloudflare_challenge": "Cloudflare 확인 통과하기",
   "tracker_token_expired": "{tracker} 토큰이 만료되었습니다",
   "@tracker_token_expired": {
     "placeholders": {
@@ -984,6 +990,8 @@
   "ext_issue_site_down_hint": "사이트가 지금 응답하지 않습니다. 나중에 다시 시도하세요.",
   "ext_issue_broken": "확장 기능 오류",
   "ext_issue_broken_hint": "더 이상 사이트에서 작동하지 않습니다. 확장 기능 업데이트를 확인하세요.",
+  "details": "세부 정보",
+  "ext_issue_ios_native_lib_hint": "이 확장 프로그램에는 iPhone 확장 서버가 불러올 수 없는 라이브러리가 필요합니다. (Lite) 버전이 있으면 그것을 사용하세요.",
   "ext_issue_timeout": "응답 없음",
   "ext_issue_timeout_hint": "사이트 응답이 너무 오래 걸렸습니다.",
   "ext_issue_empty": "결과 없음",
@@ -1010,6 +1018,7 @@
   "installed_version": "설치된 버전",
   "latest_version": "최신 버전",
   "m_extension_server_description": "별도의 Android 기기 프록시가 필요한 경우 M-Extension-Server를 사용하세요. 여기에 프록시 주소를 설정하고 GitHub에서 APK를 다운로드하세요.",
+  "extension_server_ios_description": "앱 안에서 실행되어 Mihon 확장 프로그램을 구동합니다. 여기서 시작하거나 \"시작 시 서버 시작\"을(를) 켜세요.",
   "set_proxy_address": "프록시 주소 설정",
   "no_newer_proxy_server_release_available": "사용 가능한 새로운 프록시 서버 릴리스가 없습니다.",
   "could_not_check_proxy_server_updates": "프록시 서버 업데이트를 확인할 수 없습니다.",

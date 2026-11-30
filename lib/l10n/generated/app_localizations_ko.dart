@@ -16,10 +16,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updates => '업데이트';
 
   @override
+  String get update_errors => '업데이트 오류';
+
+  @override
+  String get no_update_errors => '업데이트 오류 없음';
+
+  @override
   String get history => '기록';
 
   @override
   String get browse => '탐색';
+
+  @override
+  String get anime_only_beta => '애니메이션만 (베타)';
+
+  @override
+  String get anime_only_beta_subtitle => '앱 전체에서 만화와 소설을 숨깁니다. 끄면 모두 표시됩니다.';
 
   @override
   String get more => '더보기';
@@ -2296,6 +2308,12 @@ class AppLocalizationsKo extends AppLocalizations {
       'Cloudflare 확인 웹뷰 서버를 시작할 수 없습니다.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare 우회 프록시';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare 확인 통과하기';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker 토큰이 만료되었습니다';
   }
@@ -2551,6 +2569,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '더 이상 사이트에서 작동하지 않습니다. 확장 기능 업데이트를 확인하세요.';
 
   @override
+  String get details => '세부 정보';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      '이 확장 프로그램에는 iPhone 확장 서버가 불러올 수 없는 라이브러리가 필요합니다. (Lite) 버전이 있으면 그것을 사용하세요.';
+
+  @override
   String get ext_issue_timeout => '응답 없음';
 
   @override
@@ -2635,6 +2660,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       '별도의 Android 기기 프록시가 필요한 경우 M-Extension-Server를 사용하세요. 여기에 프록시 주소를 설정하고 GitHub에서 APK를 다운로드하세요.';
+
+  @override
+  String get extension_server_ios_description =>
+      '앱 안에서 실행되어 Mihon 확장 프로그램을 구동합니다. 여기서 시작하거나 \"시작 시 서버 시작\"을(를) 켜세요.';
 
   @override
   String get set_proxy_address => '프록시 주소 설정';

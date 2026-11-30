@@ -233,7 +233,7 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
             ),
             ListTile(
               onTap: () => _showCfProxyDialog(context),
-              title: const Text('Cloudflare bypass proxy'),
+              title: Text(context.l10n.cloudflare_bypass_proxy),
               subtitle: Text(
                 CfProxyStore.url.isEmpty
                     ? 'Optional FlareSolverr / Byparr URL'
@@ -712,9 +712,9 @@ class _GeneralStateScreen extends ConsumerState<GeneralScreen> {
               trimmed.startsWith('http://') ||
               trimmed.startsWith('https://');
           return AlertDialog(
-            title: const Text(
-              'Cloudflare bypass proxy',
-              style: TextStyle(fontSize: 24),
+            title: Text(
+              context.l10n.cloudflare_bypass_proxy,
+              style: const TextStyle(fontSize: 24),
             ),
             content: SizedBox(
               width: context.width(0.8),

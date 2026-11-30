@@ -97,6 +97,8 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
         title: Text(
           _showExtensionServerSection
               ? l10n.android_proxy_server_mihon
+              : Platform.isIOS
+              ? l10n.ext_action_server
               : l10n.android_proxy_server,
         ),
       ),

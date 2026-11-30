@@ -16,10 +16,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updates => 'Güncellemeler';
 
   @override
+  String get update_errors => 'Güncelleme hataları';
+
+  @override
+  String get no_update_errors => 'Güncelleme hatası yok';
+
+  @override
   String get history => 'Geçmiş';
 
   @override
   String get browse => 'Gözat';
+
+  @override
+  String get anime_only_beta => 'Yalnızca anime (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Uygulama genelinde manga ve romanları gizle. Her şeyi göstermek için kapatın.';
 
   @override
   String get more => 'Daha Fazla';
@@ -2356,6 +2369,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Cloudflare çözüm sunucusu başlatılamadı.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare atlatma proxy\'si';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare doğrulamasını çöz';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker belirtecinin süresi doldu';
   }
@@ -2619,6 +2638,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Artık siteyle çalışmıyor. Uzantı güncellemesi olup olmadığına bakın.';
 
   @override
+  String get details => 'Ayrıntılar';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Bu uzantı, iPhone uzantı sunucusunun yükleyemediği bir kütüphaneye ihtiyaç duyuyor. Varsa (Lite) sürümünü kullanın.';
+
+  @override
   String get ext_issue_timeout => 'Yanıt yok';
 
   @override
@@ -2706,6 +2732,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Ayrı bir Android cihaz proxy\'sine ihtiyacınız olduğunda M-Extension-Server kullanın. Proxy adresini buradan ayarlayın ve APK\'yı GitHub\'dan indirin.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Mihon uzantılarını çalıştırmak için uygulamanın içinde çalışır. Buradan başlatın veya \"Başlangıçta sunucuyu başlat\" seçeneğini açın.';
 
   @override
   String get set_proxy_address => 'Proxy adresini ayarla';

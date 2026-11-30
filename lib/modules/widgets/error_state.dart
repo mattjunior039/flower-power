@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flower_power/models/source.dart';
+import 'package:flower_power/modules/browse/extension/widgets/extension_issue_banner.dart';
 import 'package:flower_power/providers/l10n_providers.dart';
 import 'package:flower_power/utils/extensions/build_context_extensions.dart';
 import 'package:flower_power/utils/platform_utils.dart';
@@ -20,7 +22,13 @@ class ErrorState extends StatelessWidget {
     this.onRetry,
     this.compact = false,
     this.autofocusRetry,
+    this.source,
   });
+
+  /// The extension that failed with [detail], if any. Then the cause and its
+  /// fix are shown (see [ExtensionIssueBanner]) and [detail] only behind a
+  /// "Details" expander.
+  final Source? source;
 
   /// Human readable line. Falls back to a generic message when null.
   final String? message;
@@ -47,6 +55,22 @@ class ErrorState extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final detailText = detail?.trim();
+    final hasDetail = detailText != null && detailText.isNotEmpty;
+    final source = this.source;
+    final detailWidget = hasDetail
+        ? ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Text(
+              detailText,
+              textAlign: TextAlign.center,
+              maxLines: source == null ? 4 : null,
+              overflow: source == null ? TextOverflow.ellipsis : null,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: context.textColor.withValues(alpha: 0.7),
+              ),
+            ),
+          )
+        : null;
 
     return Center(
       child: SingleChildScrollView(
@@ -58,33 +82,43 @@ class ErrorState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: compact ? 32 : 44,
-              color: theme.colorScheme.error,
-            ),
-            SizedBox(height: compact ? 10 : 14),
-            Text(
-              message ?? l10n.something_went_wrong,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            if (detailText != null && detailText.isNotEmpty) ...[
-              const SizedBox(height: 8),
+            if (source != null && hasDetail) ...[
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: Text(
-                  detailText,
-                  textAlign: TextAlign.center,
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: context.textColor.withValues(alpha: 0.7),
-                  ),
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: ExtensionIssueBanner(
+                  error: detailText,
+                  source: source,
+                  showUnfixable: true,
+                  onRetry: (_) => onRetry?.call(),
                 ),
               ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: ExpansionTile(
+                  title: Text(l10n.details),
+                  shape: const Border(),
+                  collapsedShape: const Border(),
+                  children: [detailWidget!],
+                ),
+              ),
+            ] else ...[
+              Icon(
+                Icons.error_outline,
+                size: compact ? 32 : 44,
+                color: theme.colorScheme.error,
+              ),
+              SizedBox(height: compact ? 10 : 14),
+              Text(
+                message ?? l10n.something_went_wrong,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              if (detailWidget != null) ...[
+                const SizedBox(height: 8),
+                detailWidget,
+              ],
             ],
             if (onRetry != null) ...[
               SizedBox(height: compact ? 14 : 20),

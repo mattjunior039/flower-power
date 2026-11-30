@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flower_power/models/manga.dart';
+import 'package:flower_power/providers/l10n_providers.dart';
 import 'package:flower_power/modules/manga/detail/widgets/migrate_screen.dart';
 import 'package:flower_power/repositories/manga_repository.dart';
 import 'package:flower_power/services/update_errors_provider.dart';
@@ -18,7 +19,7 @@ class UpdateErrorsScreen extends ConsumerWidget {
     final errors = ref.watch(updateErrorsProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Update errors'),
+        title: Text(context.l10n.update_errors),
         actions: [
           if (errors.isNotEmpty)
             IconButton(
@@ -29,7 +30,7 @@ class UpdateErrorsScreen extends ConsumerWidget {
         ],
       ),
       body: errors.isEmpty
-          ? const Center(child: Text('No update errors'))
+          ? Center(child: Text(context.l10n.no_update_errors))
           : ListView.builder(
               itemCount: errors.length,
               itemBuilder: (context, index) {
