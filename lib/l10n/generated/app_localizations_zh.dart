@@ -16,10 +16,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updates => '更新';
 
   @override
+  String get update_errors => '更新错误';
+
+  @override
+  String get no_update_errors => '没有更新错误';
+
+  @override
   String get history => '历史';
 
   @override
   String get browse => '浏览';
+
+  @override
+  String get anime_only_beta => '仅动漫（测试版）';
+
+  @override
+  String get anime_only_beta_subtitle => '在整个应用中隐藏漫画和小说。关闭后显示全部内容。';
 
   @override
   String get more => '更多';
@@ -2273,6 +2285,12 @@ class AppLocalizationsZh extends AppLocalizations {
       '无法启动 Cloudflare 验证 Webview 服务。';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare 绕过代理';
+
+  @override
+  String get resolve_cloudflare_challenge => '通过 Cloudflare 验证';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker 令牌已过期';
   }
@@ -2523,6 +2541,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ext_issue_broken_hint => '它已无法用于该网站，请检查扩展更新。';
 
   @override
+  String get details => '详情';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      '此扩展需要一个 iPhone 扩展服务器无法加载的库。如有 (Lite) 版本，请改用该版本。';
+
+  @override
   String get ext_issue_timeout => '无响应';
 
   @override
@@ -2606,6 +2631,10 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       '当您需要独立的 Android 设备代理时，请使用 M-Extension-Server。在此设置代理地址，并从 GitHub 下载 APK。';
+
+  @override
+  String get extension_server_ios_description =>
+      '在应用内运行，用于驱动 Mihon 扩展。可在此启动，或开启“启动时开启服务”。';
 
   @override
   String get set_proxy_address => '设置代理地址';

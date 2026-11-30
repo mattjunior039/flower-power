@@ -51,6 +51,28 @@ void main() {
     );
   });
 
+  testWidgets('on a phone the fix button sits below the text', (tester) async {
+    tester.view.physicalSize = const Size(390, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pump(tester, 'Select library in extension settings');
+    final title = tester.getRect(find.text('Needs setup'));
+    final button = tester.getRect(find.byType(FilledButton));
+    expect(button.top, greaterThan(title.bottom));
+  });
+
+  testWidgets('on a wide screen the fix button sits beside the text', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pump(tester, 'Select library in extension settings');
+    final title = tester.getRect(find.text('Needs setup'));
+    final button = tester.getRect(find.byType(FilledButton));
+    expect(button.left, greaterThan(title.right));
+  });
+
   testWidgets('nothing is shown when there is no fix to offer', (
     tester,
   ) async {

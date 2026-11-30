@@ -16,10 +16,23 @@ class AppLocalizationsAs extends AppLocalizations {
   String get updates => 'আপডেট';
 
   @override
+  String get update_errors => 'আপডেট ত্ৰুটি';
+
+  @override
+  String get no_update_errors => 'কোনো আপডেট ত্ৰুটি নাই';
+
+  @override
   String get history => 'ইতিহাস';
 
   @override
   String get browse => 'ব্ৰাউজ';
+
+  @override
+  String get anime_only_beta => 'কেৱল এনিমে (বিটা)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'সমগ্ৰ এপত মাংগা আৰু উপন্যাস লুকুৱাওক। সকলো দেখুৱাবলৈ অফ কৰক।';
 
   @override
   String get more => 'অধিক';
@@ -2348,6 +2361,13 @@ class AppLocalizationsAs extends AppLocalizations {
       'Cloudflare সমাধান চাৰ্ভাৰ আৰম্ভ নহ\'ল।';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare বাইপাছ প্ৰক্সি';
+
+  @override
+  String get resolve_cloudflare_challenge =>
+      'Cloudflare প্ৰত্যাহ্বান সমাধান কৰক';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker টোকেনৰ ম্যাদ উকলিল';
   }
@@ -2609,6 +2629,13 @@ class AppLocalizationsAs extends AppLocalizations {
       'ই ছাইটটোৰ সৈতে আৰু কাম নকৰে। এক্সটেনচন আপডেট চাওক।';
 
   @override
+  String get details => 'বিৱৰণ';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'এই এক্সটেনচনটোক এটা লাইব্ৰেৰী লাগে যিটো iPhoneৰ এক্সটেনচন ছাৰ্ভাৰে ল\'ড কৰিব নোৱাৰে। যদি আছে তেন্তে (Lite) সংস্কৰণটো ব্যৱহাৰ কৰক।';
+
+  @override
   String get ext_issue_timeout => 'কোনো সঁহাৰি নাই';
 
   @override
@@ -2696,6 +2723,10 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Mihon এক্সটেনচন চলাবলৈ এপৰ ভিতৰতে চলে। ইয়াৰ পৰা আৰম্ভ কৰক, বা \"আৰম্ভণিতে চাৰ্ভাৰ চলাওক\" অন কৰক।';
 
   @override
   String get set_proxy_address => 'Set proxy address';

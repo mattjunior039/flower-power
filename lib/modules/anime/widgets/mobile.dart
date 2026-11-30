@@ -629,7 +629,14 @@ class _MobileControllerWidgetState
                                 children: [
                                   widget.bottomButtonBarWidget,
                                   Padding(
-                                    padding: const EdgeInsets.only(bottom: 10),
+                                    // Side margins keep the time labels off
+                                    // the screen edges.
+                                    padding: const EdgeInsets.fromLTRB(
+                                      12,
+                                      0,
+                                      12,
+                                      10,
+                                    ),
                                     child: CustomSeekBar(
                                       onSeekStart: (value) {
                                         setState(() {

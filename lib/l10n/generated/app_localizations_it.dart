@@ -16,10 +16,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String get updates => 'Aggiornamenti';
 
   @override
+  String get update_errors => 'Errori di aggiornamento';
+
+  @override
+  String get no_update_errors => 'Nessun errore di aggiornamento';
+
+  @override
   String get history => 'Cronologia';
 
   @override
   String get browse => 'Sfoglia';
+
+  @override
+  String get anime_only_beta => 'Solo anime (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Nasconde manga e romanzi in tutta l\'app. Disattiva per mostrare tutto.';
 
   @override
   String get more => 'Altro';
@@ -2375,6 +2388,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile avviare il server Webview per Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Proxy di bypass Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Risolvi la verifica Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Token di $tracker scaduto';
   }
@@ -2637,6 +2656,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non funziona più con il sito. Cerca un aggiornamento dell\'estensione.';
 
   @override
+  String get details => 'Dettagli';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Questa estensione richiede una libreria che il server delle estensioni dell\'iPhone non può caricare. Usa la versione (Lite) se esiste.';
+
+  @override
   String get ext_issue_timeout => 'Nessuna risposta';
 
   @override
@@ -2725,6 +2751,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Usa M-Extension-Server quando ti serve un proxy separato per il dispositivo Android. Imposta l\'indirizzo qui e scarica l\'APK da GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Funziona all\'interno dell\'app per far girare le estensioni Mihon. Avvialo qui oppure attiva \"Avvia server all\'avvio\".';
 
   @override
   String get set_proxy_address => 'Imposta indirizzo proxy';

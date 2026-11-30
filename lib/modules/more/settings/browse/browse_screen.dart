@@ -42,10 +42,8 @@ class BrowseSScreen extends ConsumerWidget {
             // TV-only gates (shows manga & novel again across the app).
             if (isTv)
               SwitchListTile(
-                title: const Text('Anime only (beta)'),
-                subtitle: const Text(
-                  'Hide manga & novel across the app. Turn off to show everything.',
-                ),
+                title: Text(l10n.anime_only_beta),
+                subtitle: Text(l10n.anime_only_beta_subtitle),
                 value: animeOnly,
                 onChanged: (v) =>
                     ref.read(animeOnlyTvModeProvider.notifier).set(v),
@@ -73,12 +71,16 @@ class BrowseSScreen extends ConsumerWidget {
                     ListTile(
                       onTap: () => context.push('/extensionServer'),
                       title: Text(
-                        isMobile
+                        Platform.isIOS
+                            ? l10n.ext_action_server
+                            : isMobile
                             ? l10n.android_proxy_server
                             : l10n.android_proxy_server_mihon,
                       ),
                       subtitle: Text(
-                        isMobile
+                        Platform.isIOS
+                            ? l10n.extension_server_ios_description
+                            : isMobile
                             ? l10n.m_extension_server_description
                             : l10n.android_proxy_server_mihon_description,
                         style: TextStyle(

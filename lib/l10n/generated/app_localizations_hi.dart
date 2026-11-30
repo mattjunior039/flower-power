@@ -16,10 +16,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get updates => 'अपडेट';
 
   @override
+  String get update_errors => 'अपडेट त्रुटियाँ';
+
+  @override
+  String get no_update_errors => 'कोई अपडेट त्रुटि नहीं';
+
+  @override
   String get history => 'इतिहास';
 
   @override
   String get browse => 'ब्राउज़';
+
+  @override
+  String get anime_only_beta => 'केवल एनीमे (बीटा)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'पूरे ऐप में मंगा और उपन्यास छिपाएँ। सब कुछ दिखाने के लिए बंद करें।';
 
   @override
   String get more => 'और';
@@ -2349,6 +2362,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'क्लाउडफ्लेयर रिज़ॉल्यूशन सर्वर प्रारंभ नहीं हो सका।';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare बायपास प्रॉक्सी';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare चुनौती हल करें';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker टोकन समाप्त हो गया';
   }
@@ -2610,6 +2629,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'यह अब साइट के साथ काम नहीं करता। एक्सटेंशन अपडेट देखें।';
 
   @override
+  String get details => 'विवरण';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'इस एक्सटेंशन को एक लाइब्रेरी चाहिए जिसे iPhone का एक्सटेंशन सर्वर लोड नहीं कर सकता। अगर (Lite) संस्करण है तो उसका उपयोग करें।';
+
+  @override
   String get ext_issue_timeout => 'कोई जवाब नहीं';
 
   @override
@@ -2696,6 +2722,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Mihon एक्सटेंशन चलाने के लिए ऐप के अंदर चलता है। इसे यहाँ से शुरू करें, या \"लॉन्च पर सर्वर प्रारंभ करें\" चालू करें।';
 
   @override
   String get set_proxy_address => 'Set proxy address';

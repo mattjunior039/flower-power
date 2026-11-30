@@ -2,8 +2,12 @@
   "@@locale": "en",
   "library": "Library",
   "updates": "Updates",
+  "update_errors": "Update errors",
+  "no_update_errors": "No update errors",
   "history": "History",
   "browse": "Browse",
+  "anime_only_beta": "Anime only (beta)",
+  "anime_only_beta_subtitle": "Hide manga & novel across the app. Turn off to show everything.",
   "more": "More",
   "open_random_entry": "Open random entry",
   "import": "Import",
@@ -901,6 +905,8 @@
     }
   },
   "cloudflare_resolution_webview_server_start_failed": "Couldn't start Cloudflare Resolution Webview Server.",
+  "cloudflare_bypass_proxy": "Cloudflare bypass proxy",
+  "resolve_cloudflare_challenge": "Resolve Cloudflare challenge",
   "tracker_token_expired": "{tracker} Token expired",
   "@tracker_token_expired": {
     "placeholders": {
@@ -996,6 +1002,8 @@
   "ext_issue_site_down_hint": "The site isn't responding right now. Try again later.",
   "ext_issue_broken": "Extension broken",
   "ext_issue_broken_hint": "It no longer works with the site. Check for an extension update.",
+  "details": "Details",
+  "ext_issue_ios_native_lib_hint": "This extension needs a library the iPhone extension server can't load. Use the (Lite) version if there is one.",
   "ext_issue_timeout": "No response",
   "ext_issue_timeout_hint": "The site took too long to answer.",
   "ext_issue_empty": "No results",
@@ -1032,6 +1040,7 @@
   "installed_version": "Installed version",
   "latest_version": "Latest version",
   "m_extension_server_description": "Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.",
+  "extension_server_ios_description": "Runs inside the app to power Mihon extensions. Start it here, or turn on Start server on launch.",
   "set_proxy_address": "Set proxy address",
   "no_newer_proxy_server_release_available": "No newer proxy server release is available.",
   "could_not_check_proxy_server_updates": "Could not check for proxy server updates.",

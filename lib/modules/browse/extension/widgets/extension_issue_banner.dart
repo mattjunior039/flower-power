@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +50,22 @@ extension ExtensionIssueText on ExtensionIssue {
       this == ExtensionIssue.needsSetup ||
       this == ExtensionIssue.cloudflare ||
       this == ExtensionIssue.serverDown;
+}
+
+/// [issue]'s hint for [error], or the iPhone-specific one when the extension
+/// needs a native library the iOS extension server can't load.
+String extensionIssueHint(
+  Object error,
+  ExtensionIssue issue,
+  AppLocalizations l10n,
+) => Platform.isIOS && isMissingZstdError(error)
+    ? l10n.ext_issue_ios_native_lib_hint
+    : issue.hint(l10n);
+
+/// Title and hint of [error]'s issue as one line, for toasts.
+String extensionIssueMessage(Object error, AppLocalizations l10n) {
+  final issue = classifyExtensionError(error);
+  return '${issue.title(l10n)}. ${extensionIssueHint(error, issue, l10n)}';
 }
 
 /// Runs the fix for [issue] on [source] and returns once the user is back:
@@ -113,6 +131,20 @@ class ExtensionIssueBanner extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final scheme = Theme.of(context).colorScheme;
+    final button = issue.hasFix
+        ? FilledButton.tonal(
+            onPressed: () async {
+              final updated = await runExtensionIssueFix(
+                context,
+                ref,
+                issue,
+                source,
+              );
+              onRetry(updated);
+            },
+            child: Text(issueActionLabel(issue, l10n)),
+          )
+        : null;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.all(14),
@@ -120,43 +152,45 @@ class ExtensionIssueBanner extends ConsumerWidget {
         color: scheme.secondaryContainer.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Row(
-        children: [
-          Icon(issue.icon, color: scheme.onSecondaryContainer),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  issue.title(l10n),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // On a phone the button beside the text squeezes the title onto
+          // several lines, so it moves underneath.
+          final wide = constraints.maxWidth >= 500;
+          final row = Row(
+            children: [
+              Icon(issue.icon, color: scheme.onSecondaryContainer),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      issue.title(l10n),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      extensionIssueHint(error, issue, l10n),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.secondaryColor,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  issue.hint(l10n),
-                  style: TextStyle(fontSize: 12, color: context.secondaryColor),
-                ),
-              ],
-            ),
-          ),
-          if (issue.hasFix) ...[
-            const SizedBox(width: 8),
-            FilledButton.tonal(
-              onPressed: () async {
-                final updated = await runExtensionIssueFix(
-                  context,
-                  ref,
-                  issue,
-                  source,
-                );
-                onRetry(updated);
-              },
-              child: Text(issueActionLabel(issue, l10n)),
-            ),
-          ],
-        ],
+              ),
+              if (wide && button != null) ...[const SizedBox(width: 8), button],
+            ],
+          );
+          if (wide || button == null) return row;
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [row, const SizedBox(height: 10), button],
+          );
+        },
       ),
     );
   }

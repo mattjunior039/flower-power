@@ -16,10 +16,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updates => 'التحديثات';
 
   @override
+  String get update_errors => 'أخطاء التحديث';
+
+  @override
+  String get no_update_errors => 'لا توجد أخطاء تحديث';
+
+  @override
   String get history => 'التاريخ';
 
   @override
   String get browse => 'تصفح';
+
+  @override
+  String get anime_only_beta => 'الأنمي فقط (تجريبي)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'إخفاء المانغا والروايات في التطبيق بالكامل. أوقفه لعرض كل شيء.';
 
   @override
   String get more => 'المزيد';
@@ -2353,6 +2366,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر بدء خادم حل Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'وكيل تجاوز Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'حل تحدي Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'انتهت صلاحية رمز $tracker';
   }
@@ -2614,6 +2633,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم تعد تعمل مع الموقع. تحقق من وجود تحديث للإضافة.';
 
   @override
+  String get details => 'التفاصيل';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'تحتاج هذه الإضافة إلى مكتبة لا يستطيع خادم الإضافات على iPhone تحميلها. استخدم إصدار (Lite) إن وُجد.';
+
+  @override
   String get ext_issue_timeout => 'لا توجد استجابة';
 
   @override
@@ -2698,6 +2724,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'استخدم M-Extension-Server عندما تحتاج إلى وكيل جهاز أندرويد منفصل. اضبط عنوان الوكيل هنا وقم بتحميل APK من GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'يعمل داخل التطبيق لتشغيل إضافات Mihon. شغّله من هنا، أو فعّل «تشغيل الخادم عند بدء التطبيق».';
 
   @override
   String get set_proxy_address => 'ضبط عنوان الوكيل';

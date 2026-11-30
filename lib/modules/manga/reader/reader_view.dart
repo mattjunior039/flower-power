@@ -36,6 +36,7 @@ import 'package:flower_power/utils/extensions/others.dart';
 import 'package:flower_power/utils/riverpod.dart';
 import 'package:flower_power/modules/manga/reader/providers/push_router.dart';
 import 'package:flower_power/repositories/chapter_repository.dart';
+import 'package:flower_power/utils/utils.dart';
 import 'package:flower_power/services/chapter_cache.dart';
 import 'package:flower_power/services/get_chapter_pages.dart';
 import 'package:flower_power/modules/manga/reader/u_chap_data_preload.dart';
@@ -71,10 +72,19 @@ class MangaReaderView extends ConsumerWidget {
         if (chapterData.isRefreshing || chapterData.isReloading) {
           return scaffoldWith(context, const ProgressCenter());
         }
+        final manga = chapterRepository.findByIdSync(chapterId)?.manga.value;
         return scaffoldWith(
           context,
           ErrorState(
             detail: error.toString(),
+            source: manga == null || (manga.isLocalArchive ?? false)
+                ? null
+                : getSource(
+                    manga.lang!,
+                    manga.source!,
+                    manga.sourceId,
+                    installedOnly: true,
+                  ),
             onRetry: () async {
               final chapter = await chapterRepository.findById(chapterId);
               if (chapter != null) {

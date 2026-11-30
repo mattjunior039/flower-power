@@ -32,6 +32,19 @@ void main() {
     });
   });
 
+  test('a missing zstd library is recognised', () {
+    expect(
+      isMissingZstdError(
+        'canceled due to java.lang.NoClassDefFoundError: Could not initialize class com.github.luben.zstd.ZstdInputStreamNoFinalizer',
+      ),
+      isTrue,
+    );
+    expect(
+      isMissingZstdError('java.lang.NoClassDefFoundError: okhttp3/Foo'),
+      isFalse,
+    );
+  });
+
   test('a TimeoutException is a timeout', () {
     expect(
       classifyExtensionError(TimeoutException('x')),

@@ -16,10 +16,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updates => 'Updates';
 
   @override
+  String get update_errors => 'Update errors';
+
+  @override
+  String get no_update_errors => 'No update errors';
+
+  @override
   String get history => 'History';
 
   @override
   String get browse => 'Browse';
+
+  @override
+  String get anime_only_beta => 'Anime only (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Hide manga & novel across the app. Turn off to show everything.';
 
   @override
   String get more => 'More';
@@ -2340,6 +2353,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t start Cloudflare Resolution Webview Server.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare bypass proxy';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Resolve Cloudflare challenge';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker Token expired';
   }
@@ -2601,6 +2620,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'It no longer works with the site. Check for an extension update.';
 
   @override
+  String get details => 'Details';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'This extension needs a library the iPhone extension server can\'t load. Use the (Lite) version if there is one.';
+
+  @override
   String get ext_issue_timeout => 'No response';
 
   @override
@@ -2688,6 +2714,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Runs inside the app to power Mihon extensions. Start it here, or turn on Start server on launch.';
 
   @override
   String get set_proxy_address => 'Set proxy address';

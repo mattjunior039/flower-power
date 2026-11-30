@@ -16,10 +16,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updates => 'Обновления';
 
   @override
+  String get update_errors => 'Ошибки обновления';
+
+  @override
+  String get no_update_errors => 'Нет ошибок обновления';
+
+  @override
   String get history => 'История';
 
   @override
   String get browse => 'Обзор';
+
+  @override
+  String get anime_only_beta => 'Только аниме (бета)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Скрыть мангу и ранобэ во всём приложении. Выключите, чтобы показать всё.';
 
   @override
   String get more => 'Еще';
@@ -2384,6 +2397,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось запустить сервер разрешения Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Прокси для обхода Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Пройти проверку Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Срок действия токена $tracker истек';
   }
@@ -2647,6 +2666,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Оно больше не работает с сайтом. Проверьте обновление расширения.';
 
   @override
+  String get details => 'Подробности';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Этому расширению нужна библиотека, которую сервер расширений на iPhone не может загрузить. Используйте версию (Lite), если она есть.';
+
+  @override
   String get ext_issue_timeout => 'Нет ответа';
 
   @override
@@ -2734,6 +2760,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Используйте M-Extension-Server, когда вам нужен отдельный прокси-сервер для Android-устройства. Установите адрес прокси здесь и загрузите APK с GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Работает внутри приложения и обеспечивает работу расширений Mihon. Запустите его здесь или включите «Запускать сервер при старте».';
 
   @override
   String get set_proxy_address => 'Установить адрес прокси';

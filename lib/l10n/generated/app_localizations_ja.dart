@@ -16,10 +16,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updates => '更新';
 
   @override
+  String get update_errors => '更新エラー';
+
+  @override
+  String get no_update_errors => '更新エラーはありません';
+
+  @override
   String get history => '履歴';
 
   @override
   String get browse => 'ブラウズ';
+
+  @override
+  String get anime_only_beta => 'アニメのみ (ベータ)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'アプリ全体でマンガと小説を非表示にします。オフにするとすべて表示されます。';
 
   @override
   String get more => 'その他';
@@ -2299,6 +2312,12 @@ class AppLocalizationsJa extends AppLocalizations {
       'Cloudflare解決サーバーを起動できませんでした。';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare 回避プロキシ';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare の認証を突破';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$trackerのトークンが期限切れです';
   }
@@ -2553,6 +2572,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ext_issue_broken_hint => 'サイトで動作しなくなりました。拡張機能の更新を確認してください。';
 
   @override
+  String get details => '詳細';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'この拡張機能には、iPhone の拡張機能サーバーが読み込めないライブラリが必要です。(Lite) 版があればそちらを使ってください。';
+
+  @override
   String get ext_issue_timeout => '応答なし';
 
   @override
@@ -2638,6 +2664,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'アプリ内で動作し、Mihon 拡張機能を動かします。ここで開始するか、「起動時にサーバーを開始」をオンにしてください。';
 
   @override
   String get set_proxy_address => 'Set proxy address';

@@ -16,10 +16,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get updates => 'Nouveautés';
 
   @override
+  String get update_errors => 'Erreurs de mise à jour';
+
+  @override
+  String get no_update_errors => 'Aucune erreur de mise à jour';
+
+  @override
   String get history => 'Historique';
 
   @override
   String get browse => 'Explorer';
+
+  @override
+  String get anime_only_beta => 'Anime uniquement (bêta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Masque les mangas et romans dans toute l\'application. Désactive pour tout afficher.';
 
   @override
   String get more => 'Plus';
@@ -2379,6 +2392,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de démarrer le serveur Webview de résolution Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Proxy de contournement Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Résoudre le défi Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Jeton $tracker expiré';
   }
@@ -2642,6 +2661,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Elle ne fonctionne plus avec le site. Recherche une mise à jour de l\'extension.';
 
   @override
+  String get details => 'Détails';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Cette extension a besoin d\'une bibliothèque que le serveur d\'extensions de l\'iPhone ne peut pas charger. Utilise la version (Lite) s\'il y en a une.';
+
+  @override
   String get ext_issue_timeout => 'Pas de réponse';
 
   @override
@@ -2731,6 +2757,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Fonctionne dans l\'application pour faire tourner les extensions Mihon. Démarre-le ici ou active « Démarrer le serveur au lancement ».';
 
   @override
   String get set_proxy_address => 'Set proxy address';
