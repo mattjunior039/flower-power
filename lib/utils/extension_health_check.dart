@@ -79,16 +79,22 @@ Future<void> _installFromRepo(WidgetRef ref, String url) async {
   final repo = Repo(jsonUrl: url);
   final proxy = ref.read(androidProxyServerStateProvider);
   // Lists the repo's sources (adds them, not installed)...
-  await fetchSourcesList(
-    refresh: true,
-    androidProxyServer: proxy,
-    autoUpdateExtensions: false,
-    itemType: ItemType.manga,
-    repo: repo,
-  );
+  for (final type in [ItemType.manga, ItemType.anime]) {
+    await fetchSourcesList(
+      refresh: true,
+      androidProxyServer: proxy,
+      autoUpdateExtensions: false,
+      itemType: type,
+      repo: repo,
+    );
+  }
   // ...then installs each one.
+  final name = _devSetting('FP_EXT_NAME');
   final listed = SourceRepository().getAll().where(
-    (s) => s.repo?.jsonUrl == url && s.isAdded != true,
+    (s) =>
+        s.repo?.jsonUrl == url &&
+        s.isAdded != true &&
+        (name == null || (s.name ?? '').contains(name)),
   );
   for (final s in listed) {
     await fetchSourcesList(
@@ -96,7 +102,7 @@ Future<void> _installFromRepo(WidgetRef ref, String url) async {
       refresh: true,
       androidProxyServer: proxy,
       autoUpdateExtensions: false,
-      itemType: ItemType.manga,
+      itemType: s.itemType,
       repo: repo,
     );
   }
