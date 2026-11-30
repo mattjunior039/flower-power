@@ -55,7 +55,10 @@ class MihonExtensionService implements ExtensionService {
     final name = source.itemType == ItemType.anime ? "Anime" : "Manga";
     final res = await _dalvik({
       "method": "getPopular$name",
-      "page": page + 1,
+      // The app counts pages from 1, like the extensions; "+ 1" skipped
+      // every source's real first page (and broke ones that build their
+      // list on page 1).
+      "page": max(1, page),
       "search": "",
       "preferences": getSourcePreferences(),
       "lang": source.lang,
@@ -88,7 +91,10 @@ class MihonExtensionService implements ExtensionService {
     final name = source.itemType == ItemType.anime ? "Anime" : "Manga";
     final res = await _dalvik({
       "method": "getLatest$name",
-      "page": page + 1,
+      // The app counts pages from 1, like the extensions; "+ 1" skipped
+      // every source's real first page (and broke ones that build their
+      // list on page 1).
+      "page": max(1, page),
       "search": "",
       "preferences": getSourcePreferences(),
       "lang": source.lang,
