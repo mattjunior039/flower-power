@@ -645,10 +645,13 @@ class _MangaChapterPageGalleryState
       child: NotificationListener<ScrollNotification>(
         onNotification: (notification) {
           if (notification is ScrollStartNotification) {
+            _isScrolling = true;
             if (notification.dragDetails != null) {
               _isUserDragging = true;
             }
           } else if (notification is ScrollEndNotification) {
+            _isScrolling = false;
+            _lastScrollEnd = DateTime.now();
             _isUserDragging = false;
           }
           if (notification is ScrollUpdateNotification) {
@@ -732,7 +735,7 @@ class _MangaChapterPageGalleryState
                       isReverseHorizontal: _isReverseHorizontal,
                       hasCurrentPageImageError: hasCurrentError,
                       isContinuousMode: readerMode.isContinuous,
-                      onToggleUI: _isViewFunction,
+                      onToggleUI: _onReaderTap,
                       onPreviousPage: () {
                         if (_isCurrentPageZoomed &&
                             _doublePageControllers[_currentIndex] != null) {
@@ -1691,6 +1694,20 @@ class _MangaChapterPageGalleryState
   void _goBack(BuildContext context) {
     restoreSystemUI();
     Navigator.pop(context);
+  }
+
+  bool _isScrolling = false;
+  DateTime _lastScrollEnd = DateTime(0);
+
+  /// A tap on the page toggles the menu, except the tap that stops a
+  /// scroll: touching the screen to halt a fling ends the scroll and then
+  /// arrives as a tap, which kept opening the menu mid-read.
+  void _onReaderTap() {
+    final justStopped =
+        DateTime.now().difference(_lastScrollEnd) <
+        const Duration(milliseconds: 300);
+    if (_isScrolling || justStopped) return;
+    _isViewFunction();
   }
 
   void _isViewFunction() {

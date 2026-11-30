@@ -2396,40 +2396,34 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   Widget _mobileBottomButtonBar(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 30),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              children: [
-                IconButton(
-                  tooltip: context.l10n.lock,
-                  icon: const Icon(
-                    Icons.lock_open_outlined,
-                    color: Colors.white,
-                  ),
-                  onPressed: () {
-                    HapticFeedback.lightImpact();
-                    _isLocked.value = true;
-                  },
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            children: [
+              IconButton(
+                tooltip: context.l10n.lock,
+                icon: const Icon(Icons.lock_open_outlined, color: Colors.white),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  _isLocked.value = true;
+                },
+              ),
+              _seekToWidget(),
+              _chapterMarkWidget(),
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  reverse: true,
+                  child: _buildSettingsButtons(context),
                 ),
-                _seekToWidget(),
-                _chapterMarkWidget(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    reverse: true,
-                    child: _buildSettingsButtons(context),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
