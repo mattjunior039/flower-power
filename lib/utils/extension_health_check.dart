@@ -392,20 +392,30 @@ Future<void> runCoverCheck(WidgetRef ref, String outPath) async {
 /// way the Uninstall button does), `history` deletes all history.
 String? get devResetOutput => _devSetting('FP_RESET');
 
-Future<void> runDevReset(WidgetRef ref, String what) async {
+Future<void> runDevReset(WidgetRef ref, String what, String reportPath) async {
   final parts = what.split(',').map((e) => e.trim()).toSet();
+  final report = <String, int>{};
   if (parts.contains('anime-extensions')) {
     final anime = SourceRepository()
         .getAllOrInstalled(installedOnly: true)
-        .where((s) => s.itemType == ItemType.anime);
+        .where((s) => s.itemType == ItemType.anime)
+        .toList();
     for (final s in anime) {
       await sourceRepository.uninstall(ref, s);
     }
+    report['animeExtensionsUninstalled'] = anime.length;
+    report['animeExtensionsStillInstalled'] = SourceRepository()
+        .getAllOrInstalled(installedOnly: true)
+        .where((s) => s.itemType == ItemType.anime)
+        .length;
   }
   if (parts.contains('history')) {
     final ids = (await historyRepository.getAllAsync())
         .map((h) => h.id!)
         .toList();
     await historyRepository.deleteAll(ids);
+    report['historyDeleted'] = ids.length;
+    report['historyLeft'] = (await historyRepository.getAllAsync()).length;
   }
+  await File(reportPath).writeAsString(jsonEncode(report));
 }

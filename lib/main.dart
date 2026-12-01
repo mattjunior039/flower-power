@@ -333,7 +333,10 @@ class _MyAppState extends ConsumerState<MyApp>
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await Future.delayed(const Duration(seconds: 3));
         try {
-          if (devReset != null) await runDevReset(ref, devReset);
+          if (devReset != null) {
+            final docs = await getApplicationDocumentsDirectory();
+            await runDevReset(ref, devReset, '${docs.path}/fp-reset.json');
+          }
           if (dbCheckOut != null) await runDbCheck(dbCheckOut);
           if (coverCheckOut != null) await runCoverCheck(ref, coverCheckOut);
           if (updateCheckOut != null) {
