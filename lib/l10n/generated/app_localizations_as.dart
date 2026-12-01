@@ -16,10 +16,23 @@ class AppLocalizationsAs extends AppLocalizations {
   String get updates => 'আপডেট';
 
   @override
+  String get update_errors => 'আপডেট ত্ৰুটি';
+
+  @override
+  String get no_update_errors => 'কোনো আপডেট ত্ৰুটি নাই';
+
+  @override
   String get history => 'ইতিহাস';
 
   @override
   String get browse => 'ব্ৰাউজ';
+
+  @override
+  String get anime_only_beta => 'কেৱল এনিমে (বিটা)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'সমগ্ৰ এপত মাংগা আৰু উপন্যাস লুকুৱাওক। সকলো দেখুৱাবলৈ অফ কৰক।';
 
   @override
   String get more => 'অধিক';
@@ -2348,6 +2361,13 @@ class AppLocalizationsAs extends AppLocalizations {
       'Cloudflare সমাধান চাৰ্ভাৰ আৰম্ভ নহ\'ল।';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare বাইপাছ প্ৰক্সি';
+
+  @override
+  String get resolve_cloudflare_challenge =>
+      'Cloudflare প্ৰত্যাহ্বান সমাধান কৰক';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker টোকেনৰ ম্যাদ উকলিল';
   }
@@ -2550,6 +2570,123 @@ class AppLocalizationsAs extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'এক্সটেনচন পৰীক্ষা কৰক';
+
+  @override
+  String get ext_check_subtitle =>
+      'ইনষ্টল কৰা প্ৰতিটো এক্সটেনচনৰ ব্ৰাউজিং, সন্ধান আৰু বিৱৰণ পৰীক্ষা কৰক';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$totalৰ ভিতৰত $done পৰীক্ষা কৰা হৈছে';
+  }
+
+  @override
+  String get ext_check_again => 'পুনৰ পৰীক্ষা কৰক';
+
+  @override
+  String ext_check_working(int count) {
+    return 'কাম কৰি আছে ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'মনোযোগ প্ৰয়োজন ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'ছেটআপ প্ৰয়োজন';
+
+  @override
+  String get ext_issue_setup_hint => 'এক্সটেনচনৰ ছেটিংছত ছেটআপ সম্পূৰ্ণ কৰক।';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflareএ অৱৰোধ কৰিছে';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'পৰীক্ষা পাৰ হ\'বলৈ বিল্ট-ইন ব্ৰাউজাৰত ছাইটটো এবাৰ খোলক। আপুনি ঘূৰি আহিলে পুনৰ চেষ্টা কৰা হ\'ব।';
+
+  @override
+  String get ext_issue_server => 'এক্সটেনচন ছাৰ্ভাৰ চলি থকা নাই';
+
+  @override
+  String get ext_issue_server_hint =>
+      'এই এক্সটেনচন ব্যৱহাৰ কৰিবলৈ এক্সটেনচন ছাৰ্ভাৰ আৰম্ভ কৰক।';
+
+  @override
+  String get ext_issue_site_down => 'ছাইটটোত উপনীত হ\'ব পৰা নাই';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'ছাইটটোৱে এতিয়া সঁহাৰি দিয়া নাই। পিছত চেষ্টা কৰক।';
+
+  @override
+  String get ext_issue_broken => 'এক্সটেনচন বিকল';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'ই ছাইটটোৰ সৈতে আৰু কাম নকৰে। এক্সটেনচন আপডেট চাওক।';
+
+  @override
+  String get details => 'বিৱৰণ';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'এই এক্সটেনচনটোক এটা লাইব্ৰেৰী লাগে যিটো iPhoneৰ এক্সটেনচন ছাৰ্ভাৰে ল\'ড কৰিব নোৱাৰে। যদি আছে তেন্তে (Lite) সংস্কৰণটো ব্যৱহাৰ কৰক।';
+
+  @override
+  String get ext_issue_timeout => 'কোনো সঁহাৰি নাই';
+
+  @override
+  String get ext_issue_timeout_hint => 'ছাইটটোৱে উত্তৰ দিবলৈ বহু সময় ল\'লে।';
+
+  @override
+  String get ext_issue_empty => 'কোনো ফলাফল নাই';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'এক্সটেনচন ল\'ড হ\'ল কিন্তু একো ঘূৰাই নিদিলে।';
+
+  @override
+  String get ext_action_settings => 'ছেটিংছ খোলক';
+
+  @override
+  String get ext_action_site => 'ছাইট খোলক';
+
+  @override
+  String get ext_action_server => 'এক্সটেনচন ছাৰ্ভাৰ';
+
+  @override
+  String get download_ahead_title => 'পঢ়াৰ সময়ত আগতীয়াকৈ ডাউনলোড কৰক';
+
+  @override
+  String get download_ahead_subtitle =>
+      'পিছৰ অধ্যায়বোৰ নেপথ্যত ডাউনলোড কৰক যাতে সংযোগ নাথাকিলেও সেইবোৰ তৎক্ষণাত খোলে';
+
+  @override
+  String get download_ahead_off => 'বন্ধ';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'পিছৰ অধ্যায়: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return '$seconds ছেকেণ্ডৰ পিছতো কোনো সঁহাৰি নাই';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'এক্সটেনচন ছাৰ্ভাৰ আপডেট কৰাটো প্ৰয়োজন';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'শেহতীয়া এক্সটেনচনৰ বাবে এক্সটেনচন ছাৰ্ভাৰ v$required বা তাতকৈ নতুন সংস্কৰণ লাগে। ইনষ্টল কৰা আছে: v$installed।';
+  }
+
+  @override
   String get up_to_date => 'Up to date';
 
   @override
@@ -2586,6 +2723,10 @@ class AppLocalizationsAs extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Mihon এক্সটেনচন চলাবলৈ এপৰ ভিতৰতে চলে। ইয়াৰ পৰা আৰম্ভ কৰক, বা \"আৰম্ভণিতে চাৰ্ভাৰ চলাওক\" অন কৰক।';
 
   @override
   String get set_proxy_address => 'Set proxy address';

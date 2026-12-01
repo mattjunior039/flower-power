@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http_interceptor/http_interceptor.dart';
 import 'package:flower_power/models/manga.dart';
 import 'package:flower_power/models/proto/mihon_extension_store.pb.dart';
@@ -524,6 +525,34 @@ class ExtensionStoreService {
     }
   }
 
+  /// The extension's sources. Older Mihon stores put them in field 8; the
+  /// current store format moved them to field 9 (field 8 became a varint
+  /// flag). Our generated schema only knows field 8, so on a current store
+  /// they land in unknown fields and every extension parsed with zero
+  /// sources — the repo then silently fell back to a path that can't install
+  /// or update anything (e.g. the yuzono and salmanbappi repos).
+  static List<ExtensionStoreSource> _storeSources(ExtensionStoreItem ext) {
+    if (ext.sources.isNotEmpty) return ext.sources;
+    final field9 = ext.unknownFields.getField(9);
+    if (field9 == null) return const [];
+    final out = <ExtensionStoreSource>[];
+    for (final bytes in field9.lengthDelimited) {
+      try {
+        out.add(ExtensionStoreSource.fromBuffer(bytes));
+      } catch (_) {}
+    }
+    return out;
+  }
+
+  @visibleForTesting
+  static List<Source> parseProtobufForTest(String indexUrl, List<int> bytes) {
+    final store = NetworkExtensionStore.fromBuffer(bytes);
+    return _convertProtobufExtensionsToSources(
+      indexUrl,
+      store.extensionList.extensions,
+    );
+  }
+
   static List<Source> _convertProtobufExtensionsToSources(
     String indexUrl,
     List<ExtensionStoreItem> extensions,
@@ -547,7 +576,7 @@ class ExtensionStoreService {
           ? ItemType.anime
           : ItemType.manga;
 
-      for (final src in ext.sources) {
+      for (final src in _storeSources(ext)) {
         final source = Source()
           ..apiUrl = ''
           ..appMinVerReq = ''

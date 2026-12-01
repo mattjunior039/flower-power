@@ -13,51 +13,65 @@ Flower Power is a beautifully designed, open-source tool for parsing and renderi
 
 ## Features
 
-<div align="left">
-
-* Read locally imported .cbz, .epub, and .pdf files directly from your device.
-* Extensible architecture: load user-defined plugins to parse and render media from your preferred web sources.
-* A configurable reader with multiple viewers, reading directions, and custom settings.
-* Beautiful and immersive UI tailored for maximum reading comfort.
-* Categories to organize your personal library.
-* Light and dark themes.
-* Create local backups to read offline or sync to your desired cloud service.
-
-</div>
+* Read locally imported .cbz, .epub and .pdf files.
+* Extensible: add extension repositories to parse and render media from the web sources you choose. Mihon/Aniyomi, JavaScript and other extension formats are supported.
+* **Check extensions** (Settings → Browse): tests every installed extension and shows what's wrong with each one, with a one-tap fix (open the site to pass a Cloudflare check, open its settings, or start the extension server).
+* A configurable reader with paged and continuous modes, reading directions, and page preloading that adapts to your connection.
+* **Download ahead while reading**: the next chapters download in the background so they open instantly, even offline.
+* Video player with subtitles, playback speed, skip buttons and mpv configuration.
+* Categories, history, updates, light and dark themes.
+* Local backups, including scheduled automatic backups, to restore or sync with your own cloud storage.
+* Available in 18 languages.
 
 ## Download
-Get the app from our [releases page](https://github.com/mattjunior039/flower-power/releases).
 
-# Contributing
+Get the latest version from the [website](https://mattjunior039.github.io/flower-power/) or the [releases page](https://github.com/mattjunior039/flower-power/releases/latest).
 
-Contributions to Flower Power are welcome! 
+| Platform | File | Notes |
+|---|---|---|
+| iPhone / iPad | `.ipa` | Sideload with SideStore or AltStore. Mihon extensions run on a built-in extension server. |
+| macOS | `.dmg` | Not notarized: on first launch use System Settings → Privacy & Security → Open Anyway. |
+| Windows | `.exe` / `.zip` | |
+| Android | `.apk` | |
 
-## Using flutter_rust_bridge
+> **Upgrading on Android from a build before this release:** Flower Power now installs as its own app (`com.mattjunior039.flowerpower`), separate from earlier builds. Move your library with More → Data and storage → Create backup in the old app, then Restore backup in the new one.
 
-To run and build this app, you need to have [Flutter SDK](https://docs.flutter.dev/get-started/install) and [Rust toolchain](https://www.rust-lang.org/tools/install) installed on your system.
+## Extensions
+
+Flower Power ships without extensions. Add repositories under **Settings → Browse → extension repositories**.
+
+This repository also hosts a small extension repo with lightweight JavaScript extensions that run inside the app, with no extension server, so they also work on iPhone:
+
+```
+https://raw.githubusercontent.com/mattjunior039/flower-power/main/extensions/index.json
+```
+
+See [`extensions/`](extensions/) for details.
+
+## Building
+
+You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) **3.47.5** (the version CI uses and the lock file resolves on) and the [Rust toolchain](https://www.rust-lang.org/tools/install).
 
 ```bash
 rustc --version
 flutter doctor
-```
-
-You also need to have the CLI tool for flutter_rust_bridge ready:
-
-```bash
-cargo install 'flutter_rust_bridge_codegen'
-```
-
-Generate the Rust bindings:
-
-```bash
-flutter_rust_bridge_codegen generate
-```
-
-Now you can run and build this app just like any other Flutter project:
-
-```bash
+cargo install flutter_rust_bridge_codegen   # once
+flutter_rust_bridge_codegen generate        # Rust bindings
 flutter run
 ```
+
+For iOS device builds that need a personal bundle id suffix, copy `ios/Flutter/Signing.example.xcconfig` to `ios/Flutter/Signing.xcconfig` (git-ignored) instead of editing the Xcode project.
+
+## Contributing
+
+Contributions are welcome. Before opening a pull request, run:
+
+```bash
+flutter analyze --no-fatal-infos
+flutter test
+```
+
+CI runs both, plus debug builds for every platform, on each pull request.
 
 ## License
 
@@ -76,11 +90,6 @@ flutter run
     See the License for the specific language governing permissions and
     limitations under the License.
 
-
 ## Changelog
 
-**v1.0.8**
-- **iOS Parsing Engine Upgrade:** Major overhaul to the embedded Android proxy server for iOS.
-  - Implemented Brotli decompression to successfully parse Cloudflare-protected HTML (fixes Asura Scans and MangaGo page loading).
-  - Fixed an architecture issue where the BouncyCastle cryptography library was skipped during iOS startup. The `AES/CBC/ZEROBYTEPADDING` cipher is now correctly registered, fixing decryption errors in sources like MangaGo.
-  - Re-compiled the embedded Java proxy server to fully support these networking features out-of-the-box.
+See [CHANGELOG.md](CHANGELOG.md).

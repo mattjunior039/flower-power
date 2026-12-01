@@ -16,10 +16,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String get updates => 'อัพเดท';
 
   @override
+  String get update_errors => 'ข้อผิดพลาดในการอัปเดต';
+
+  @override
+  String get no_update_errors => 'ไม่มีข้อผิดพลาดในการอัปเดต';
+
+  @override
   String get history => 'ประวัติ';
 
   @override
   String get browse => 'เรียกดู';
+
+  @override
+  String get anime_only_beta => 'เฉพาะอนิเมะ (เบต้า)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'ซ่อนมังงะและนิยายทั่วทั้งแอป ปิดเพื่อแสดงทั้งหมด';
 
   @override
   String get more => 'เพิ่มเติม';
@@ -2342,6 +2355,12 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไม่สามารถเริ่มเซิร์ฟเวอร์แก้ปัญหา Cloudflare ได้';
 
   @override
+  String get cloudflare_bypass_proxy => 'พร็อกซีข้าม Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'ผ่านการตรวจสอบ Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'โทเค็น $tracker หมดอายุ';
   }
@@ -2543,6 +2562,121 @@ class AppLocalizationsTh extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'ตรวจสอบส่วนขยาย';
+
+  @override
+  String get ext_check_subtitle =>
+      'ทดสอบการเรียกดู การค้นหา และรายละเอียดของส่วนขยายที่ติดตั้งทุกตัว';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'กำลังตรวจ $done จาก $total';
+  }
+
+  @override
+  String get ext_check_again => 'ตรวจอีกครั้ง';
+
+  @override
+  String ext_check_working(int count) {
+    return 'ใช้งานได้ ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'ต้องดูแล ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'ต้องตั้งค่า';
+
+  @override
+  String get ext_issue_setup_hint => 'ตั้งค่าให้เสร็จในการตั้งค่าของส่วนขยาย';
+
+  @override
+  String get ext_issue_cloudflare => 'ถูก Cloudflare บล็อก';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'เปิดเว็บไซต์ในเบราว์เซอร์ในตัวหนึ่งครั้งเพื่อผ่านการตรวจ ระบบจะลองใหม่เมื่อคุณกลับมา';
+
+  @override
+  String get ext_issue_server => 'เซิร์ฟเวอร์ส่วนขยายไม่ได้ทำงาน';
+
+  @override
+  String get ext_issue_server_hint =>
+      'เริ่มเซิร์ฟเวอร์ส่วนขยายเพื่อใช้ส่วนขยายนี้';
+
+  @override
+  String get ext_issue_site_down => 'เข้าถึงเว็บไซต์ไม่ได้';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'เว็บไซต์ไม่ตอบสนองในขณะนี้ ลองใหม่ภายหลัง';
+
+  @override
+  String get ext_issue_broken => 'ส่วนขยายใช้งานไม่ได้';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'ใช้กับเว็บไซต์ไม่ได้แล้ว ตรวจหาอัปเดตของส่วนขยาย';
+
+  @override
+  String get details => 'รายละเอียด';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'ส่วนขยายนี้ต้องใช้ไลบรารีที่เซิร์ฟเวอร์ส่วนขยายบน iPhone โหลดไม่ได้ ใช้เวอร์ชัน (Lite) หากมี';
+
+  @override
+  String get ext_issue_timeout => 'ไม่มีการตอบสนอง';
+
+  @override
+  String get ext_issue_timeout_hint => 'เว็บไซต์ใช้เวลาตอบนานเกินไป';
+
+  @override
+  String get ext_issue_empty => 'ไม่มีผลลัพธ์';
+
+  @override
+  String get ext_issue_empty_hint => 'ส่วนขยายโหลดแล้วแต่ไม่ส่งคืนอะไรเลย';
+
+  @override
+  String get ext_action_settings => 'เปิดการตั้งค่า';
+
+  @override
+  String get ext_action_site => 'เปิดเว็บไซต์';
+
+  @override
+  String get ext_action_server => 'เซิร์ฟเวอร์ส่วนขยาย';
+
+  @override
+  String get download_ahead_title => 'ดาวน์โหลดล่วงหน้าขณะอ่าน';
+
+  @override
+  String get download_ahead_subtitle =>
+      'ดาวน์โหลดตอนถัดไปเบื้องหลังเพื่อให้เปิดได้ทันที แม้ไม่มีการเชื่อมต่อ';
+
+  @override
+  String get download_ahead_off => 'ปิด';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'ตอนถัดไป: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'ไม่มีการตอบสนองหลังจาก $seconds วินาที';
+  }
+
+  @override
+  String get extension_server_outdated_title => 'ต้องอัปเดตเซิร์ฟเวอร์ส่วนขยาย';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'ส่วนขยายเวอร์ชันล่าสุดต้องใช้เซิร์ฟเวอร์ส่วนขยาย v$required ขึ้นไป ติดตั้งอยู่: v$installed';
+  }
+
+  @override
   String get up_to_date => 'Up to date';
 
   @override
@@ -2579,6 +2713,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'ทำงานภายในแอปเพื่อขับเคลื่อนส่วนขยาย Mihon เริ่มได้ที่นี่ หรือเปิด \"เริ่มเซิร์ฟเวอร์เมื่อเปิดแอป\"';
 
   @override
   String get set_proxy_address => 'Set proxy address';

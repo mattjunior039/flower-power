@@ -16,10 +16,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updates => 'Updates';
 
   @override
+  String get update_errors => 'Update errors';
+
+  @override
+  String get no_update_errors => 'No update errors';
+
+  @override
   String get history => 'History';
 
   @override
   String get browse => 'Browse';
+
+  @override
+  String get anime_only_beta => 'Anime only (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Hide manga & novel across the app. Turn off to show everything.';
 
   @override
   String get more => 'More';
@@ -2340,6 +2353,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t start Cloudflare Resolution Webview Server.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare bypass proxy';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Resolve Cloudflare challenge';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker Token expired';
   }
@@ -2541,6 +2560,124 @@ class AppLocalizationsEn extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'Check extensions';
+
+  @override
+  String get ext_check_subtitle =>
+      'Test browsing, search and details for every installed extension';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Checking $done of $total';
+  }
+
+  @override
+  String get ext_check_again => 'Check again';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Working ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Need attention ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Needs setup';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Finish setting it up in the extension\'s settings.';
+
+  @override
+  String get ext_issue_cloudflare => 'Blocked by Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Open the site once in the built-in browser to pass the check. It retries when you come back.';
+
+  @override
+  String get ext_issue_server => 'Extension server not running';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Start the extension server to use this extension.';
+
+  @override
+  String get ext_issue_site_down => 'Site unreachable';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'The site isn\'t responding right now. Try again later.';
+
+  @override
+  String get ext_issue_broken => 'Extension broken';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'It no longer works with the site. Check for an extension update.';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'This extension needs a library the iPhone extension server can\'t load. Use the (Lite) version if there is one.';
+
+  @override
+  String get ext_issue_timeout => 'No response';
+
+  @override
+  String get ext_issue_timeout_hint => 'The site took too long to answer.';
+
+  @override
+  String get ext_issue_empty => 'No results';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'The extension loaded but returned nothing.';
+
+  @override
+  String get ext_action_settings => 'Open settings';
+
+  @override
+  String get ext_action_site => 'Open site';
+
+  @override
+  String get ext_action_server => 'Extension server';
+
+  @override
+  String get download_ahead_title => 'Download ahead while reading';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Download the next chapters in the background so they open instantly, even without a connection';
+
+  @override
+  String get download_ahead_off => 'Off';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Next chapters: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'No response after $seconds s';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'Extension server update needed';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Up-to-date extensions need extension server v$required or newer. Installed: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Up to date';
 
   @override
@@ -2577,6 +2714,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Runs inside the app to power Mihon extensions. Start it here, or turn on Start server on launch.';
 
   @override
   String get set_proxy_address => 'Set proxy address';

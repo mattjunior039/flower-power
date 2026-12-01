@@ -16,10 +16,23 @@ class AppLocalizationsHi extends AppLocalizations {
   String get updates => 'अपडेट';
 
   @override
+  String get update_errors => 'अपडेट त्रुटियाँ';
+
+  @override
+  String get no_update_errors => 'कोई अपडेट त्रुटि नहीं';
+
+  @override
   String get history => 'इतिहास';
 
   @override
   String get browse => 'ब्राउज़';
+
+  @override
+  String get anime_only_beta => 'केवल एनीमे (बीटा)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'पूरे ऐप में मंगा और उपन्यास छिपाएँ। सब कुछ दिखाने के लिए बंद करें।';
 
   @override
   String get more => 'और';
@@ -2349,6 +2362,12 @@ class AppLocalizationsHi extends AppLocalizations {
       'क्लाउडफ्लेयर रिज़ॉल्यूशन सर्वर प्रारंभ नहीं हो सका।';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare बायपास प्रॉक्सी';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare चुनौती हल करें';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker टोकन समाप्त हो गया';
   }
@@ -2551,6 +2570,122 @@ class AppLocalizationsHi extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => 'एक्सटेंशन जाँचें';
+
+  @override
+  String get ext_check_subtitle =>
+      'हर इंस्टॉल किए गए एक्सटेंशन की ब्राउज़िंग, खोज और विवरण जाँचें';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total में से $done जाँचे जा रहे हैं';
+  }
+
+  @override
+  String get ext_check_again => 'फिर से जाँचें';
+
+  @override
+  String ext_check_working(int count) {
+    return 'काम कर रहे हैं ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'ध्यान चाहिए ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'सेटअप ज़रूरी है';
+
+  @override
+  String get ext_issue_setup_hint => 'एक्सटेंशन की सेटिंग में सेटअप पूरा करें।';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare ने रोका';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'जाँच पार करने के लिए साइट को बिल्ट-इन ब्राउज़र में एक बार खोलें। लौटने पर फिर से कोशिश होगी।';
+
+  @override
+  String get ext_issue_server => 'एक्सटेंशन सर्वर नहीं चल रहा';
+
+  @override
+  String get ext_issue_server_hint =>
+      'इस एक्सटेंशन का उपयोग करने के लिए एक्सटेंशन सर्वर शुरू करें।';
+
+  @override
+  String get ext_issue_site_down => 'साइट तक नहीं पहुँच पा रहे';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'साइट अभी जवाब नहीं दे रही। बाद में कोशिश करें।';
+
+  @override
+  String get ext_issue_broken => 'एक्सटेंशन खराब है';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'यह अब साइट के साथ काम नहीं करता। एक्सटेंशन अपडेट देखें।';
+
+  @override
+  String get details => 'विवरण';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'इस एक्सटेंशन को एक लाइब्रेरी चाहिए जिसे iPhone का एक्सटेंशन सर्वर लोड नहीं कर सकता। अगर (Lite) संस्करण है तो उसका उपयोग करें।';
+
+  @override
+  String get ext_issue_timeout => 'कोई जवाब नहीं';
+
+  @override
+  String get ext_issue_timeout_hint => 'साइट ने जवाब देने में बहुत देर लगाई।';
+
+  @override
+  String get ext_issue_empty => 'कोई परिणाम नहीं';
+
+  @override
+  String get ext_issue_empty_hint => 'एक्सटेंशन लोड हुआ पर कुछ नहीं लौटाया।';
+
+  @override
+  String get ext_action_settings => 'सेटिंग खोलें';
+
+  @override
+  String get ext_action_site => 'साइट खोलें';
+
+  @override
+  String get ext_action_server => 'एक्सटेंशन सर्वर';
+
+  @override
+  String get download_ahead_title => 'पढ़ते समय आगे से डाउनलोड करें';
+
+  @override
+  String get download_ahead_subtitle =>
+      'अगले अध्याय बैकग्राउंड में डाउनलोड करें ताकि वे बिना कनेक्शन के भी तुरंत खुलें';
+
+  @override
+  String get download_ahead_off => 'बंद';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'अगले अध्याय: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return '$seconds सेकंड बाद भी कोई जवाब नहीं';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'एक्सटेंशन सर्वर अपडेट करना ज़रूरी है';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'नवीनतम एक्सटेंशन के लिए एक्सटेंशन सर्वर v$required या नया संस्करण चाहिए। इंस्टॉल किया गया: v$installed।';
+  }
+
+  @override
   String get up_to_date => 'अप-टू-डेट';
 
   @override
@@ -2587,6 +2722,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Mihon एक्सटेंशन चलाने के लिए ऐप के अंदर चलता है। इसे यहाँ से शुरू करें, या \"लॉन्च पर सर्वर प्रारंभ करें\" चालू करें।';
 
   @override
   String get set_proxy_address => 'Set proxy address';

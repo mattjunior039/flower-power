@@ -140,6 +140,18 @@ abstract class AppLocalizations {
   /// **'Updates'**
   String get updates;
 
+  /// No description provided for @update_errors.
+  ///
+  /// In en, this message translates to:
+  /// **'Update errors'**
+  String get update_errors;
+
+  /// No description provided for @no_update_errors.
+  ///
+  /// In en, this message translates to:
+  /// **'No update errors'**
+  String get no_update_errors;
+
   /// No description provided for @history.
   ///
   /// In en, this message translates to:
@@ -151,6 +163,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse'**
   String get browse;
+
+  /// No description provided for @anime_only_beta.
+  ///
+  /// In en, this message translates to:
+  /// **'Anime only (beta)'**
+  String get anime_only_beta;
+
+  /// No description provided for @anime_only_beta_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide manga & novel across the app. Turn off to show everything.'**
+  String get anime_only_beta_subtitle;
 
   /// No description provided for @more.
   ///
@@ -4297,6 +4321,18 @@ abstract class AppLocalizations {
   /// **'Couldn\'t start Cloudflare Resolution Webview Server.'**
   String get cloudflare_resolution_webview_server_start_failed;
 
+  /// No description provided for @cloudflare_bypass_proxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare bypass proxy'**
+  String get cloudflare_bypass_proxy;
+
+  /// No description provided for @resolve_cloudflare_challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve Cloudflare challenge'**
+  String get resolve_cloudflare_challenge;
+
   /// No description provided for @tracker_token_expired.
   ///
   /// In en, this message translates to:
@@ -4663,6 +4699,198 @@ abstract class AppLocalizations {
   /// **'Update files'**
   String get update_files;
 
+  /// No description provided for @ext_check_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check extensions'**
+  String get ext_check_title;
+
+  /// No description provided for @ext_check_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test browsing, search and details for every installed extension'**
+  String get ext_check_subtitle;
+
+  /// No description provided for @ext_check_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {done} of {total}'**
+  String ext_check_progress(int done, int total);
+
+  /// No description provided for @ext_check_again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get ext_check_again;
+
+  /// No description provided for @ext_check_working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working ({count})'**
+  String ext_check_working(int count);
+
+  /// No description provided for @ext_check_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Need attention ({count})'**
+  String ext_check_attention(int count);
+
+  /// No description provided for @ext_issue_setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs setup'**
+  String get ext_issue_setup;
+
+  /// No description provided for @ext_issue_setup_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting it up in the extension\'s settings.'**
+  String get ext_issue_setup_hint;
+
+  /// No description provided for @ext_issue_cloudflare.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked by Cloudflare'**
+  String get ext_issue_cloudflare;
+
+  /// No description provided for @ext_issue_cloudflare_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the site once in the built-in browser to pass the check. It retries when you come back.'**
+  String get ext_issue_cloudflare_hint;
+
+  /// No description provided for @ext_issue_server.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension server not running'**
+  String get ext_issue_server;
+
+  /// No description provided for @ext_issue_server_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the extension server to use this extension.'**
+  String get ext_issue_server_hint;
+
+  /// No description provided for @ext_issue_site_down.
+  ///
+  /// In en, this message translates to:
+  /// **'Site unreachable'**
+  String get ext_issue_site_down;
+
+  /// No description provided for @ext_issue_site_down_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The site isn\'t responding right now. Try again later.'**
+  String get ext_issue_site_down_hint;
+
+  /// No description provided for @ext_issue_broken.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension broken'**
+  String get ext_issue_broken;
+
+  /// No description provided for @ext_issue_broken_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'It no longer works with the site. Check for an extension update.'**
+  String get ext_issue_broken_hint;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @ext_issue_ios_native_lib_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'This extension needs a library the iPhone extension server can\'t load. Use the (Lite) version if there is one.'**
+  String get ext_issue_ios_native_lib_hint;
+
+  /// No description provided for @ext_issue_timeout.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get ext_issue_timeout;
+
+  /// No description provided for @ext_issue_timeout_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The site took too long to answer.'**
+  String get ext_issue_timeout_hint;
+
+  /// No description provided for @ext_issue_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get ext_issue_empty;
+
+  /// No description provided for @ext_issue_empty_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'The extension loaded but returned nothing.'**
+  String get ext_issue_empty_hint;
+
+  /// No description provided for @ext_action_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get ext_action_settings;
+
+  /// No description provided for @ext_action_site.
+  ///
+  /// In en, this message translates to:
+  /// **'Open site'**
+  String get ext_action_site;
+
+  /// No description provided for @ext_action_server.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension server'**
+  String get ext_action_server;
+
+  /// No description provided for @download_ahead_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Download ahead while reading'**
+  String get download_ahead_title;
+
+  /// No description provided for @download_ahead_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the next chapters in the background so they open instantly, even without a connection'**
+  String get download_ahead_subtitle;
+
+  /// No description provided for @download_ahead_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get download_ahead_off;
+
+  /// No description provided for @download_ahead_value.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapters: {count}'**
+  String download_ahead_value(int count);
+
+  /// No description provided for @source_no_response.
+  ///
+  /// In en, this message translates to:
+  /// **'No response after {seconds} s'**
+  String source_no_response(int seconds);
+
+  /// No description provided for @extension_server_outdated_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension server update needed'**
+  String get extension_server_outdated_title;
+
+  /// No description provided for @extension_server_outdated_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Up-to-date extensions need extension server v{required} or newer. Installed: v{installed}.'**
+  String extension_server_outdated_body(String required, String installed);
+
   /// No description provided for @up_to_date.
   ///
   /// In en, this message translates to:
@@ -4734,6 +4962,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.'**
   String get m_extension_server_description;
+
+  /// No description provided for @extension_server_ios_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs inside the app to power Mihon extensions. Start it here, or turn on Start server on launch.'**
+  String get extension_server_ios_description;
 
   /// No description provided for @set_proxy_address.
   ///

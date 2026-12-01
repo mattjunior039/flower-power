@@ -27,33 +27,51 @@ import 'package:flower_power/utils/localized_message.dart';
 class MClient {
   MClient();
   static final defaultClient = IOClient(HttpClient());
-  static final Map<rhttp.ClientSettings, Client> rhttpPool = {};
+  /// Native clients keyed by the values that shape them. `ClientSettings` has
+  /// identity equality, so keying on it never hit and every request built a
+  /// fresh reqwest client (new DNS/TCP/TLS, no keep-alive) that was never
+  /// freed. Keying on a value string lets requests share pooled connections.
+  static final Map<String, Client> rhttpPool = {};
   static Client httpClient({
     Map<String, dynamic>? reqcopyWith,
     rhttp.ClientSettings? settings,
+    DnsSettings? dnsSettings,
+    String dnsKey = '',
   }) {
     if (!(reqcopyWith?["useDartHttpClient"] ?? false)) {
       try {
-        settings ??= rhttp.ClientSettings(
-          throwOnStatusCode: false,
-          proxySettings: reqcopyWith?["noProxy"] ?? false
-              ? const rhttp.ProxySettings.noProxy()
-              : null,
-          timeout: reqcopyWith?["timeout"] != null
-              ? Duration(seconds: reqcopyWith?["timeout"])
-              : null,
-          timeoutSettings: TimeoutSettings(
-            connectTimeout: reqcopyWith?["connectTimeout"] != null
-                ? Duration(seconds: reqcopyWith?["connectTimeout"])
-                : null,
-          ),
-          tlsSettings: rhttp.TlsSettings(
-            verifyCertificates: reqcopyWith?["verifyCertificates"] ?? false,
+        final noProxy = reqcopyWith?["noProxy"] ?? false;
+        final int? timeout = reqcopyWith?["timeout"];
+        final int? connectTimeout = reqcopyWith?["connectTimeout"];
+        final verify = reqcopyWith?["verifyCertificates"] ?? false;
+        final key = settings != null
+            ? null // caller-built settings can't be compared; don't pool
+            : '$noProxy|$timeout|$connectTimeout|$verify|$dnsKey';
+        rhttp.ClientSettings build() =>
+            settings ??
+            rhttp.ClientSettings(
+              throwOnStatusCode: false,
+              proxySettings: noProxy
+                  ? const rhttp.ProxySettings.noProxy()
+                  : null,
+              timeout: timeout != null ? Duration(seconds: timeout) : null,
+              timeoutSettings: TimeoutSettings(
+                connectTimeout: connectTimeout != null
+                    ? Duration(seconds: connectTimeout)
+                    : null,
+              ),
+              tlsSettings: rhttp.TlsSettings(verifyCertificates: verify),
+              dnsSettings: dnsSettings,
+            );
+        if (key == null) {
+          return rhttp.RhttpCompatibleClient.createSync(settings: build());
+        }
+        return rhttpPool.putIfAbsent(
+          key,
+          () => _SharedClient(
+            rhttp.RhttpCompatibleClient.createSync(settings: build()),
           ),
         );
-        return rhttpPool.putIfAbsent(settings, () {
-          return rhttp.RhttpCompatibleClient.createSync(settings: settings);
-        });
       } catch (_) {}
     }
     return defaultClient;
@@ -70,33 +88,39 @@ class MClient {
     final doHProviderId = appSettings?.doHProviderId;
 
     DnsSettings? dnsSettings;
+    var dnsKey = '';
 
     if (useDoH && doHProviderId != null) {
       // Use DoH resolver with the selected provider — either a preset or, when
       // the custom sentinel id is set, one built from the user's saved URL.
+      final customUrl = DohCustomStore.url.trim();
       final provider = doHProviderId == DoHProviders.customId
-          ? (DohCustomStore.url.trim().isNotEmpty
-                ? DoHProviders.custom(DohCustomStore.url.trim())
-                : null)
+          ? (customUrl.isNotEmpty ? DoHProviders.custom(customUrl) : null)
           : DoHProviders.byId[doHProviderId];
       if (provider != null) {
+        dnsKey = 'doh:$doHProviderId:$customUrl';
         dnsSettings = DnsSettings.dynamic(
           resolver: (host) => DoHResolver.resolve(host, provider: provider),
         );
       }
     } else if (customDns != null && customDns!.trim().isNotEmpty) {
       // Fallback to custom static DNS
-      dnsSettings = DnsSettings.dynamic(resolver: (host) async => [customDns!]);
+      final dns = customDns!;
+      dnsKey = 'static:$dns';
+      dnsSettings = DnsSettings.dynamic(resolver: (host) async => [dns]);
     }
 
-    // Apply DNS settings if configured
-    final clientSettings = dnsSettings != null
-        ? settings?.copyWith(dnsSettings: dnsSettings) ??
-              ClientSettings(dnsSettings: dnsSettings)
+    final clientSettings = settings != null && dnsSettings != null
+        ? settings.copyWith(dnsSettings: dnsSettings)
         : settings;
 
     return InterceptedClient.build(
-      client: httpClient(settings: clientSettings, reqcopyWith: reqcopyWith),
+      client: httpClient(
+        settings: clientSettings,
+        reqcopyWith: reqcopyWith,
+        dnsSettings: dnsSettings,
+        dnsKey: dnsKey,
+      ),
       retryPolicy: ResolveCloudFlareChallenge(showCloudFlareError),
       interceptors: [
         MCookieManager(reqcopyWith),
@@ -611,4 +635,19 @@ Future<void> _evaluateJavascriptViaWebview(HttpRequest request) async {
       ..write(jsonEncode({'error': 'Invalid JSON'}))
       ..close();
   }
+}
+
+/// A pooled client shared by every caller with the same settings. Callers
+/// (including extension code) habitually `close()` their client when done;
+/// that must not tear down connections other requests are using, so close is
+/// a no-op here and the pool owns the underlying client's lifetime.
+class _SharedClient extends BaseClient {
+  _SharedClient(this._inner);
+  final Client _inner;
+
+  @override
+  Future<StreamedResponse> send(BaseRequest request) => _inner.send(request);
+
+  @override
+  void close() {}
 }

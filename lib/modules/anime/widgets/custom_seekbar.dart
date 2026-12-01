@@ -142,7 +142,8 @@ class CustomSeekBarState extends State<CustomSeekBar> {
         : (_hoverPosition ?? previewPosition);
     final showBubble = _dragging || _hovering;
     return SizedBox(
-      height: 20,
+      // 20 px clipped the slider's thumb and touch area on touch screens.
+      height: isDesktop ? 20 : 36,
       child: Row(
         children: [
           if (!isDesktop)

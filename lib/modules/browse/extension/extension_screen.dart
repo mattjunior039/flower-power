@@ -47,14 +47,17 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
     super.dispose();
   }
 
-  Future<void> _updateSource(Source source) {
+  /// Takes the app's container rather than using `ref`, so an "update all"
+  /// keeps going if the user leaves this screen mid-loop (`ref` throws once
+  /// the widget is unmounted, which silently abandoned the remaining updates).
+  Future<void> _updateSource(ProviderContainer container, Source source) {
     final provider = fetchItemSourcesListProvider(
       id: source.id,
       reFresh: true,
       itemType: source.itemType,
     );
-    ref.invalidate(provider);
-    return ref.read(provider.future);
+    container.invalidate(provider);
+    return container.read(provider.future);
   }
 
   @override
@@ -194,9 +197,13 @@ class _ExtensionScreenState extends ConsumerState<ExtensionScreen> {
                       ? null
                       : () async {
                           setState(() => isUpdating = true);
+                          final container = ProviderScope.containerOf(
+                            context,
+                            listen: false,
+                          );
                           try {
                             for (var source in updateEntries) {
-                              await _updateSource(source);
+                              await _updateSource(container, source);
                             }
                           } finally {
                             if (context.mounted) {

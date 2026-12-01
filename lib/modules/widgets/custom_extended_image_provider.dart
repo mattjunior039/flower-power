@@ -13,6 +13,8 @@ import 'package:http_client_helper/http_client_helper.dart';
 import 'package:flower_power/providers/storage_provider.dart';
 import 'package:flower_power/repositories/settings_repository.dart';
 import 'package:flower_power/services/http/m_client.dart';
+import 'package:flower_power/services/network_speed.dart';
+import 'package:flower_power/services/stale_proxy_images.dart';
 import 'package:flower_power/utils/avif.dart';
 import 'package:path/path.dart';
 import 'package:extended_image_library/src/network/extended_network_image_provider.dart'
@@ -126,6 +128,10 @@ class CustomExtendedNetworkImageProvider
     implements image_provider.ExtendedNetworkImageProvider {
   /// Deduplication map for in-flight image downloads to prevent multiple concurrent HTTP GET requests for the same URL
   static final Map<String, Future<Uint8List?>> _inFlightRequests = {};
+
+  /// How long a download may go without receiving anything (no response
+  /// yet, or no new bytes) before it's treated as stalled and retried.
+  static const Duration stallTimeout = Duration(seconds: 15);
 
   /// Decode Base64 or URL-encoded data URI (e.g. data:image/gif;base64,...)
   static Uint8List? tryDecodeDataUri(String url) {
@@ -271,7 +277,7 @@ class CustomExtendedNetworkImageProvider
     ImageConfiguration configuration = ImageConfiguration.empty,
     bool includeLive = true,
   }) async {
-    final String md5Key = cacheKey ?? keyToMd5(url);
+    final String md5Key = cacheKey ?? keyToMd5(normalizeImageCacheUrl(url));
     try {
       final Directory cacheImagesDirectory = await StorageProvider()
           .createCacheDirectory(imageCacheFolderName);
@@ -320,7 +326,7 @@ class CustomExtendedNetworkImageProvider
       }
     }
 
-    final String md5Key = cacheKey ?? keyToMd5(key.url);
+    final String md5Key = cacheKey ?? keyToMd5(normalizeImageCacheUrl(key.url));
     ui.Codec? result;
     // Kept so the final error, if any, says why instead of just "failed" —
     // both attempts below were previously swallowing the real exception.
@@ -464,30 +470,69 @@ class CustomExtendedNetworkImageProvider
     if (key.url.startsWith('data:')) {
       return tryDecodeDataUri(key.url);
     }
+    var networkCounted = false;
     try {
-      final Uri resolved = Uri.base.resolve(key.url);
-      final StreamedResponse? response = await _tryGetResponse(resolved);
+      // Protocol-relative links ("//cdn.example.com/x.jpg") resolve against
+      // Uri.base, which is file:/// on desktop, so they never loaded.
+      Uri resolved = Uri.base.resolve(
+        key.url.startsWith('//')
+            ? 'https:${key.url}'
+            // Saved extension-server proxy links carry the port of the run
+            // that created them; ask the server where it is now.
+            : withCurrentServerPort(key.url),
+      );
+      final sw = Stopwatch()..start();
+      NetworkSpeed.begin();
+      networkCounted = true;
+      StreamedResponse? response = await _tryGetResponse(resolved);
+
+      if ((response == null || response.statusCode != HttpStatus.ok) &&
+          isExtensionServerImageUrl(key.url)) {
+        // The server forgets its proxy links when it restarts. Have the
+        // title's extension register its cover again, then load that.
+        final fresh = await refreshStaleProxyImage(key.url);
+        if (fresh != null) {
+          resolved = Uri.parse(withCurrentServerPort(fresh));
+          response = await _tryGetResponse(resolved);
+        }
+      }
 
       if (response == null || response.statusCode != HttpStatus.ok) {
         return null;
       }
 
-      final int total = response.contentLength ?? 0;
-      final BytesBuilder bytesBuilder = BytesBuilder(copy: false);
-      int received = 0;
-
-      await for (final chunk in response.stream) {
-        bytesBuilder.add(chunk);
-        received += chunk.length;
-        chunkEvents?.add(
-          ImageChunkEvent(
-            cumulativeBytesLoaded: received,
-            expectedTotalBytes: total > 0 ? total : null,
-          ),
-        );
+      // On a weak connection a transfer can stall mid-way on a dead
+      // connection and would otherwise hang forever (the tile spinning).
+      // No bytes for [stallTimeout] -> start over once on a fresh request;
+      // a slow but progressing download is never cut off.
+      Uint8List? bytes;
+      for (var attempt = 0; bytes == null; attempt++) {
+        final int total = response!.contentLength ?? 0;
+        final BytesBuilder bytesBuilder = BytesBuilder(copy: false);
+        int received = 0;
+        try {
+          await for (final chunk in response.stream.timeout(stallTimeout)) {
+            bytesBuilder.add(chunk);
+            received += chunk.length;
+            chunkEvents?.add(
+              ImageChunkEvent(
+                cumulativeBytesLoaded: received,
+                expectedTotalBytes: total > 0 ? total : null,
+              ),
+            );
+          }
+          bytes = bytesBuilder.takeBytes();
+          NetworkSpeed.record(bytes.length, sw.elapsedMilliseconds);
+        } on TimeoutException {
+          if (attempt >= 1) rethrow;
+          sw.reset();
+          response = await _tryGetResponse(resolved);
+          if (response == null || response.statusCode != HttpStatus.ok) {
+            return null;
+          }
+        }
       }
 
-      final Uint8List bytes = bytesBuilder.takeBytes();
       if (bytes.isEmpty) {
         return await Future<Uint8List>.error(
           StateError('NetworkImage is an empty file: $resolved'),
@@ -505,6 +550,7 @@ class CustomExtendedNetworkImageProvider
         print(e);
       }
     } finally {
+      if (networkCounted) NetworkSpeed.end();
       await chunkEvents?.close();
     }
     return null;
@@ -526,15 +572,23 @@ class CustomExtendedNetworkImageProvider
     }
     StreamedResponse response = await MClient.init(
       showCloudFlareError: showCloudFlareError,
-    ).send(request);
+    ).send(request).timeout(stallTimeout);
 
     if (response.statusCode != HttpStatus.ok) {
+      // A dead link stays dead: retrying a 404/410 with the other client only
+      // doubled how long it took to fail.
+      if (response.statusCode == HttpStatus.notFound ||
+          response.statusCode == HttpStatus.gone) {
+        return response;
+      }
+      // Release the first attempt's connection before retrying.
+      unawaited(response.stream.listen(null).cancel());
       final retryRequest = Request('GET', resolved);
       retryRequest.headers.addAll(optimizedHeaders);
       final res = await MClient.init(
         reqcopyWith: {'useDartHttpClient': true},
         showCloudFlareError: showCloudFlareError,
-      ).send(retryRequest);
+      ).send(retryRequest).timeout(stallTimeout);
       return res;
     }
 
@@ -625,7 +679,7 @@ class CustomExtendedNetworkImageProvider
       return tryDecodeDataUri(url);
     }
 
-    final String uId = cacheKey ?? keyToMd5(url);
+    final String uId = cacheKey ?? keyToMd5(normalizeImageCacheUrl(url));
 
     if (cache) {
       return await _loadCache(this, chunkEvents, uId);

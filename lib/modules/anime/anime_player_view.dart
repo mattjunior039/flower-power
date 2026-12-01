@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
+import 'dart:ffi' hide Size;
 import 'dart:io';
 import 'dart:math';
 
@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riv;
 import 'package:flower_power/eval/model/m_bridge.dart';
 import 'package:flower_power/main.dart';
+import 'package:flower_power/utils/utils.dart';
 import 'package:flower_power/repositories/chapter_repository.dart';
 import 'package:flower_power/repositories/custom_button_repository.dart';
 import 'package:flower_power/models/chapter.dart';
@@ -200,6 +201,16 @@ class _AnimePlayerViewState extends riv.ConsumerState<AnimePlayerView> {
           body: ErrorState(
             autofocusRetry: false,
             detail: error.toString(),
+            // Explains the cause with its fix (as in the readers).
+            source: switch (episode.manga.value) {
+              final m? when !(m.isLocalArchive ?? false) => getSource(
+                m.lang!,
+                m.source!,
+                m.sourceId,
+                installedOnly: true,
+              ),
+              _ => null,
+            },
             onRetry: () =>
                 ref.invalidate(getVideoListProvider(episode: episode)),
           ),
@@ -840,6 +851,9 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     }
     final dir = await provider.getMpvDirectory();
     String scriptsDir = path.join(dir!.path, 'scripts');
+    // The scripts folder only exists once the bundled mpv config has been
+    // unpacked; don't crash on every episode open if it hasn't been.
+    await Directory(scriptsDir).create(recursive: true);
     final mpvFile = File('$scriptsDir/init_custom_buttons.lua');
     final content = StringBuffer();
     content.writeln("""local lua_modules = mp.find_config_file('scripts')
@@ -2232,14 +2246,26 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
                       value?.onPress ??
                       () async => await _seekBy(defaultSkipIntroLength),
                   onLongPress: value?.onLongPress,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Text(
-                      value != null
-                          ? value.currentTitle
-                          : "+$defaultSkipIntroLength",
-                      style: const TextStyle(fontWeight: FontWeight.w100),
+                  // Sized like the neighbouring player chips: the default
+                  // button (min width + extra inner padding) crowded the row
+                  // and pushed the settings chips off-screen on phones.
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(0, 32),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    elevation: 0,
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.7),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
                     ),
+                  ),
+                  child: Text(
+                    value != null
+                        ? value.currentTitle
+                        : "+$defaultSkipIntroLength",
                   ),
                 )
               : Container(),
@@ -2393,40 +2419,34 @@ mp.register_script_message('call_button_${button.id}_long', button${button.id}lo
   }
 
   Widget _mobileBottomButtonBar(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 30),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Row(
-              children: [
-                IconButton(
-                  tooltip: context.l10n.lock,
-                  icon: const Icon(
-                    Icons.lock_open_outlined,
-                    color: Colors.white,
-                  ),
-                  onPressed: () {
-                    HapticFeedback.lightImpact();
-                    _isLocked.value = true;
-                  },
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            children: [
+              IconButton(
+                tooltip: context.l10n.lock,
+                icon: const Icon(Icons.lock_open_outlined, color: Colors.white),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  _isLocked.value = true;
+                },
+              ),
+              _seekToWidget(),
+              _chapterMarkWidget(),
+              Expanded(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  reverse: true,
+                  child: _buildSettingsButtons(context),
                 ),
-                _seekToWidget(),
-                _chapterMarkWidget(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    reverse: true,
-                    child: _buildSettingsButtons(context),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

@@ -16,10 +16,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updates => 'التحديثات';
 
   @override
+  String get update_errors => 'أخطاء التحديث';
+
+  @override
+  String get no_update_errors => 'لا توجد أخطاء تحديث';
+
+  @override
   String get history => 'التاريخ';
 
   @override
   String get browse => 'تصفح';
+
+  @override
+  String get anime_only_beta => 'الأنمي فقط (تجريبي)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'إخفاء المانغا والروايات في التطبيق بالكامل. أوقفه لعرض كل شيء.';
 
   @override
   String get more => 'المزيد';
@@ -2353,6 +2366,12 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذر بدء خادم حل Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'وكيل تجاوز Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'حل تحدي Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'انتهت صلاحية رمز $tracker';
   }
@@ -2555,6 +2574,121 @@ class AppLocalizationsAr extends AppLocalizations {
   String get update_files => 'تحديث الملفات';
 
   @override
+  String get ext_check_title => 'فحص الإضافات';
+
+  @override
+  String get ext_check_subtitle =>
+      'اختبار التصفح والبحث والتفاصيل لكل إضافة مثبّتة';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'جارٍ فحص $done من $total';
+  }
+
+  @override
+  String get ext_check_again => 'افحص مجددًا';
+
+  @override
+  String ext_check_working(int count) {
+    return 'تعمل ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'تحتاج إلى اهتمام ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'تحتاج إلى إعداد';
+
+  @override
+  String get ext_issue_setup_hint => 'أكمل إعدادها من إعدادات الإضافة.';
+
+  @override
+  String get ext_issue_cloudflare => 'محظورة بواسطة Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'افتح الموقع مرة واحدة في المتصفح المدمج لاجتياز الفحص. ستُعاد المحاولة عند عودتك.';
+
+  @override
+  String get ext_issue_server => 'خادم الإضافات لا يعمل';
+
+  @override
+  String get ext_issue_server_hint =>
+      'شغّل خادم الإضافات لاستخدام هذه الإضافة.';
+
+  @override
+  String get ext_issue_site_down => 'تعذّر الوصول إلى الموقع';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'الموقع لا يستجيب حاليًا. حاول لاحقًا.';
+
+  @override
+  String get ext_issue_broken => 'الإضافة معطّلة';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'لم تعد تعمل مع الموقع. تحقق من وجود تحديث للإضافة.';
+
+  @override
+  String get details => 'التفاصيل';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'تحتاج هذه الإضافة إلى مكتبة لا يستطيع خادم الإضافات على iPhone تحميلها. استخدم إصدار (Lite) إن وُجد.';
+
+  @override
+  String get ext_issue_timeout => 'لا توجد استجابة';
+
+  @override
+  String get ext_issue_timeout_hint => 'استغرق الموقع وقتًا طويلًا للرد.';
+
+  @override
+  String get ext_issue_empty => 'لا توجد نتائج';
+
+  @override
+  String get ext_issue_empty_hint => 'تم تحميل الإضافة لكنها لم تُرجع شيئًا.';
+
+  @override
+  String get ext_action_settings => 'فتح الإعدادات';
+
+  @override
+  String get ext_action_site => 'فتح الموقع';
+
+  @override
+  String get ext_action_server => 'خادم الإضافات';
+
+  @override
+  String get download_ahead_title => 'التنزيل المسبق أثناء القراءة';
+
+  @override
+  String get download_ahead_subtitle =>
+      'تنزيل الفصول التالية في الخلفية لتفتح فورًا حتى بدون اتصال';
+
+  @override
+  String get download_ahead_off => 'إيقاف';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'الفصول التالية: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'لا توجد استجابة بعد $seconds ث';
+  }
+
+  @override
+  String get extension_server_outdated_title => 'يلزم تحديث خادم الإضافات';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'تتطلب الإضافات الحديثة خادم الإضافات v$required أو أحدث. المثبّت: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'محدث';
 
   @override
@@ -2590,6 +2724,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'استخدم M-Extension-Server عندما تحتاج إلى وكيل جهاز أندرويد منفصل. اضبط عنوان الوكيل هنا وقم بتحميل APK من GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'يعمل داخل التطبيق لتشغيل إضافات Mihon. شغّله من هنا، أو فعّل «تشغيل الخادم عند بدء التطبيق».';
 
   @override
   String get set_proxy_address => 'ضبط عنوان الوكيل';

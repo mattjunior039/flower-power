@@ -16,10 +16,23 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updates => 'Обновления';
 
   @override
+  String get update_errors => 'Ошибки обновления';
+
+  @override
+  String get no_update_errors => 'Нет ошибок обновления';
+
+  @override
   String get history => 'История';
 
   @override
   String get browse => 'Обзор';
+
+  @override
+  String get anime_only_beta => 'Только аниме (бета)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Скрыть мангу и ранобэ во всём приложении. Выключите, чтобы показать всё.';
 
   @override
   String get more => 'Еще';
@@ -2384,6 +2397,12 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось запустить сервер разрешения Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Прокси для обхода Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Пройти проверку Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Срок действия токена $tracker истек';
   }
@@ -2587,6 +2606,124 @@ class AppLocalizationsRu extends AppLocalizations {
   String get update_files => 'Обновить файлы';
 
   @override
+  String get ext_check_title => 'Проверить расширения';
+
+  @override
+  String get ext_check_subtitle =>
+      'Проверка обзора, поиска и подробностей для каждого установленного расширения';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Проверено $done из $total';
+  }
+
+  @override
+  String get ext_check_again => 'Проверить снова';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Работают ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Требуют внимания ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Требуется настройка';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Завершите настройку в параметрах расширения.';
+
+  @override
+  String get ext_issue_cloudflare => 'Заблокировано Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Откройте сайт один раз во встроенном браузере, чтобы пройти проверку. При возвращении попытка повторится.';
+
+  @override
+  String get ext_issue_server => 'Сервер расширений не запущен';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Запустите сервер расширений, чтобы использовать это расширение.';
+
+  @override
+  String get ext_issue_site_down => 'Сайт недоступен';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Сайт сейчас не отвечает. Попробуйте позже.';
+
+  @override
+  String get ext_issue_broken => 'Расширение не работает';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Оно больше не работает с сайтом. Проверьте обновление расширения.';
+
+  @override
+  String get details => 'Подробности';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Этому расширению нужна библиотека, которую сервер расширений на iPhone не может загрузить. Используйте версию (Lite), если она есть.';
+
+  @override
+  String get ext_issue_timeout => 'Нет ответа';
+
+  @override
+  String get ext_issue_timeout_hint => 'Сайт слишком долго не отвечал.';
+
+  @override
+  String get ext_issue_empty => 'Нет результатов';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Расширение загрузилось, но ничего не вернуло.';
+
+  @override
+  String get ext_action_settings => 'Открыть настройки';
+
+  @override
+  String get ext_action_site => 'Открыть сайт';
+
+  @override
+  String get ext_action_server => 'Сервер расширений';
+
+  @override
+  String get download_ahead_title => 'Загружать заранее во время чтения';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Загружать следующие главы в фоне, чтобы они открывались сразу, даже без подключения';
+
+  @override
+  String get download_ahead_off => 'Выкл.';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Следующих глав: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'Нет ответа за $seconds с';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'Требуется обновить сервер расширений';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Актуальным расширениям нужен сервер расширений v$required или новее. Установлен: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Обновлено';
 
   @override
@@ -2623,6 +2760,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Используйте M-Extension-Server, когда вам нужен отдельный прокси-сервер для Android-устройства. Установите адрес прокси здесь и загрузите APK с GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Работает внутри приложения и обеспечивает работу расширений Mihon. Запустите его здесь или включите «Запускать сервер при старте».';
 
   @override
   String get set_proxy_address => 'Установить адрес прокси';

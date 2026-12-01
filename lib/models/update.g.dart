@@ -24,9 +24,15 @@ const UpdateSchema = CollectionSchema(
     ),
     r'clientId': PropertySchema(id: 1, name: r'clientId', type: IsarType.long),
     r'date': PropertySchema(id: 2, name: r'date', type: IsarType.string),
-    r'mangaId': PropertySchema(id: 3, name: r'mangaId', type: IsarType.long),
+    r'itemType': PropertySchema(
+      id: 3,
+      name: r'itemType',
+      type: IsarType.string,
+      enumMap: _UpdateitemTypeEnumValueMap,
+    ),
+    r'mangaId': PropertySchema(id: 4, name: r'mangaId', type: IsarType.long),
     r'updatedAt': PropertySchema(
-      id: 4,
+      id: 5,
       name: r'updatedAt',
       type: IsarType.long,
     ),
@@ -61,6 +67,19 @@ const UpdateSchema = CollectionSchema(
           name: r'mangaId',
           type: IndexType.value,
           caseSensitive: false,
+        ),
+      ],
+    ),
+    r'itemType': IndexSchema(
+      id: 4177129349728551858,
+      name: r'itemType',
+      unique: false,
+      replace: false,
+      properties: [
+        IndexPropertySchema(
+          name: r'itemType',
+          type: IndexType.hash,
+          caseSensitive: true,
         ),
       ],
     ),
@@ -99,6 +118,12 @@ int _updateEstimateSize(
       bytesCount += 3 + value.length * 3;
     }
   }
+  {
+    final value = object.itemType;
+    if (value != null) {
+      bytesCount += 3 + value.name.length * 3;
+    }
+  }
   return bytesCount;
 }
 
@@ -111,8 +136,9 @@ void _updateSerialize(
   writer.writeString(offsets[0], object.chapterName);
   writer.writeLong(offsets[1], object.clientId);
   writer.writeString(offsets[2], object.date);
-  writer.writeLong(offsets[3], object.mangaId);
-  writer.writeLong(offsets[4], object.updatedAt);
+  writer.writeString(offsets[3], object.itemType?.name);
+  writer.writeLong(offsets[4], object.mangaId);
+  writer.writeLong(offsets[5], object.updatedAt);
 }
 
 Update _updateDeserialize(
@@ -126,8 +152,9 @@ Update _updateDeserialize(
     clientId: reader.readLongOrNull(offsets[1]),
     date: reader.readStringOrNull(offsets[2]),
     id: id,
-    mangaId: reader.readLongOrNull(offsets[3]),
-    updatedAt: reader.readLongOrNull(offsets[4]),
+    itemType: _UpdateitemTypeValueEnumMap[reader.readStringOrNull(offsets[3])],
+    mangaId: reader.readLongOrNull(offsets[4]),
+    updatedAt: reader.readLongOrNull(offsets[5]),
   );
   return object;
 }
@@ -146,13 +173,27 @@ P _updateDeserializeProp<P>(
     case 2:
       return (reader.readStringOrNull(offset)) as P;
     case 3:
-      return (reader.readLongOrNull(offset)) as P;
+      return (_UpdateitemTypeValueEnumMap[reader.readStringOrNull(offset)])
+          as P;
     case 4:
+      return (reader.readLongOrNull(offset)) as P;
+    case 5:
       return (reader.readLongOrNull(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
   }
 }
+
+const _UpdateitemTypeEnumValueMap = {
+  r'manga': r'manga',
+  r'anime': r'anime',
+  r'novel': r'novel',
+};
+const _UpdateitemTypeValueEnumMap = {
+  r'manga': ItemType.manga,
+  r'anime': ItemType.anime,
+  r'novel': ItemType.novel,
+};
 
 Id _updateGetId(Update object) {
   return object.id ?? Isar.autoIncrement;
@@ -507,6 +548,81 @@ extension UpdateQueryWhere on QueryBuilder<Update, Update, QWhereClause> {
           includeUpper: includeUpper,
         ),
       );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterWhereClause> itemTypeIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'itemType', value: [null]),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterWhereClause> itemTypeIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'itemType',
+          lower: [null],
+          includeLower: false,
+          upper: [],
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterWhereClause> itemTypeEqualTo(
+    ItemType? itemType,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'itemType', value: [itemType]),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterWhereClause> itemTypeNotEqualTo(
+    ItemType? itemType,
+  ) {
+    return QueryBuilder.apply(this, (query) {
+      if (query.whereSort == Sort.asc) {
+        return query
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'itemType',
+                lower: [],
+                upper: [itemType],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'itemType',
+                lower: [itemType],
+                includeLower: false,
+                upper: [],
+              ),
+            );
+      } else {
+        return query
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'itemType',
+                lower: [itemType],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'itemType',
+                lower: [],
+                upper: [itemType],
+                includeUpper: false,
+              ),
+            );
+      }
     });
   }
 }
@@ -984,6 +1100,168 @@ extension UpdateQueryFilter on QueryBuilder<Update, Update, QFilterCondition> {
     });
   }
 
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeIsNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'itemType'),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeIsNotNull() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'itemType'),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeEqualTo(
+    ItemType? value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'itemType',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeGreaterThan(
+    ItemType? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'itemType',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeLessThan(
+    ItemType? value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'itemType',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeBetween(
+    ItemType? lower,
+    ItemType? upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'itemType',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeStartsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'itemType',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeEndsWith(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'itemType',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeContains(
+    String value, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'itemType',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeMatches(
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'itemType',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'itemType', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterFilterCondition> itemTypeIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'itemType', value: ''),
+      );
+    });
+  }
+
   QueryBuilder<Update, Update, QAfterFilterCondition> mangaIdIsNull() {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -1190,6 +1468,18 @@ extension UpdateQuerySortBy on QueryBuilder<Update, Update, QSortBy> {
     });
   }
 
+  QueryBuilder<Update, Update, QAfterSortBy> sortByItemType() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'itemType', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterSortBy> sortByItemTypeDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'itemType', Sort.desc);
+    });
+  }
+
   QueryBuilder<Update, Update, QAfterSortBy> sortByMangaId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'mangaId', Sort.asc);
@@ -1264,6 +1554,18 @@ extension UpdateQuerySortThenBy on QueryBuilder<Update, Update, QSortThenBy> {
     });
   }
 
+  QueryBuilder<Update, Update, QAfterSortBy> thenByItemType() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'itemType', Sort.asc);
+    });
+  }
+
+  QueryBuilder<Update, Update, QAfterSortBy> thenByItemTypeDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'itemType', Sort.desc);
+    });
+  }
+
   QueryBuilder<Update, Update, QAfterSortBy> thenByMangaId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'mangaId', Sort.asc);
@@ -1312,6 +1614,14 @@ extension UpdateQueryWhereDistinct on QueryBuilder<Update, Update, QDistinct> {
     });
   }
 
+  QueryBuilder<Update, Update, QDistinct> distinctByItemType({
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'itemType', caseSensitive: caseSensitive);
+    });
+  }
+
   QueryBuilder<Update, Update, QDistinct> distinctByMangaId() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'mangaId');
@@ -1347,6 +1657,12 @@ extension UpdateQueryProperty on QueryBuilder<Update, Update, QQueryProperty> {
   QueryBuilder<Update, String?, QQueryOperations> dateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'date');
+    });
+  }
+
+  QueryBuilder<Update, ItemType?, QQueryOperations> itemTypeProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'itemType');
     });
   }
 

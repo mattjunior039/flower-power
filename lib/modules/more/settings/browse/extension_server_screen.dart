@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:flower_power/eval/model/m_bridge.dart';
@@ -98,6 +97,8 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
         title: Text(
           _showExtensionServerSection
               ? l10n.android_proxy_server_mihon
+              : Platform.isIOS
+              ? l10n.ext_action_server
               : l10n.android_proxy_server,
         ),
       ),
@@ -832,28 +833,6 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
   ) async {
     await _prepareInstallDirectory(installDir);
     await _extractArchive(bundleZip, installDir);
-
-    // --- ANTIGRAVITY FIX INJECTION ---
-    // Delete the official (broken) JAR
-    final officialJarPath = await findExtensionServerJar(installDir);
-    if (officialJarPath != null) {
-      await File(officialJarPath).delete();
-    }
-    // Stitch our patched JAR dynamically from split assets
-    final fixedJarPath = path.join(installDir.path, 'MExtensionServer-v1.0.7-r1.jar');
-    final outFile = File(fixedJarPath);
-    final parts = ['aa', 'ab', 'ac'];
-    
-    // Open file for writing (append mode)
-    final sink = outFile.openWrite();
-    for (final part in parts) {
-      final byteData = await rootBundle.load('assets/extension_server/MExtensionServer.jar.part.$part');
-      final buffer = byteData.buffer;
-      sink.add(buffer.asUint8List(byteData.offsetInBytes, byteData.lengthInBytes));
-    }
-    await sink.flush();
-    await sink.close();
-    // ---------------------------------
 
     final resolvedPaths = await _resolvePathsInDirectory(installDir);
     if (!_hasResolvedPaths(resolvedPaths)) {

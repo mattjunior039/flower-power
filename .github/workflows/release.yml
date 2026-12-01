@@ -25,6 +25,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -91,6 +94,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -167,6 +173,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
           architecture: x64
 
       - name: Setup Rust toolchain
@@ -226,6 +235,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -260,6 +272,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -318,6 +333,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -453,6 +471,9 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
+          # Pinned: the lock file resolves on this release; "latest stable" broke
+          # pub get as soon as a newer Flutter (Dart 3.14) shipped.
+          flutter-version: "3.47.5"
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -492,10 +513,29 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
+    # Wait for every build, not just macOS/Windows: otherwise the release was
+    # published with whatever Android/iOS/Linux artifacts happened to exist
+    # by then. Still publish what succeeded if one platform fails.
     needs:
+      - build-and-release-android-apks
+      - build-and-release-android-tv
+      - build-and-release-ios-ipa
       - build-and-release-macos-dmg
       - build-and-release-windows-exe_zip
+      - build-and-release-linux-deb
+    if: ${{ !cancelled() }}
     steps:
+      - name: Checkout (for CHANGELOG.md)
+        uses: actions/checkout@v4
+
+      # The newest CHANGELOG.md section becomes the release notes, which the
+      # app's update dialog shows; GitHub's generated list follows it.
+      - name: Extract release notes
+        run: |
+          awk '/^## /{n++; next} n==1' CHANGELOG.md > release_notes.md
+          if [ ! -s release_notes.md ]; then echo "See the changes below." > release_notes.md; fi
+          cat release_notes.md
+
       - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
@@ -512,6 +552,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           artifacts: "release-assets/*"
+          bodyFile: release_notes.md
           generateReleaseNotes: true
           allowUpdates: true
 

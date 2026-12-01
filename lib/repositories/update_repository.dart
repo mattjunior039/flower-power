@@ -40,48 +40,35 @@ class UpdateRepository {
   List<Update> getAllByMangaId(int? mangaId) =>
       isar.updates.filter().mangaIdEqualTo(mangaId).findAllSync();
 
+  // Indexed itemType instead of traversing chapter -> manga links for every
+  // row on every update write (see Update.itemType).
   Stream<List<Update>> watchByItemType(ItemType itemType) => isar.updates
-      .filter()
-      .idIsNotNull()
-      .chapter((q) => q.manga((q) => q.itemTypeEqualTo(itemType)))
+      .where()
+      .itemTypeEqualTo(itemType)
       .watch(fireImmediately: true);
 
-  Future<List<Id>> getIdsByItemType(ItemType itemType) => isar.updates
-      .filter()
-      .idIsNotNull()
-      .chapter((q) => q.manga((q) => q.itemTypeEqualTo(itemType)))
-      .idProperty()
-      .findAll();
+  Future<List<Id>> getIdsByItemType(ItemType itemType) =>
+      isar.updates.where().itemTypeEqualTo(itemType).idProperty().findAll();
 
-  // Filter unread in the query itself — loading every linked chapter with
-  // loadSync() in the builder ran N+1 sync DB reads on the always-mounted nav
-  // bar for every update write.
-  Stream<List<Update>> watchUnreadExcludingHiddenItemTypes({
+  /// Unread updates, minus hidden item types, as a live count. The nav badge
+  /// only shows a number, so this re-counts natively on change instead of
+  /// deserializing every matching update (and its links) into a list.
+  Stream<int> watchUnreadCountExcludingHiddenItemTypes({
     required bool hideManga,
     required bool hideAnime,
     required bool hideNovel,
-  }) => isar.updates
-      .filter()
-      .optional(
-        hideManga,
-        (q) => q.chapter(
-          (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.manga)),
-        ),
-      )
-      .optional(
-        hideAnime,
-        (q) => q.chapter(
-          (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.anime)),
-        ),
-      )
-      .optional(
-        hideNovel,
-        (q) => q.chapter(
-          (c) => c.manga((m) => m.not().itemTypeEqualTo(ItemType.novel)),
-        ),
-      )
-      .chapter((c) => c.not().isReadEqualTo(true))
-      .watch(fireImmediately: true);
+  }) {
+    final query = isar.updates
+        .filter()
+        .optional(hideManga, (q) => q.not().itemTypeEqualTo(ItemType.manga))
+        .optional(hideAnime, (q) => q.not().itemTypeEqualTo(ItemType.anime))
+        .optional(hideNovel, (q) => q.not().itemTypeEqualTo(ItemType.novel))
+        .chapter((c) => c.not().isReadEqualTo(true))
+        .build();
+    return query
+        .watchLazy(fireImmediately: true)
+        .asyncMap((_) => query.count());
+  }
 
   Stream<List<Update>> watchByMangaIds(List<int> mangaIds) => isar.updates
       .filter()
@@ -122,16 +109,62 @@ class UpdateRepository {
   void deleteAllByMangaIdSync(int? mangaId) =>
       isar.updates.where().mangaIdEqualTo(mangaId).deleteAllSync();
 
-  void putSync(Update update) => isar.updates.putSync(update);
+  /// Copies the manga's itemType onto rows that don't carry one yet.
+  void _stampSync(Update u) {
+    if (u.itemType != null || u.mangaId == null) return;
+    u.itemType = isar.mangas.getSync(u.mangaId!)?.itemType;
+  }
 
-  void putAllSync(List<Update> updates) => isar.updates.putAllSync(updates);
+  Future<void> _stamp(Update u) async {
+    if (u.itemType != null || u.mangaId == null) return;
+    u.itemType = (await isar.mangas.get(u.mangaId!))?.itemType;
+  }
+
+  void putSync(Update update) {
+    _stampSync(update);
+    isar.updates.putSync(update);
+  }
+
+  void putAllSync(List<Update> updates) {
+    updates.forEach(_stampSync);
+    isar.updates.putAllSync(updates);
+  }
 
   void clearSync() => isar.updates.clearSync();
 
-  Future<void> putAllAsync(List<Update> updates) =>
-      isar.updates.putAll(updates);
+  Future<void> putAllAsync(List<Update> updates) async {
+    for (final u in updates) {
+      await _stamp(u);
+    }
+    await isar.updates.putAll(updates);
+  }
 
-  Future<int> putAsync(Update update) => isar.updates.put(update);
+  Future<int> putAsync(Update update) async {
+    await _stamp(update);
+    return isar.updates.put(update);
+  }
+
+  /// Fills itemType on rows written before it existed. Runs at launch; once
+  /// caught up it's a single empty indexed lookup.
+  Future<void> backfillItemTypes() async {
+    final missing = await isar.updates.where().itemTypeIsNull().findAll();
+    if (missing.isEmpty) return;
+    final mangaIds = missing.map((u) => u.mangaId).whereType<int>().toSet();
+    final mangas = await isar.mangas.getAll(mangaIds.toList());
+    final typeById = {
+      for (final m in mangas)
+        if (m != null) m.id!: m.itemType,
+    };
+    final fixed = <Update>[];
+    for (final u in missing) {
+      final type = typeById[u.mangaId];
+      if (type != null) fixed.add(u..itemType = type);
+    }
+    if (fixed.isEmpty) return;
+    await dbWriteQueue.run(
+      () => isar.writeTxn(() => isar.updates.putAll(fixed)),
+    );
+  }
 
   Future<bool> deleteAsync(int id) => isar.updates.delete(id);
 

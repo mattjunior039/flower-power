@@ -9,16 +9,18 @@ import 'package:flower_power/utils/localized_message.dart';
 /// Several callers used to toast `'$e\n$s'`, which on a phone is a wall of
 /// interpreter frames covering the whole display and saying nothing anyone can
 /// act on. The stack is worth keeping, just not there: it goes to
-/// [CrashReports], and the toast offers a way through to it.
+/// [CrashReports], and the toast offers a way through to it. [message]
+/// replaces the error's own first line, e.g. with a friendly explanation.
 void toastError(
   Object error, {
+  String? message,
   StackTrace? stack,
   String source = 'caught',
   int seconds = 6,
 }) {
   CrashReports.record(source: source, error: error, stack: stack);
   botToast(
-    errorToastMessage(error),
+    message ?? errorToastMessage(error),
     second: seconds,
     maxLines: 3,
     detailsLabel: localizedMessage((l10n) => l10n.error_reports_banner_action),
