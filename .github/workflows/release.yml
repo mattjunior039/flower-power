@@ -213,7 +213,15 @@ jobs:
           flutter build ios --release --no-codesign
           mkdir -p build/ios/iphoneos/Payload
           mv build/ios/iphoneos/Runner.app build/ios/iphoneos/Payload/
-          ./zsign -f -k ./certificate.p12 -p "$P12_PASSWORD" -m ./profile.mobileprovision ./build/ios/iphoneos/Payload/Runner.app
+          # Sign only when signing secrets are set. Sideloading tools (SideStore,
+          # AltStore, LiveContainer) re-sign with the installer's own Apple ID,
+          # so the published IPA works unsigned; without secrets this step
+          # used to fail the whole iOS build.
+          if [ -s ./profile.mobileprovision ] && [ -s ./certificate.p12 ]; then
+            ./zsign -f -k ./certificate.p12 -p "$P12_PASSWORD" -m ./profile.mobileprovision ./build/ios/iphoneos/Payload/Runner.app
+          else
+            echo "No signing secrets: publishing an unsigned IPA for sideloading."
+          fi
           cd build/ios/iphoneos
           zip -r Flower_Power-${{ github.ref_name }}-ios.ipa Payload
 

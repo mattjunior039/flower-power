@@ -1,6 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flower_power/models/settings.dart';
+import 'package:flower_power/repositories/settings_repository.dart';
+import 'package:flower_power/repositories/source_repository.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -75,4 +78,46 @@ Future<void> _moveFileIfAbsent(File from, File to) async {
   if (!await from.exists() || await to.exists()) return;
   await to.parent.create(recursive: true);
   await from.rename(to.path);
+}
+
+/// The Flower Power extension repo was first published from a pull-request
+/// branch; it now lives on main. Point saved repo links (settings lists and
+/// each installed source's repo) at main so they keep updating after the
+/// branch is gone. Once rewritten there's nothing left to match.
+const _oldRepoPath = '/flower-power/speed-and-extension-fixes/extensions/';
+const _newRepoPath = '/flower-power/main/extensions/';
+
+Future<void> migrateRepoUrls() async {
+  String? fix(String? url) => url?.replaceFirst(_oldRepoPath, _newRepoPath);
+  bool stale(Repo r) => r.jsonUrl?.contains(_oldRepoPath) ?? false;
+
+  final settings = settingsRepository.currentOrNull;
+  if (settings != null &&
+      [
+        ...?settings.mangaExtensionsRepo,
+        ...?settings.animeExtensionsRepo,
+        ...?settings.novelExtensionsRepo,
+      ].any(stale)) {
+    await settingsRepository.update((s) {
+      for (final list in [
+        s.mangaExtensionsRepo,
+        s.animeExtensionsRepo,
+        s.novelExtensionsRepo,
+      ]) {
+        for (final r in list ?? <Repo>[]) {
+          r.jsonUrl = fix(r.jsonUrl);
+        }
+      }
+    });
+  }
+
+  final sources = sourceRepository
+      .getAll()
+      .where((s) => s.repo != null && stale(s.repo!))
+      .toList();
+  if (sources.isEmpty) return;
+  for (final s in sources) {
+    s.repo!.jsonUrl = fix(s.repo!.jsonUrl);
+  }
+  await sourceRepository.putAll(sources);
 }
