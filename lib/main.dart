@@ -223,6 +223,7 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   // six empty indexed lookups, so there's no real cost to checking again.
   unawaited(backfillMissingClientIds());
   unawaited(updateRepository.backfillItemTypes());
+  unawaited(migrateRepoUrls());
   // Only size the pool here. The 6 worker isolates (each initialising the
   // Rust bridge) start on the first download, which the pool already does.
   DownloadIsolatePool.configure(poolSize: 6);
@@ -323,13 +324,19 @@ class _MyAppState extends ConsumerState<MyApp>
     final updateCheckOut = extensionUpdateCheckOutput;
     final dbCheckOut = dbCheckOutput;
     final coverCheckOut = coverCheckOutput;
+    final devReset = devResetOutput;
     if (healthCheckOut != null ||
         updateCheckOut != null ||
         dbCheckOut != null ||
-        coverCheckOut != null) {
+        coverCheckOut != null ||
+        devReset != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await Future.delayed(const Duration(seconds: 3));
         try {
+          if (devReset != null) {
+            final docs = await getApplicationDocumentsDirectory();
+            await runDevReset(ref, devReset, '${docs.path}/fp-reset.json');
+          }
           if (dbCheckOut != null) await runDbCheck(dbCheckOut);
           if (coverCheckOut != null) await runCoverCheck(ref, coverCheckOut);
           if (updateCheckOut != null) {
