@@ -1,10 +1,16 @@
 import 'dart:ffi';
 import 'dart:io';
 
+import 'package:flower_power/services/fetch_sources_list.dart' show compareVersions;
 import 'package:flower_power/utils/extensions/string_extensions.dart';
 import 'package:path/path.dart' as path;
 
 const extensionServerFallbackVersion = '1.0.0';
+
+/// Oldest extension server current Mihon extensions run on. Older servers
+/// (e.g. the patched v1.0.7 earlier builds shipped) fail on up-to-date
+/// extensions with VerifyErrors / missing classes, so the UI asks to update.
+const minimumExtensionServerVersion = '1.1.1';
 const extensionServerJarPrefix = 'MExtensionServer-';
 const extensionServerReleaseApiUrl =
     'https://api.github.com/repos/kodjodevf/M-Extension-Server/releases?page=1&per_page=10';
@@ -45,16 +51,38 @@ Future<String?> findExtensionServerJavaExecutable(Directory root) async {
   return null;
 }
 
+/// The newest `MExtensionServer-*.jar` under [root], by the version in its
+/// file name. Picking the newest (rather than whichever the directory listing
+/// happens to return first) keeps an old jar left beside a new one from
+/// silently winning.
 Future<String?> findExtensionServerJar(Directory root) async {
+  if (!await root.exists()) return null;
+  String? best;
+  String bestVersion = '';
   await for (final entity in root.list(recursive: true, followLinks: false)) {
     final fileName = path.basename(entity.path);
     if (entity is File &&
         fileName.startsWith(extensionServerJarPrefix) &&
         fileName.endsWith('.jar')) {
-      return entity.path;
+      final version =
+          extractExtensionServerVersion(fileName) ??
+          extensionServerFallbackVersion;
+      if (best == null || compareVersions(version, bestVersion) > 0) {
+        best = entity.path;
+        bestVersion = version;
+      }
     }
   }
-  return null;
+  return best;
+}
+
+/// The jar to run: [configuredPath] if it still exists, otherwise the newest
+/// server jar in the same directory (e.g. after the server was updated or the
+/// jar replaced by hand), or null if there is none.
+Future<String?> resolveExtensionServerJar(String? configuredPath) async {
+  if (configuredPath == null || configuredPath.isEmpty) return null;
+  if (await File(configuredPath).exists()) return configuredPath;
+  return findExtensionServerJar(Directory(path.dirname(configuredPath)));
 }
 
 String? extensionServerAssetNameForCurrentPlatform() {

@@ -1017,10 +1017,19 @@ class _NovelWebViewState extends ConsumerState<NovelWebView>
                     Center(child: CircularProgressIndicator()),
                   );
                 }
+                final manga = widget.chapter.manga.value!;
                 return scaffoldWith(
                   context,
                   ErrorState(
                     detail: err.toString(),
+                    source: (manga.isLocalArchive ?? false)
+                        ? null
+                        : getSource(
+                            manga.lang!,
+                            manga.source!,
+                            manga.sourceId,
+                            installedOnly: true,
+                          ),
                     onRetry: () => ref.invalidate(
                       getHtmlContentProvider(chapter: widget.chapter),
                     ),

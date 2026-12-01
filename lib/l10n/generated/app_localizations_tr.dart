@@ -16,10 +16,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updates => 'Güncellemeler';
 
   @override
+  String get update_errors => 'Güncelleme hataları';
+
+  @override
+  String get no_update_errors => 'Güncelleme hatası yok';
+
+  @override
   String get history => 'Geçmiş';
 
   @override
   String get browse => 'Gözat';
+
+  @override
+  String get anime_only_beta => 'Yalnızca anime (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Uygulama genelinde manga ve romanları gizle. Her şeyi göstermek için kapatın.';
 
   @override
   String get more => 'Daha Fazla';
@@ -2356,6 +2369,12 @@ class AppLocalizationsTr extends AppLocalizations {
       'Cloudflare çözüm sunucusu başlatılamadı.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare atlatma proxy\'si';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare doğrulamasını çöz';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker belirtecinin süresi doldu';
   }
@@ -2559,6 +2578,124 @@ class AppLocalizationsTr extends AppLocalizations {
   String get update_files => 'Dosyaları güncelle';
 
   @override
+  String get ext_check_title => 'Uzantıları kontrol et';
+
+  @override
+  String get ext_check_subtitle =>
+      'Yüklü her uzantı için göz atma, arama ve ayrıntıları test et';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total uzantıdan $done kontrol ediliyor';
+  }
+
+  @override
+  String get ext_check_again => 'Tekrar kontrol et';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Çalışıyor ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'İlgi gerekiyor ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Kurulum gerekli';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Uzantının ayarlarından kurulumu tamamlayın.';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare tarafından engellendi';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Denetimi geçmek için siteyi yerleşik tarayıcıda bir kez açın. Geri döndüğünüzde yeniden denenir.';
+
+  @override
+  String get ext_issue_server => 'Uzantı sunucusu çalışmıyor';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Bu uzantıyı kullanmak için uzantı sunucusunu başlatın.';
+
+  @override
+  String get ext_issue_site_down => 'Siteye ulaşılamıyor';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Site şu anda yanıt vermiyor. Daha sonra tekrar deneyin.';
+
+  @override
+  String get ext_issue_broken => 'Uzantı bozuk';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Artık siteyle çalışmıyor. Uzantı güncellemesi olup olmadığına bakın.';
+
+  @override
+  String get details => 'Ayrıntılar';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Bu uzantı, iPhone uzantı sunucusunun yükleyemediği bir kütüphaneye ihtiyaç duyuyor. Varsa (Lite) sürümünü kullanın.';
+
+  @override
+  String get ext_issue_timeout => 'Yanıt yok';
+
+  @override
+  String get ext_issue_timeout_hint => 'Sitenin yanıt vermesi çok uzun sürdü.';
+
+  @override
+  String get ext_issue_empty => 'Sonuç yok';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Uzantı yüklendi ama hiçbir şey döndürmedi.';
+
+  @override
+  String get ext_action_settings => 'Ayarları aç';
+
+  @override
+  String get ext_action_site => 'Siteyi aç';
+
+  @override
+  String get ext_action_server => 'Uzantı sunucusu';
+
+  @override
+  String get download_ahead_title => 'Okurken önceden indir';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Sonraki bölümleri arka planda indirerek bağlantı olmadan da anında açılmalarını sağla';
+
+  @override
+  String get download_ahead_off => 'Kapalı';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Sonraki bölümler: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return '$seconds sn sonra yanıt yok';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'Uzantı sunucusu güncellemesi gerekli';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Güncel uzantılar, uzantı sunucusu v$required veya daha yeni bir sürüm gerektirir. Yüklü: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Güncel';
 
   @override
@@ -2595,6 +2732,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Ayrı bir Android cihaz proxy\'sine ihtiyacınız olduğunda M-Extension-Server kullanın. Proxy adresini buradan ayarlayın ve APK\'yı GitHub\'dan indirin.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Mihon uzantılarını çalıştırmak için uygulamanın içinde çalışır. Buradan başlatın veya \"Başlangıçta sunucuyu başlat\" seçeneğini açın.';
 
   @override
   String get set_proxy_address => 'Proxy adresini ayarla';

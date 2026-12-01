@@ -16,10 +16,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get updates => 'Pembaruan';
 
   @override
+  String get update_errors => 'Kesalahan pembaruan';
+
+  @override
+  String get no_update_errors => 'Tidak ada kesalahan pembaruan';
+
+  @override
   String get history => 'Riwayat';
 
   @override
   String get browse => 'Jelajahi';
+
+  @override
+  String get anime_only_beta => 'Hanya anime (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Sembunyikan manga & novel di seluruh aplikasi. Matikan untuk menampilkan semuanya.';
 
   @override
   String get more => 'Lainnya';
@@ -2354,6 +2367,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Gagal memulai server webview Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Proksi bypass Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Selesaikan tantangan Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Token $tracker kedaluwarsa';
   }
@@ -2555,6 +2574,124 @@ class AppLocalizationsId extends AppLocalizations {
   String get update_files => 'Perbarui file';
 
   @override
+  String get ext_check_title => 'Periksa ekstensi';
+
+  @override
+  String get ext_check_subtitle =>
+      'Uji penelusuran, pencarian, dan detail setiap ekstensi terpasang';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Memeriksa $done dari $total';
+  }
+
+  @override
+  String get ext_check_again => 'Periksa lagi';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Berfungsi ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Perlu perhatian ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Perlu disiapkan';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Selesaikan penyiapannya di pengaturan ekstensi.';
+
+  @override
+  String get ext_issue_cloudflare => 'Diblokir Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Buka situsnya sekali di browser bawaan untuk melewati pemeriksaan. Akan dicoba lagi saat kamu kembali.';
+
+  @override
+  String get ext_issue_server => 'Server ekstensi tidak berjalan';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Jalankan server ekstensi untuk memakai ekstensi ini.';
+
+  @override
+  String get ext_issue_site_down => 'Situs tidak dapat dijangkau';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'Situs sedang tidak merespons. Coba lagi nanti.';
+
+  @override
+  String get ext_issue_broken => 'Ekstensi rusak';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Ekstensi tidak lagi berfungsi dengan situs. Periksa pembaruan ekstensi.';
+
+  @override
+  String get details => 'Detail';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Ekstensi ini membutuhkan pustaka yang tidak dapat dimuat oleh server ekstensi iPhone. Gunakan versi (Lite) jika ada.';
+
+  @override
+  String get ext_issue_timeout => 'Tidak ada respons';
+
+  @override
+  String get ext_issue_timeout_hint => 'Situs terlalu lama menjawab.';
+
+  @override
+  String get ext_issue_empty => 'Tidak ada hasil';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'Ekstensi dimuat tetapi tidak mengembalikan apa pun.';
+
+  @override
+  String get ext_action_settings => 'Buka pengaturan';
+
+  @override
+  String get ext_action_site => 'Buka situs';
+
+  @override
+  String get ext_action_server => 'Server ekstensi';
+
+  @override
+  String get download_ahead_title => 'Unduh lebih dulu saat membaca';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Unduh bab berikutnya di latar belakang agar langsung terbuka, bahkan tanpa koneksi';
+
+  @override
+  String get download_ahead_off => 'Mati';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Bab berikutnya: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'Tidak ada respons setelah $seconds dtk';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'Server ekstensi perlu diperbarui';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Ekstensi terbaru memerlukan server ekstensi v$required atau lebih baru. Terpasang: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Sudah terbaru';
 
   @override
@@ -2591,6 +2728,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Gunakan M-Extension-Server saat Anda memerlukan proxy perangkat Android terpisah. Atur alamat proxy di sini dan unduh APK dari GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Berjalan di dalam aplikasi untuk menjalankan ekstensi Mihon. Mulai di sini, atau aktifkan \"Mulai server saat aplikasi dibuka\".';
 
   @override
   String get set_proxy_address => 'Atur alamat proxy';

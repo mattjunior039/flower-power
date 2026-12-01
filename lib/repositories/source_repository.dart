@@ -34,6 +34,23 @@ class SourceRepository {
       .isLocalEqualTo(false)
       .findAll();
 
+  /// Installed-or-any source with code, by name (case-insensitive) and lang.
+  /// Filtering happens in Isar's native core, so only the match is
+  /// deserialized — not every source and its (often MB-sized) code blob.
+  Source? findWithCodeByNameAndLang(
+    String name,
+    String lang, {
+    bool installedOnly = false,
+  }) {
+    var q = isar.sources
+        .filter()
+        .nameEqualTo(name, caseSensitive: false)
+        .langEqualTo(lang)
+        .sourceCodeIsNotNull();
+    if (installedOnly) q = q.isActiveEqualTo(true).isAddedEqualTo(true);
+    return q.findFirstSync();
+  }
+
   Source? findByNameAndLang(String? name, String? lang) =>
       isar.sources.filter().nameEqualTo(name).langEqualTo(lang).findFirstSync();
 

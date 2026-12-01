@@ -354,7 +354,7 @@ class _DownloadFileScreenState extends ConsumerState<DownloadFileScreen> {
           trimmed.startsWith('Full Changelog:')) {
         continue;
       }
-      formatted.add(line);
+      formatted.add(plainChangelogLine(line));
     }
     return formatted.join('\n').trim();
   }
@@ -514,4 +514,20 @@ class ApkInstaller {
       }
     }
   }
+}
+
+/// The changelog is markdown (CHANGELOG.md / GitHub release notes) but shown
+/// as plain text, so drop the markup: headings become plain lines, list
+/// items get a bullet, and **bold** / `code` markers go.
+@visibleForTesting
+String plainChangelogLine(String line) {
+  var out = line
+      .replaceFirstMapped(
+        RegExp(r'^(\s*)#{1,6}\s+'),
+        (m) => m.group(1)!,
+      )
+      .replaceFirstMapped(RegExp(r'^(\s*)[-*]\s+'), (m) => '${m.group(1)}• ')
+      .replaceAllMapped(RegExp(r'\*\*(.+?)\*\*'), (m) => m.group(1)!)
+      .replaceAllMapped(RegExp(r'`([^`]+)`'), (m) => m.group(1)!);
+  return out;
 }

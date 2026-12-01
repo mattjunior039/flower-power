@@ -11,6 +11,7 @@ import 'package:flower_power/models/track_preference.dart';
 import 'package:flower_power/models/track_search.dart';
 import 'package:flower_power/modules/anime/anime_player_view.dart';
 import 'package:flower_power/modules/browse/extension/edit_code.dart';
+import 'package:flower_power/modules/browse/extension/extension_check_screen.dart';
 import 'package:flower_power/modules/browse/extension/extension_detail.dart';
 import 'package:flower_power/modules/browse/extension/widgets/create_extension.dart';
 import 'package:flower_power/modules/browse/sources/sources_filter_screen.dart';
@@ -48,7 +49,6 @@ import 'package:flower_power/modules/browse/global_search/global_search_screen.d
 import 'package:flower_power/modules/main_view/main_screen.dart';
 import 'package:flower_power/modules/history/history_screen.dart';
 import 'package:flower_power/modules/library/global_library_screen.dart';
-import 'package:flower_power/modules/library/library_screen.dart';
 import 'package:flower_power/modules/manga/detail/manga_detail_main.dart';
 import 'package:flower_power/modules/manga/home/manga_home_screen.dart';
 import 'package:flower_power/modules/manga/reader/reader_view.dart';
@@ -213,6 +213,10 @@ class RouterNotifier extends ChangeNotifier {
       builder: (itemType) => SourcesFilterScreen(itemType: itemType),
     ),
     _genericRoute(name: "downloadQueue", child: const DownloadQueueScreen()),
+    _genericRoute(
+      name: "extensionCheck",
+      child: const ExtensionCheckScreen(),
+    ),
     _genericRoute<Map<String, dynamic>>(
       name: "mangawebview",
       builder: (data) => MangaWebView(url: data["url"]!, title: data['title']!),

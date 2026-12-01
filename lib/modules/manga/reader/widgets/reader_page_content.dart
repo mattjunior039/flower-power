@@ -120,7 +120,9 @@ class ReaderPageContent extends ConsumerWidget {
             ? (pagePreloadAmount.clamp(1, 3) * 1.5) * context.width(1)
             : (pagePreloadAmount.clamp(1, 3) * 1.5) * context.height(1),
         initialScrollIndex: initialScrollIndex,
-        physics: const ClampingScrollPhysics(),
+        // Platform scrolling: bouncing on iOS (clamping felt wrong there),
+        // still clamping on Android.
+        physics: ScrollConfiguration.of(context).getScrollPhysics(context),
         onLongPressData: (data) => ImageActionsDialog.show(
           context: context,
           data: data,

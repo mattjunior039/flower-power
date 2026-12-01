@@ -11,6 +11,8 @@ import 'package:flower_power/utils/extensions/string_extensions.dart';
 import 'package:flower_power/utils/fetch_interval.dart';
 import 'package:flower_power/utils/utils.dart';
 import 'package:flower_power/utils/error_toast.dart';
+import 'package:flower_power/utils/localized_message.dart';
+import 'package:flower_power/modules/browse/extension/widgets/extension_issue_banner.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'update_manga_detail_providers.g.dart';
 
@@ -279,7 +281,13 @@ Future<dynamic> updateMangaDetail(
     });
   } catch (e, s) {
     if (showToast) {
-      toastError(e, stack: s, source: 'updateMangaDetail');
+      // The raw extension error stays in the error reports behind "See it".
+      toastError(
+        e,
+        message: localizedMessage((l10n) => extensionIssueMessage(e, l10n)),
+        stack: s,
+        source: 'updateMangaDetail',
+      );
     } else {
       rethrow;
     }

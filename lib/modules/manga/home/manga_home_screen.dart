@@ -8,6 +8,7 @@ import 'package:flower_power/eval/model/m_pages.dart';
 import 'package:flower_power/models/manga.dart';
 import 'package:flower_power/models/settings.dart';
 import 'package:flower_power/models/source.dart';
+import 'package:flower_power/modules/browse/extension/widgets/extension_issue_banner.dart';
 import 'package:flower_power/repositories/manga_repository.dart';
 import 'package:flower_power/modules/library/providers/library_state_provider.dart';
 import 'package:flower_power/modules/manga/home/providers/state_provider.dart';
@@ -290,6 +291,25 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
       ? true
       : ref.watch(supportsLatestProvider(source: source));
   late final filterList = isLocal ? [] : getFilterList(source: source);
+  /// Re-requests whichever list (search / latest / popular) is showing.
+  void _retryCurrentPage() {
+    if (_selectedIndex == 2 && (_isSearch && _query.isNotEmpty) ||
+        _isFiltering) {
+      ref.invalidate(
+        searchProvider(
+          source: source,
+          query: _query,
+          page: 1,
+          filterList: filters,
+        ),
+      );
+    } else if (_selectedIndex == 1 && !_isSearch && _query.isEmpty) {
+      ref.invalidate(getLatestUpdatesProvider(source: source, page: 1));
+    } else if (_selectedIndex == 0 && !_isSearch && _query.isEmpty) {
+      ref.invalidate(getPopularProvider(source: source, page: 1));
+    }
+  }
+
   Future<void> _onSourceOverflow(int value) async {
     if (value == 0) {
       final baseUrl = ref.read(sourceBaseUrlProvider(source: source));
@@ -866,6 +886,16 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  // Names the cause (Cloudflare, needs setup, server down)
+                  // with its fix, and retries once the user is back from it.
+                  ExtensionIssueBanner(
+                    error: error,
+                    source: source,
+                    onRetry: (updated) {
+                      if (updated != null) setState(() => source = updated);
+                      _retryCurrentPage();
+                    },
+                  ),
                   Padding(
                     padding: const EdgeInsets.all(15),
                     child: Row(
@@ -874,35 +904,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         Column(
                           children: [
                             IconButton(
-                              onPressed: () {
-                                if (_selectedIndex == 2 &&
-                                        (_isSearch && _query.isNotEmpty) ||
-                                    _isFiltering) {
-                                  ref.invalidate(
-                                    searchProvider(
-                                      source: source,
-                                      query: _query,
-                                      page: 1,
-                                      filterList: filters,
-                                    ),
-                                  );
-                                } else if (_selectedIndex == 1 &&
-                                    !_isSearch &&
-                                    _query.isEmpty) {
-                                  ref.invalidate(
-                                    getLatestUpdatesProvider(
-                                      source: source,
-                                      page: 1,
-                                    ),
-                                  );
-                                } else if (_selectedIndex == 0 &&
-                                    !_isSearch &&
-                                    _query.isEmpty) {
-                                  ref.invalidate(
-                                    getPopularProvider(source: source, page: 1),
-                                  );
-                                }
-                              },
+                              onPressed: _retryCurrentPage,
                               icon: const Icon(Icons.refresh),
                             ),
                             Text(l10n.refresh),

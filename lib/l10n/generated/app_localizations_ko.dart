@@ -16,10 +16,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updates => '업데이트';
 
   @override
+  String get update_errors => '업데이트 오류';
+
+  @override
+  String get no_update_errors => '업데이트 오류 없음';
+
+  @override
   String get history => '기록';
 
   @override
   String get browse => '탐색';
+
+  @override
+  String get anime_only_beta => '애니메이션만 (베타)';
+
+  @override
+  String get anime_only_beta_subtitle => '앱 전체에서 만화와 소설을 숨깁니다. 끄면 모두 표시됩니다.';
 
   @override
   String get more => '더보기';
@@ -2296,6 +2308,12 @@ class AppLocalizationsKo extends AppLocalizations {
       'Cloudflare 확인 웹뷰 서버를 시작할 수 없습니다.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare 우회 프록시';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare 확인 통과하기';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker 토큰이 만료되었습니다';
   }
@@ -2495,6 +2513,118 @@ class AppLocalizationsKo extends AppLocalizations {
   String get update_files => '파일 업데이트';
 
   @override
+  String get ext_check_title => '확장 기능 점검';
+
+  @override
+  String get ext_check_subtitle => '설치된 모든 확장 기능의 탐색, 검색, 상세 정보를 테스트합니다';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total개 중 $done개 점검 중';
+  }
+
+  @override
+  String get ext_check_again => '다시 점검';
+
+  @override
+  String ext_check_working(int count) {
+    return '작동함 ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return '확인 필요 ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => '설정 필요';
+
+  @override
+  String get ext_issue_setup_hint => '확장 기능 설정에서 설정을 완료하세요.';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare에 차단됨';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      '내장 브라우저에서 사이트를 한 번 열어 확인을 통과하세요. 돌아오면 다시 시도합니다.';
+
+  @override
+  String get ext_issue_server => '확장 서버가 실행되지 않음';
+
+  @override
+  String get ext_issue_server_hint => '이 확장 기능을 사용하려면 확장 서버를 시작하세요.';
+
+  @override
+  String get ext_issue_site_down => '사이트에 연결할 수 없음';
+
+  @override
+  String get ext_issue_site_down_hint => '사이트가 지금 응답하지 않습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get ext_issue_broken => '확장 기능 오류';
+
+  @override
+  String get ext_issue_broken_hint =>
+      '더 이상 사이트에서 작동하지 않습니다. 확장 기능 업데이트를 확인하세요.';
+
+  @override
+  String get details => '세부 정보';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      '이 확장 프로그램에는 iPhone 확장 서버가 불러올 수 없는 라이브러리가 필요합니다. (Lite) 버전이 있으면 그것을 사용하세요.';
+
+  @override
+  String get ext_issue_timeout => '응답 없음';
+
+  @override
+  String get ext_issue_timeout_hint => '사이트 응답이 너무 오래 걸렸습니다.';
+
+  @override
+  String get ext_issue_empty => '결과 없음';
+
+  @override
+  String get ext_issue_empty_hint => '확장 기능이 로드되었지만 아무것도 반환하지 않았습니다.';
+
+  @override
+  String get ext_action_settings => '설정 열기';
+
+  @override
+  String get ext_action_site => '사이트 열기';
+
+  @override
+  String get ext_action_server => '확장 서버';
+
+  @override
+  String get download_ahead_title => '읽는 동안 미리 다운로드';
+
+  @override
+  String get download_ahead_subtitle =>
+      '다음 챕터를 백그라운드에서 다운로드해 연결이 없어도 바로 열리게 합니다';
+
+  @override
+  String get download_ahead_off => '끄기';
+
+  @override
+  String download_ahead_value(int count) {
+    return '다음 챕터: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return '$seconds초 동안 응답 없음';
+  }
+
+  @override
+  String get extension_server_outdated_title => '확장 서버 업데이트 필요';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return '최신 확장 기능을 사용하려면 확장 서버 v$required 이상이 필요합니다. 설치됨: v$installed';
+  }
+
+  @override
   String get up_to_date => '최신 상태';
 
   @override
@@ -2530,6 +2660,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       '별도의 Android 기기 프록시가 필요한 경우 M-Extension-Server를 사용하세요. 여기에 프록시 주소를 설정하고 GitHub에서 APK를 다운로드하세요.';
+
+  @override
+  String get extension_server_ios_description =>
+      '앱 안에서 실행되어 Mihon 확장 프로그램을 구동합니다. 여기서 시작하거나 \"시작 시 서버 시작\"을(를) 켜세요.';
 
   @override
   String get set_proxy_address => '프록시 주소 설정';

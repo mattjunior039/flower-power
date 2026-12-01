@@ -1,0 +1,8 @@
+// Copy to Signing.xcconfig (git-ignored) for local device builds.
+//
+// If Xcode can't register the shared bundle id under your Apple team, give
+// your builds a personal suffix instead of editing project.pbxproj:
+// BUNDLE_ID_SUFFIX = .ABCDE12345
+//
+// Sign with your own team:
+// DEVELOPMENT_TEAM = ABCDE12345

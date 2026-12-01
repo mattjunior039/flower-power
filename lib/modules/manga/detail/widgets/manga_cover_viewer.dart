@@ -253,13 +253,15 @@ void showMangaCoverViewer(
                                       );
                                       if (file?.path != null &&
                                           context.mounted) {
-                                        final bytes = File(file!.path!)
-                                            .readAsBytesSync();
-                                        await applyMangaCover(
-                                          context,
-                                          manga,
-                                          bytes,
-                                        );
+                                        final bytes = await File(file!.path!)
+                                            .readAsBytes();
+                                        if (context.mounted) {
+                                          await applyMangaCover(
+                                            context,
+                                            manga,
+                                            bytes,
+                                          );
+                                        }
                                       }
                                       if (context.mounted) {
                                         Navigator.pop(context);

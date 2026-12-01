@@ -16,10 +16,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updates => '更新';
 
   @override
+  String get update_errors => '更新错误';
+
+  @override
+  String get no_update_errors => '没有更新错误';
+
+  @override
   String get history => '历史';
 
   @override
   String get browse => '浏览';
+
+  @override
+  String get anime_only_beta => '仅动漫（测试版）';
+
+  @override
+  String get anime_only_beta_subtitle => '在整个应用中隐藏漫画和小说。关闭后显示全部内容。';
 
   @override
   String get more => '更多';
@@ -2273,6 +2285,12 @@ class AppLocalizationsZh extends AppLocalizations {
       '无法启动 Cloudflare 验证 Webview 服务。';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare 绕过代理';
+
+  @override
+  String get resolve_cloudflare_challenge => '通过 Cloudflare 验证';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$tracker 令牌已过期';
   }
@@ -2469,6 +2487,115 @@ class AppLocalizationsZh extends AppLocalizations {
   String get update_files => '更新文件';
 
   @override
+  String get ext_check_title => '检查扩展';
+
+  @override
+  String get ext_check_subtitle => '测试每个已安装扩展的浏览、搜索和详情';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '正在检查第 $done/$total 个';
+  }
+
+  @override
+  String get ext_check_again => '重新检查';
+
+  @override
+  String ext_check_working(int count) {
+    return '正常 ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return '需要处理 ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => '需要设置';
+
+  @override
+  String get ext_issue_setup_hint => '请在扩展设置中完成设置。';
+
+  @override
+  String get ext_issue_cloudflare => '被 Cloudflare 拦截';
+
+  @override
+  String get ext_issue_cloudflare_hint => '在内置浏览器中打开该网站一次以通过验证，返回后会自动重试。';
+
+  @override
+  String get ext_issue_server => '扩展服务器未运行';
+
+  @override
+  String get ext_issue_server_hint => '启动扩展服务器以使用此扩展。';
+
+  @override
+  String get ext_issue_site_down => '无法访问网站';
+
+  @override
+  String get ext_issue_site_down_hint => '网站目前没有响应，请稍后再试。';
+
+  @override
+  String get ext_issue_broken => '扩展已损坏';
+
+  @override
+  String get ext_issue_broken_hint => '它已无法用于该网站，请检查扩展更新。';
+
+  @override
+  String get details => '详情';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      '此扩展需要一个 iPhone 扩展服务器无法加载的库。如有 (Lite) 版本，请改用该版本。';
+
+  @override
+  String get ext_issue_timeout => '无响应';
+
+  @override
+  String get ext_issue_timeout_hint => '网站响应时间过长。';
+
+  @override
+  String get ext_issue_empty => '无结果';
+
+  @override
+  String get ext_issue_empty_hint => '扩展已加载但没有返回任何内容。';
+
+  @override
+  String get ext_action_settings => '打开设置';
+
+  @override
+  String get ext_action_site => '打开网站';
+
+  @override
+  String get ext_action_server => '扩展服务器';
+
+  @override
+  String get download_ahead_title => '阅读时预先下载';
+
+  @override
+  String get download_ahead_subtitle => '在后台下载接下来的章节，即使没有网络也能立即打开';
+
+  @override
+  String get download_ahead_off => '关闭';
+
+  @override
+  String download_ahead_value(int count) {
+    return '接下来的章节：$count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return '$seconds 秒内无响应';
+  }
+
+  @override
+  String get extension_server_outdated_title => '需要更新扩展服务器';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return '最新扩展需要扩展服务器 v$required 或更高版本。已安装：v$installed。';
+  }
+
+  @override
   String get up_to_date => '已是最新';
 
   @override
@@ -2504,6 +2631,10 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       '当您需要独立的 Android 设备代理时，请使用 M-Extension-Server。在此设置代理地址，并从 GitHub 下载 APK。';
+
+  @override
+  String get extension_server_ios_description =>
+      '在应用内运行，用于驱动 Mihon 扩展。可在此启动，或开启“启动时开启服务”。';
 
   @override
   String get set_proxy_address => '设置代理地址';

@@ -16,10 +16,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String get updates => 'Atualizações';
 
   @override
+  String get update_errors => 'Erros de atualização';
+
+  @override
+  String get no_update_errors => 'Nenhum erro de atualização';
+
+  @override
   String get history => 'Histórico';
 
   @override
   String get browse => 'Navegar';
+
+  @override
+  String get anime_only_beta => 'Apenas anime (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Oculta manga e romances em toda a app. Desative para mostrar tudo.';
 
   @override
   String get more => 'Mais';
@@ -2371,6 +2384,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível iniciar o servidor Webview para Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Proxy de contorno do Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Resolver desafio do Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Token de $tracker expirou';
   }
@@ -2573,6 +2592,124 @@ class AppLocalizationsPt extends AppLocalizations {
   String get update_files => 'Atualizar arquivos';
 
   @override
+  String get ext_check_title => 'Verificar extensões';
+
+  @override
+  String get ext_check_subtitle =>
+      'Testa a navegação, a pesquisa e os detalhes de cada extensão instalada';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'A verificar $done de $total';
+  }
+
+  @override
+  String get ext_check_again => 'Verificar novamente';
+
+  @override
+  String ext_check_working(int count) {
+    return 'A funcionar ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Precisam de atenção ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Requer configuração';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Termine a configuração nas definições da extensão.';
+
+  @override
+  String get ext_issue_cloudflare => 'Bloqueada pelo Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Abra o site uma vez no navegador integrado para passar a verificação. Volta a tentar quando regressar.';
+
+  @override
+  String get ext_issue_server => 'O servidor de extensões não está a correr';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Inicie o servidor de extensões para usar esta extensão.';
+
+  @override
+  String get ext_issue_site_down => 'Site inacessível';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'O site não está a responder. Tente mais tarde.';
+
+  @override
+  String get ext_issue_broken => 'Extensão avariada';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Já não funciona com o site. Procure uma atualização da extensão.';
+
+  @override
+  String get details => 'Detalhes';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Esta extensão precisa de uma biblioteca que o servidor de extensões do iPhone não consegue carregar. Use a versão (Lite), se existir.';
+
+  @override
+  String get ext_issue_timeout => 'Sem resposta';
+
+  @override
+  String get ext_issue_timeout_hint => 'O site demorou demasiado a responder.';
+
+  @override
+  String get ext_issue_empty => 'Sem resultados';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'A extensão carregou mas não devolveu nada.';
+
+  @override
+  String get ext_action_settings => 'Abrir definições';
+
+  @override
+  String get ext_action_site => 'Abrir site';
+
+  @override
+  String get ext_action_server => 'Servidor de extensões';
+
+  @override
+  String get download_ahead_title => 'Transferir antecipadamente ao ler';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Transfere os próximos capítulos em segundo plano para abrirem de imediato, mesmo sem ligação';
+
+  @override
+  String get download_ahead_off => 'Desativado';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Próximos capítulos: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'Sem resposta após $seconds s';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'É necessário atualizar o servidor de extensões';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'As extensões atualizadas precisam do servidor de extensões v$required ou mais recente. Instalado: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Atualizado';
 
   @override
@@ -2609,6 +2746,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server quando precisar de um proxy para dispositivo Android separado. Configure o endereço aqui e baixe o APK pelo GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Funciona dentro da app para executar as extensões Mihon. Inicie-o aqui ou ative \"Iniciar servidor ao arrancar\".';
 
   @override
   String get set_proxy_address => 'Definir endereço do proxy';
@@ -3471,10 +3612,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get updates => 'Atualizações';
 
   @override
+  String get update_errors => 'Erros de atualização';
+
+  @override
+  String get no_update_errors => 'Nenhum erro de atualização';
+
+  @override
   String get history => 'Histórico';
 
   @override
   String get browse => 'Procurar';
+
+  @override
+  String get anime_only_beta => 'Apenas anime (beta)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'Oculta mangá e novels em todo o app. Desative para mostrar tudo.';
 
   @override
   String get more => 'Mais';
@@ -5827,6 +5981,12 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Não foi possível iniciar o servidor Webview para Cloudflare.';
 
   @override
+  String get cloudflare_bypass_proxy => 'Proxy de contorno do Cloudflare';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Resolver desafio do Cloudflare';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return 'Token de $tracker expirou';
   }
@@ -6026,6 +6186,124 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get update_files => 'Atualizar arquivos';
 
   @override
+  String get ext_check_title => 'Verificar extensões';
+
+  @override
+  String get ext_check_subtitle =>
+      'Testa navegação, busca e detalhes de cada extensão instalada';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return 'Verificando $done de $total';
+  }
+
+  @override
+  String get ext_check_again => 'Verificar de novo';
+
+  @override
+  String ext_check_working(int count) {
+    return 'Funcionando ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return 'Precisam de atenção ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => 'Precisa de configuração';
+
+  @override
+  String get ext_issue_setup_hint =>
+      'Termine de configurar nas configurações da extensão.';
+
+  @override
+  String get ext_issue_cloudflare => 'Bloqueada pelo Cloudflare';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      'Abra o site uma vez no navegador integrado para passar pela verificação. Ele tenta de novo quando você voltar.';
+
+  @override
+  String get ext_issue_server => 'Servidor de extensões não está rodando';
+
+  @override
+  String get ext_issue_server_hint =>
+      'Inicie o servidor de extensões para usar esta extensão.';
+
+  @override
+  String get ext_issue_site_down => 'Site inacessível';
+
+  @override
+  String get ext_issue_site_down_hint =>
+      'O site não está respondendo agora. Tente mais tarde.';
+
+  @override
+  String get ext_issue_broken => 'Extensão quebrada';
+
+  @override
+  String get ext_issue_broken_hint =>
+      'Não funciona mais com o site. Procure uma atualização da extensão.';
+
+  @override
+  String get details => 'Detalhes';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'Esta extensão precisa de uma biblioteca que o servidor de extensões do iPhone não consegue carregar. Use a versão (Lite), se houver.';
+
+  @override
+  String get ext_issue_timeout => 'Sem resposta';
+
+  @override
+  String get ext_issue_timeout_hint => 'O site demorou demais para responder.';
+
+  @override
+  String get ext_issue_empty => 'Sem resultados';
+
+  @override
+  String get ext_issue_empty_hint =>
+      'A extensão carregou mas não retornou nada.';
+
+  @override
+  String get ext_action_settings => 'Abrir configurações';
+
+  @override
+  String get ext_action_site => 'Abrir site';
+
+  @override
+  String get ext_action_server => 'Servidor de extensões';
+
+  @override
+  String get download_ahead_title => 'Baixar adiantado durante a leitura';
+
+  @override
+  String get download_ahead_subtitle =>
+      'Baixa os próximos capítulos em segundo plano para abrirem na hora, mesmo sem conexão';
+
+  @override
+  String get download_ahead_off => 'Desativado';
+
+  @override
+  String download_ahead_value(int count) {
+    return 'Próximos capítulos: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return 'Sem resposta após $seconds s';
+  }
+
+  @override
+  String get extension_server_outdated_title =>
+      'Atualização do servidor de extensões necessária';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return 'Extensões atualizadas precisam do servidor de extensões v$required ou mais recente. Instalado: v$installed.';
+  }
+
+  @override
   String get up_to_date => 'Atualizado';
 
   @override
@@ -6062,6 +6340,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server quando precisar de um proxy para dispositivo Android separado. Configure o endereço aqui e baixe o APK pelo GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'Roda dentro do app para executar as extensões do Mihon. Inicie aqui ou ative \"Iniciar servidor ao arrancar\".';
 
   @override
   String get set_proxy_address => 'Definir endereço do proxy';

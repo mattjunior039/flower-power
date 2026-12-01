@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show AppExitResponse;
 
 import 'package:app_links/app_links.dart';
 import 'package:archive/archive.dart';
@@ -39,7 +40,10 @@ import 'package:flower_power/services/library_updater.dart';
 import 'package:flower_power/services/sync_server.dart';
 import 'package:flower_power/services/http/m_client.dart';
 import 'package:flower_power/services/m_extension_server.dart';
-import 'package:flower_power/services/download_manager/m_downloader.dart';
+import 'package:flower_power/repositories/update_repository.dart';
+import 'package:flower_power/utils/app_identity_migration.dart';
+import 'package:flower_power/utils/extension_health_check.dart';
+import 'package:flower_power/services/download_manager/download_isolate_pool.dart';
 import 'package:flower_power/src/rust/frb_generated.dart';
 import 'package:flower_power/utils/discord_rpc.dart';
 import 'package:flower_power/services/crash_native.dart';
@@ -88,6 +92,9 @@ void main(List<String> args) async {
           'FlutterError: ${details.exceptionAsString()}\n${details.stack}',
           logLevel: LogLevel.error,
         );
+        // A cover or thumbnail that 404s is a dead link, not a crash. Keep it in
+        // the log, but don't let it bury real failures in the crash reports.
+        if (details.library == 'image resource service') return;
         CrashReports.record(
           source: 'FlutterError',
           error: details.exceptionAsString(),
@@ -109,6 +116,9 @@ void main(List<String> args) async {
         return true; // handled — prevent app termination
       };
 
+      // Before anything opens per-app files (window geometry, the database):
+      // move data left under the pre-rename desktop app id.
+      await migrateLegacyAppData();
       MediaKit.ensureInitialized();
       await RustLib.init();
       // Detect Android TV / leanback so the UI can branch on form factor.
@@ -150,6 +160,7 @@ void main(List<String> args) async {
         AppLogger.log('DB init failed: $e\n$st', logLevel: LogLevel.error);
         startupError = e;
       }
+      await loadDevCheckSettings(getApplicationDocumentsDirectory);
       runApp(
         startupError != null
             ? _StartupErrorApp(error: startupError.toString())
@@ -211,7 +222,10 @@ Future<void> _postLaunchInit(StorageProvider storage) async {
   // launch rather than gating on a version check - once caught up it's just
   // six empty indexed lookups, so there's no real cost to checking again.
   unawaited(backfillMissingClientIds());
-  unawaited(MDownloader.initializeIsolatePool(poolSize: 6));
+  unawaited(updateRepository.backfillItemTypes());
+  // Only size the pool here. The 6 worker isolates (each initialising the
+  // Rust bridge) start on the first download, which the pool already does.
+  DownloadIsolatePool.configure(poolSize: 6);
   final hivePath = isApple ? "databases" : p.join("Flower Power", "databases");
   await Hive.initFlutter(Platform.isAndroid ? "" : hivePath);
   Hive.registerAdapter(TrackSearchAdapter());
@@ -249,6 +263,21 @@ class MyApp extends ConsumerStatefulWidget {
 class _MyAppState extends ConsumerState<MyApp>
     with WidgetsBindingObserver, WindowListener {
   late AppLinks _appLinks;
+
+  /// Stops the extension server's JVM on quit. dispose() never runs when the
+  /// app is quit (Cmd+Q, last window closed), so without this the java
+  /// process outlived the app and kept holding memory and a port.
+  AppLifecycleListener? _exitListener;
+
+  Future<AppExitResponse> _onExitRequested() async {
+    await _stopExtensionServer();
+    return AppExitResponse.exit;
+  }
+
+  Future<void> _stopExtensionServer() =>
+      MExtensionServerPlatform(ref)
+          .stopServer()
+          .timeout(const Duration(seconds: 3), onTimeout: () {});
   StreamSubscription<Uri>? _linkSubscription;
   Uri? lastUri;
 
@@ -257,6 +286,9 @@ class _MyAppState extends ConsumerState<MyApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     if (!isMobile) windowManager.addListener(this);
+    if (isDesktop) {
+      _exitListener = AppLifecycleListener(onExitRequested: _onExitRequested);
+    }
     initializeDateFormatting();
     customDns = ref.read(customDnsStateProvider);
     _initDeepLinks();
@@ -276,11 +308,42 @@ class _MyAppState extends ConsumerState<MyApp>
     // stay quiet: launch is already busy, and these walk data or hit network.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(const Duration(seconds: 5), () {
-        if (!mounted) return;
+        if (!mounted ||
+            extensionHealthCheckOutput != null ||
+            extensionUpdateCheckOutput != null ||
+            coverCheckOutput != null) {
+          return;
+        }
         unawaited(autoUpdateLibraryIfDue(ref));
         unawaited(autoSyncIfDue(ref));
       });
     });
+
+    final healthCheckOut = extensionHealthCheckOutput;
+    final updateCheckOut = extensionUpdateCheckOutput;
+    final dbCheckOut = dbCheckOutput;
+    final coverCheckOut = coverCheckOutput;
+    if (healthCheckOut != null ||
+        updateCheckOut != null ||
+        dbCheckOut != null ||
+        coverCheckOut != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        await Future.delayed(const Duration(seconds: 3));
+        try {
+          if (dbCheckOut != null) await runDbCheck(dbCheckOut);
+          if (coverCheckOut != null) await runCoverCheck(ref, coverCheckOut);
+          if (updateCheckOut != null) {
+            await runExtensionUpdateCheck(ref, updateCheckOut);
+          }
+          if (healthCheckOut != null) {
+            await runExtensionHealthCheck(ref, healthCheckOut);
+          }
+        } finally {
+          await _stopExtensionServer();
+          exit(0);
+        }
+      });
+    }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!Platform.isIOS ||
@@ -430,6 +493,7 @@ class _MyAppState extends ConsumerState<MyApp>
       windowManager.removeListener(this);
       WindowGeometry.save();
     }
+    _exitListener?.dispose();
     MExtensionServerPlatform(ref).stopServer();
     _linkSubscription?.cancel();
     discordRpc?.destroy();
@@ -445,10 +509,14 @@ class _MyAppState extends ConsumerState<MyApp>
   void onWindowMoved() => WindowGeometry.save();
 
   @override
-  void onWindowClose() {
+  void onWindowClose() async {
     WindowGeometry.save();
-    // Workaround for libepoxy error when closing app; caused by media-kit
-    if (Platform.isLinux) exit(0);
+    // Workaround for libepoxy error when closing app; caused by media-kit.
+    // exit() skips every shutdown hook, so stop the extension server first.
+    if (Platform.isLinux) {
+      await _stopExtensionServer();
+      exit(0);
+    }
   }
 
   Future<void> _initDeepLinks() async {

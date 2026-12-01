@@ -1,2 +1,11 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
 #include "Generated.xcconfig"
+
+// Home-screen name; a test build can override it (with BUNDLE_ID_SUFFIX)
+// to install a second copy alongside the main app.
+APP_DISPLAY_NAME = Flower Power
+
+// Optional, untracked per-developer signing overrides, e.g.
+// BUNDLE_ID_SUFFIX = .ABCDE12345 when the shared bundle id can't be
+// registered under your Apple team. See ios/Flutter/Signing.example.xcconfig.
+#include? "Signing.xcconfig"

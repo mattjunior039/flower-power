@@ -16,10 +16,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updates => '更新';
 
   @override
+  String get update_errors => '更新エラー';
+
+  @override
+  String get no_update_errors => '更新エラーはありません';
+
+  @override
   String get history => '履歴';
 
   @override
   String get browse => 'ブラウズ';
+
+  @override
+  String get anime_only_beta => 'アニメのみ (ベータ)';
+
+  @override
+  String get anime_only_beta_subtitle =>
+      'アプリ全体でマンガと小説を非表示にします。オフにするとすべて表示されます。';
 
   @override
   String get more => 'その他';
@@ -2299,6 +2312,12 @@ class AppLocalizationsJa extends AppLocalizations {
       'Cloudflare解決サーバーを起動できませんでした。';
 
   @override
+  String get cloudflare_bypass_proxy => 'Cloudflare 回避プロキシ';
+
+  @override
+  String get resolve_cloudflare_challenge => 'Cloudflare の認証を突破';
+
+  @override
   String tracker_token_expired(Object tracker) {
     return '$trackerのトークンが期限切れです';
   }
@@ -2498,6 +2517,117 @@ class AppLocalizationsJa extends AppLocalizations {
   String get update_files => 'Update files';
 
   @override
+  String get ext_check_title => '拡張機能をチェック';
+
+  @override
+  String get ext_check_subtitle => 'インストール済みの各拡張機能で閲覧・検索・詳細をテストします';
+
+  @override
+  String ext_check_progress(int done, int total) {
+    return '$total 件中 $done 件をチェック中';
+  }
+
+  @override
+  String get ext_check_again => '再チェック';
+
+  @override
+  String ext_check_working(int count) {
+    return '動作中 ($count)';
+  }
+
+  @override
+  String ext_check_attention(int count) {
+    return '要確認 ($count)';
+  }
+
+  @override
+  String get ext_issue_setup => '設定が必要';
+
+  @override
+  String get ext_issue_setup_hint => '拡張機能の設定でセットアップを完了してください。';
+
+  @override
+  String get ext_issue_cloudflare => 'Cloudflare にブロックされています';
+
+  @override
+  String get ext_issue_cloudflare_hint =>
+      '内蔵ブラウザでサイトを一度開いてチェックを通過してください。戻ると再試行します。';
+
+  @override
+  String get ext_issue_server => '拡張機能サーバーが起動していません';
+
+  @override
+  String get ext_issue_server_hint => 'この拡張機能を使うには拡張機能サーバーを起動してください。';
+
+  @override
+  String get ext_issue_site_down => 'サイトに接続できません';
+
+  @override
+  String get ext_issue_site_down_hint => 'サイトが現在応答していません。後でもう一度お試しください。';
+
+  @override
+  String get ext_issue_broken => '拡張機能が壊れています';
+
+  @override
+  String get ext_issue_broken_hint => 'サイトで動作しなくなりました。拡張機能の更新を確認してください。';
+
+  @override
+  String get details => '詳細';
+
+  @override
+  String get ext_issue_ios_native_lib_hint =>
+      'この拡張機能には、iPhone の拡張機能サーバーが読み込めないライブラリが必要です。(Lite) 版があればそちらを使ってください。';
+
+  @override
+  String get ext_issue_timeout => '応答なし';
+
+  @override
+  String get ext_issue_timeout_hint => 'サイトの応答に時間がかかりすぎました。';
+
+  @override
+  String get ext_issue_empty => '結果なし';
+
+  @override
+  String get ext_issue_empty_hint => '拡張機能は読み込まれましたが、何も返しませんでした。';
+
+  @override
+  String get ext_action_settings => '設定を開く';
+
+  @override
+  String get ext_action_site => 'サイトを開く';
+
+  @override
+  String get ext_action_server => '拡張機能サーバー';
+
+  @override
+  String get download_ahead_title => '読書中に先読みダウンロード';
+
+  @override
+  String get download_ahead_subtitle =>
+      '次の章をバックグラウンドでダウンロードし、オフラインでもすぐに開けるようにします';
+
+  @override
+  String get download_ahead_off => 'オフ';
+
+  @override
+  String download_ahead_value(int count) {
+    return '次の章: $count';
+  }
+
+  @override
+  String source_no_response(int seconds) {
+    return '$seconds 秒経っても応答がありません';
+  }
+
+  @override
+  String get extension_server_outdated_title => '拡張機能サーバーの更新が必要です';
+
+  @override
+  String extension_server_outdated_body(String required, String installed) {
+    return '最新の拡張機能には拡張機能サーバー v$required 以降が必要です。インストール済み: v$installed';
+  }
+
+  @override
   String get up_to_date => '最新';
 
   @override
@@ -2534,6 +2664,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get m_extension_server_description =>
       'Use M-Extension-Server when you need a separate Android device proxy. Set the proxy address here and download the APK from GitHub.';
+
+  @override
+  String get extension_server_ios_description =>
+      'アプリ内で動作し、Mihon 拡張機能を動かします。ここで開始するか、「起動時にサーバーを開始」をオンにしてください。';
 
   @override
   String get set_proxy_address => 'Set proxy address';
