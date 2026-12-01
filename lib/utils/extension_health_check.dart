@@ -12,6 +12,7 @@ import 'package:isar_community/isar.dart';
 import 'package:flower_power/models/settings.dart';
 import 'package:flower_power/models/source.dart';
 import 'package:flower_power/modules/more/settings/browse/providers/browse_state_provider.dart';
+import 'package:flower_power/repositories/history_repository.dart';
 import 'package:flower_power/repositories/source_repository.dart';
 import 'package:flower_power/services/extension_check.dart';
 import 'package:flower_power/services/stale_proxy_images.dart';
@@ -384,4 +385,27 @@ Future<void> runCoverCheck(WidgetRef ref, String outPath) async {
       'entries': rows,
     }),
   );
+}
+
+/// Developer-only: `FP_RESET` (comma-separated) cleans up a test install:
+/// `anime-extensions` uninstalls every installed anime extension (the same
+/// way the Uninstall button does), `history` deletes all history.
+String? get devResetOutput => _devSetting('FP_RESET');
+
+Future<void> runDevReset(WidgetRef ref, String what) async {
+  final parts = what.split(',').map((e) => e.trim()).toSet();
+  if (parts.contains('anime-extensions')) {
+    final anime = SourceRepository()
+        .getAllOrInstalled(installedOnly: true)
+        .where((s) => s.itemType == ItemType.anime);
+    for (final s in anime) {
+      await sourceRepository.uninstall(ref, s);
+    }
+  }
+  if (parts.contains('history')) {
+    final ids = (await historyRepository.getAllAsync())
+        .map((h) => h.id!)
+        .toList();
+    await historyRepository.deleteAll(ids);
+  }
 }
